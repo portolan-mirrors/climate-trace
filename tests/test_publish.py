@@ -524,6 +524,12 @@ try:
         with redirect_stdout(out), redirect_stderr(err):
             _publish.main()
         check(listed != [], f"{' '.join(argv[1:])} still lists the bucket for the preflight")
+    # A failed listing (None) fails a strict preflight instead of passing it.
+    _publish.remote_index = lambda bucket, prefix, config: None  # noqa: ARG005
+    sys.argv = ["publish.py", "--preflight-only", "--overlay-staged", "1"]
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        code = _publish.main()
+    check(code == 1, f"a strict preflight passed on a failed listing (exit {code})")
 finally:
     _publish.remote_index, sys.argv = real_index, real_argv
     _urlreq.urlopen = real_urlopen

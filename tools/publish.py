@@ -458,7 +458,8 @@ def is_transient(exc) -> bool:
 def remote_index(
     bucket: str, prefix: str, config: dict[str, str]
 ) -> dict[str, tuple[int, str]]:
-    """Size and ETag for every object under the prefix, or {} when unreadable."""
+    """Size and ETag for every object under the prefix; None when the listing
+    failed, so a caller can tell an unreadable bucket from an empty one."""
     try:
         client = s3_client(aws_session(config), config)
         index = {}
@@ -468,12 +469,11 @@ def remote_index(
                 index[obj["Key"]] = (obj["Size"], obj["ETag"])
         return index
     except ImportError:
-        print("note: boto3 is not installed; treating every file as changed")
-        return {}
+        print("note: boto3 is not installed; the bucket could not be listed")
+        return None
     except Exception as exc:  # noqa: BLE001 - any failure means "unknown"
-        print(f"note: could not list s3://{bucket}/{prefix} ({exc});")
-        print("      treating every file as changed")
-        return {}
+        print(f"note: could not list s3://{bucket}/{prefix} ({exc})")
+        return None
 
 
 def upload_all(session, bucket: str, uploads: list[Upload], config: dict[str, str] | None = None) -> list[str]:
@@ -629,6 +629,12 @@ def main() -> int:
     # upload part of the tree, or come from a checkout without the data.
     # --force only skips the unchanged-bytes check below.
     index = remote_index(bucket, prefix, config)
+    if index is None:
+        if args.confirm or args.preflight_only:
+            # A strict preflight cannot pass on an inventory it never read.
+            print("refusing: the bucket listing failed, so the preflight cannot check it", file=sys.stderr)
+            return 1
+        index = {}
     remote = {key[strip:]: entry for key, entry in index.items()}
     if args.overlay_staged:
         stage = f"_staging/{args.overlay_staged}/"
