@@ -23,7 +23,7 @@ GROUP BY gas ORDER BY gas;
 - Points of individual sources: `domestic-wastewater-treatment-and-discharge`, `industrial-wastewater-treatment-and-discharge`, `solid-waste-disposal`.
 - GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` NULL because the names are GADM's): `domestic-wastewater-treatment-and-discharge`. This mirror has no GADM polygons (GADM licence).
 <!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/waste/domestic-wastewater-treatment-and-discharge/domestic-wastewater-treatment-and-discharge.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
-- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
+- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -34,9 +34,9 @@ GROUP BY 1 ORDER BY 1;
 
 ## What the subsector-specific fields mean
 
-`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the ones this release's rows carry, with the data schema's unit where it names the same field. Cast after checking:
 
-- `domestic-wastewater-treatment-and-discharge`: `other1` = dillution_factor (unitless); `other2` = population_served (population served); `other3` = population_equivalent (population_equiavlent).
+- `domestic-wastewater-treatment-and-discharge`: `other1` = dilution_factor (the data schema lists `other1` as "dillution_factor"); `other2` = population_served (population served); `other3` = population_equivalent (population_equiavlent); `other4` = Plant identification method.
 - `industrial-wastewater-treatment-and-discharge`: `other1` = Plant identification method (‘hydrowaste’, ‘satellite_detected’, ‘government_reported’, ‘modeled’).
 - `solid-waste-disposal`: `other1` = Metadata source; `other2` = Landfill area source; `other3` = Native waste id; `other4` = Emissions estimation method; `other5` = Last reported year; `other6` = Operating status; `other7` = Present landfill gas collection system; `other8` = Landfill cover type; `other9` = Original reported annual incoming waste (t of waste); `other10` = Original reported waste in place (t of waste).
 

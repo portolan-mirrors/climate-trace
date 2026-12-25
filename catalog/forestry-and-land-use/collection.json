@@ -331,7 +331,7 @@
     {
       "name": "bbox",
       "type": "struct",
-      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. NULL where geometry is NULL."
+      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. Its members are NULL where geometry is NULL; find unlocated rows with geometry IS NULL."
     }
   ],
   "assets": {
@@ -343,8 +343,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 32630,
-      "file:checksum": "1220056aaa3e890483dd5c8515b79812e5a1a2a5768847b59f3a08c3d6acf4fd9f43"
+      "file:size": 32662,
+      "file:checksum": "1220a79489201b170199e105bdaee9ee265dfac6fde5c869aab2fc46a67252f1a1ee"
     },
     "sources": {
       "href": "./forestry-and-land-use-sources.parquet",

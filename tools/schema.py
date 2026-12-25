@@ -70,7 +70,8 @@ EMISSIONS_COLUMNS = [
      "when Climate TRACE publishes no coordinates for the source: a bounding-box filter leaves those rows out, "
      "and a city-aggregated one still joins to city-boundaries by geometry_ref."),
     ("bbox", "struct", "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet "
-     "covering column. Filter on it to skip row groups. NULL where geometry is NULL."),
+     "covering column. Filter on it to skip row groups. Its members are NULL where geometry is NULL; find "
+     "unlocated rows with geometry IS NULL."),
 ]
 
 GAS_SUMMARY = {

@@ -149,7 +149,7 @@ collection carries the same descriptions.
 | `ne_adm0_a3` | string | Added by this mirror: the Natural Earth 1:10m admin-0 code (ADM0_A3, mostly ISO 3166-1 alpha-3) of the country polygon that holds the source point, or of the nearest one within 0.25 degrees. NULL further out at sea. Replaces Climate TRACE's iso3_country, which is GADM data. Natural Earth draws some borders differently from GADM, so a few sources near borders fall in another country. |
 | `ne_country` | string | Added by this mirror: the Natural Earth NAME of that country. |
 | `geometry` | geometry | Added by this mirror: Point at (lon, lat) from the CSV, WKB, OGC:CRS84. Climate TRACE: approximate location; for an aggregated source (county, urban area, ...) the centroid of the area. NULL when Climate TRACE publishes no coordinates for the source: a bounding-box filter leaves those rows out, and a city-aggregated one still joins to city-boundaries by geometry_ref. |
-| `bbox` | struct | Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. NULL where geometry is NULL. |
+| `bbox` | struct | Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. Its members are NULL where geometry is NULL; find unlocated rows with geometry IS NULL. |
 
 ### Sources files (`<sector>-sources.parquet`)
 

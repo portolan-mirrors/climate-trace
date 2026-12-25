@@ -324,7 +324,7 @@
     {
       "name": "bbox",
       "type": "struct",
-      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. NULL where geometry is NULL."
+      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. Its members are NULL where geometry is NULL; find unlocated rows with geometry IS NULL."
     }
   ],
   "assets": {
@@ -336,8 +336,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 32229,
-      "file:checksum": "12205fb0e6b2b60ff5825e860c1dd048e629af562f408d399de8afd5555c49faf4f9"
+      "file:size": 32261,
+      "file:checksum": "1220069bab28147eff558d84c2afcd5c7b94cc5284cb54c3d10daf2f736d0a0beb74"
     },
     "sources": {
       "href": "./fossil-fuel-operations-sources.parquet",

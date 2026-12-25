@@ -21,7 +21,7 @@ GROUP BY gas ORDER BY gas;
 ## How each subsector locates its sources
 
 - Points of individual sources: `bauxite-mining`, `copper-mining`, `iron-mining`.
-- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
+- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -32,7 +32,7 @@ GROUP BY 1 ORDER BY 1;
 
 ## What the subsector-specific fields mean
 
-`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the ones this release's rows carry, with the data schema's unit where it names the same field. Cast after checking:
 
 - `bauxite-mining`: `other1` = Mine type (open pit, underground or both); `other2` = Mine status (Suspended', 'Closed', or 'Operating'); `other3` = Other minerals mined at this asset (Mineral type).
 - `copper-mining`: `other1` = Mine type (open pit, underground or both); `other2` = Mine status (Suspended', 'Closed', or 'Operating'); `other3` = Other minerals mined at this asset (Mineral type).

@@ -23,7 +23,7 @@ GROUP BY gas ORDER BY gas;
 - GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` NULL because the names are GADM's): `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`. This mirror has no GADM polygons (GADM licence).
 <!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/non-residential-onsite-fuel-usage/non-residential-onsite-fuel-usage.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
 - Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in [city-boundaries](../city-boundaries/AGENTS.md): `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`.
-- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
+- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -34,7 +34,7 @@ GROUP BY 1 ORDER BY 1;
 
 ## What the subsector-specific fields mean
 
-`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the ones this release's rows carry, with the data schema's unit where it names the same field. Cast after checking:
 
 - `non-residential-onsite-fuel-usage`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other4` = Biomass_CO2_emission_factor (Tonnes of CO2 per MJ); `other5` = Biomass_CH4_emission_factor (Tonnes of CH4 per MJ); `other6` = Biomass_N2O_emission_factor (Tonnes of N2O per MJ); `other7` = Biomass CO2 emissions (Tonnes of CO2); `other8` = Biomass CH4 emissions (Tonnes of CH4); `other9` = Biomass N2O emissions (Tonnes of N2O); `other10` = FUA_Area (square_km).
 - `residential-onsite-fuel-usage`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other4` = Biomass_CO2_emission_factor (Tonnes of CO2 per MJ); `other5` = Biomass_CH4_emission_factor (Tonnes of CH4 per MJ); `other6` = Biomass_N2O_emission_factor (Tonnes of N2O per MJ); `other7` = Biomass CO2 emissions (Tonnes of CO2); `other8` = Biomass CH4 emissions (Tonnes of CH4); `other9` = Biomass N2O emissions (Tonnes of N2O); `other10` = FUA_Area (square_km).

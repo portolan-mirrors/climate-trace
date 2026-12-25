@@ -24,7 +24,7 @@ GROUP BY gas ORDER BY gas;
 - GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` NULL because the names are GADM's): `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `wetland-fires`. This mirror has no GADM polygons (GADM licence).
 <!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forest-land-clearing/forest-land-clearing.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
 - Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in [city-boundaries](../city-boundaries/AGENTS.md): `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `wetland-fires`.
-- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
+- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -35,14 +35,14 @@ GROUP BY 1 ORDER BY 1;
 
 ## What the subsector-specific fields mean
 
-`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the ones this release's rows carry, with the data schema's unit where it names the same field. Cast after checking:
 
 - `forest-land-clearing`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 - `forest-land-degradation`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 - `forest-land-fires`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 - `net-forest-land`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 - `net-shrubgrass`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
-- `net-soil-organic-carbon`: `other1` = Percentage of the area tilled; `other2` = Percentage of the area not tilled.
+- `net-soil-organic-carbon`: `other1` = Id: level 1 GADM (the data schema lists `other1` as "Percentage of the area tilled"); `other2` = Id: level 2 GADM (the data schema lists `other2` as "Percentage of the area not tilled"); `other3` = Aggregation_type; `other8` = FUA_Area; `other9` = FUA_population_2015.
 - `net-wetland`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 - `removals`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 - `shrubgrass-fires`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.

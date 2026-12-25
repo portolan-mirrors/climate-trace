@@ -21,7 +21,7 @@ GROUP BY gas ORDER BY gas;
 ## How each subsector locates its sources
 
 - Points of individual sources: `aluminum`, `cement`, `chemicals`, `food-beverage-tobacco`, `glass`, `iron-and-steel`, `lime`, `other-chemicals`, `other-manufacturing`, `other-metals`, `petrochemical-steam-cracking`, `pulp-and-paper`, `textiles-leather-apparel`.
-- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
+- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -32,16 +32,15 @@ GROUP BY 1 ORDER BY 1;
 
 ## What the subsector-specific fields mean
 
-`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the ones this release's rows carry, with the data schema's unit where it names the same field. Cast after checking:
 
-- `aluminum`: `other1` = total emissions factor. Aluminium: anode Consumption emissions + anode Production Emissions + Electrolysis Electricity Emissions. Alumina: Refining direct emissions + electricity use emissions (t of CO2 per t of aluminum/alumina); `other2` = total emissions (t of CO2); `other3` = electricity_use_factor (MWh per t of aluminum/alumina); `other4` = electricity_use (MWh); `other5` = grid_emissions_intensity (t of CO2 per MWH); `other6` = Percentage of emissions from smelting (percentage); `other7` = Percent of emissions from fuel combustion (percentage).
-- `cement`: `other1` = Direct and Indirect emissions factor: calcination, fuel use and electricity use (t of CO2 per t of Clinker); `other2` = Direct and Indirect emissions: calcination, fuel use and electricity use (t of CO2); `other3` = Fuel emissions factor (t of CO2 per t Cement); `other4` = electricity_use_factor (MWh per t of cement); `other5` = electricity_use (MWh); `other6` = grid_emissions_intensity (t CO2 per MWH); `other7` = cement_type (‘OPC’, ‘OPC grey’, ‘OPC white’, ‘blended’, ‘blended grey’, ‘blended white’, ‘blast furnace slag’); `other8` = ers_technology (‘alternative_fuel’, ‘ccs_ccus’, ‘clay_calcination’ or any combination of the above); `other9` = clinker_to_cement_ratio (Unitless); `other10` = model_methodology (e.g satellite_monitored or extrapolation or disaggregation).
-- `chemicals`: `other1` = model_methodology (e.g satellite_monitored or extrapolation or disaggregation).
-- `iron-and-steel`: `other1` = Direct and Indirect emissions factor: includes electricity use (t of CO2 per t of steel); `other2` = direct and indirect emissions (T of CO2); `other3` = electricity_use_factor (MWh per t of steel); `other4` = electricity_use (MWh); `other5` = grid_emissions_intensity (t CO2 per MWH); `other6` = model_methodology (e.g satellite_monitored or extrapolation or disaggregation); `other7` = percentage_of_scrap_metal_utilized (fraction); `other8` = Percentage of IPPU emissions (%).
+- `aluminum`: `other1` = total emissions factor. Aluminium: anode Consumption emissions + anode Production Emissions + Electrolysis Electricity Emissions. Alumina: Refining direct emissions + electricity use emissions (t of CO2 per t of aluminum/alumina); `other2` = total emissions (t of CO2); `other3` = electricity_use_factor (MWh per t of aluminum/alumina); `other4` = electricity_use (MWh); `other5` = grid_emissions_intensity (t of CO2 per MWH); `other6` = Percentage of emissions from smelting (percentage); `other7` = Percent of emissions from fuel combustion (percentage); `other8` = field_not_included; `other9` = field_not_included; `other10` = field_not_included.
+- `cement`: `other1` = Direct and Indirect emissions factor: calcination, fuel use and electricity use (t of CO2 per t of Clinker); `other2` = Calcination emissions factor (the data schema lists `other2` as "Direct and Indirect emissions: calcination, fuel use and electricity use"); `other3` = Fuel emissions factor (t of CO2 per t Cement); `other4` = electricity_use_factor (MWh per t of cement); `other5` = electricity_use (MWh); `other6` = grid_emissions_intensity (t CO2 per MWH); `other7` = cement_type (‘OPC’, ‘OPC grey’, ‘OPC white’, ‘blended’, ‘blended grey’, ‘blended white’, ‘blast furnace slag’); `other8` = ers_technology (‘alternative_fuel’, ‘ccs_ccus’, ‘clay_calcination’ or any combination of the above); `other9` = clinker_to_cement_ratio (Unitless); `other10` = model_methodology (e.g satellite_monitored or extrapolation or disaggregation).
+- `iron-and-steel`: `other1` = Direct and Indirect emissions factor: includes electricity use (t of CO2 per t of steel); `other2` = direct and indirect emissions (T of CO2); `other3` = electricity_use_factor (MWh per t of steel); `other4` = electricity_use (MWh); `other5` = grid_emissions_intensity (t CO2 per MWH); `other6` = model_methodology (e.g satellite_monitored or extrapolation or disaggregation); `other7` = percentage_of_scrap_metal_utilized (fraction); `other8` = Percentage of IPPU emissions (%); `other9` = field_not_included; `other10` = field_not_included.
 - `other-chemicals`: `other1` = Original sector from reporting entity; `other2` = Data source; `other3` = Original asset ID from data source.
 - `other-manufacturing`: `other1` = Original sector from reporting entity; `other2` = Data source; `other3` = Original asset ID from data source.
 - `other-metals`: `other1` = Original sector from reporting entity; `other2` = Data source; `other3` = Original asset ID from data source.
-- `petrochemical-steam-cracking`: `other1` = co-located petrochemical facility id.
+- `petrochemical-steam-cracking`: `other1` = co-located petrochemical facility id; `other3` = % combustion; `other4` = % fugitive and processing; `other5` = % flaring.
 - `pulp-and-paper`: `other1` = model_methodology (e.g satellite_monitored or extrapolation or disaggregation).
 
 ## Recipes

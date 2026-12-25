@@ -333,7 +333,7 @@
     {
       "name": "bbox",
       "type": "struct",
-      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. NULL where geometry is NULL."
+      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. Its members are NULL where geometry is NULL; find unlocated rows with geometry IS NULL."
     }
   ],
   "assets": {
@@ -345,8 +345,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 35614,
-      "file:checksum": "1220b1fdf7a429016dd22ce714980099a4524c0e93b2bf0fc82bb707eb49d49424c2"
+      "file:size": 35646,
+      "file:checksum": "122094b14ada580db4f02dc37b9b946e21492207f41ff8f2094fe476b6fe33a6a435"
     },
     "sources": {
       "href": "./manufacturing-sources.parquet",

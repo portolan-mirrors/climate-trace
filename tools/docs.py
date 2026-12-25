@@ -73,8 +73,17 @@ def schema_fields(state: dict) -> dict:
     return state.get("documents", {}).get("data-schema", {}).get("fields", {})
 
 
+# Availability markers the data schema puts where a unit would go.
+NOT_UNITS = {"n/a", "na", "field not included", "field_not_included", "license restricted"}
+
+
 def with_units(text: str, units: str) -> str:
-    return f"{text} ({units})" if text and units else text or ""
+    """'text (units)', leaving out a unit that repeats the text or is an
+    availability marker rather than a unit."""
+    text, units = (text or "").strip(), (units or "").strip()
+    if not units or units.lower() in NOT_UNITS or units.lower() == text.lower():
+        return text
+    return f"{text} ({units})" if text else units
 
 
 def cell(text: str) -> str:
@@ -117,8 +126,7 @@ def field_notes(facts: dict, state: dict) -> list[str]:
             parts.append(f"`emissions_factor`: {fld['emissions_factor']}")
         if fld.get("capacity_factor"):
             parts.append(f"`capacity_factor`: {with_units(fld['capacity_factor'], fld.get('capacity_factor_units', ''))}")
-        parts += [f"`{n}`: {name}" + (f" ({unit})" if unit and unit.upper() != "N/A" else "")
-                  for n, name, unit in others_of(d)]
+        parts += [f"`{n}`: {label}" for n, label in other_fields(facts["subsectors"][s], d)]
         gran = facts["subsectors"][s].get("temporal_granularity")
         if gran:
             parts.append(f"time step: {', '.join(gran) if isinstance(gran, list) else gran}")
@@ -127,10 +135,23 @@ def field_notes(facts: dict, state: dict) -> list[str]:
     return out
 
 
-def others_of(d: dict) -> list[list[str]]:
-    """The other fields the schema names, without its "field_not_included"
-    placeholders."""
-    return [o for o in d.get("other", []) if o[1].lower() != "field_not_included"]
+def other_fields(sub_facts: dict, d: dict) -> list[tuple[str, str]]:
+    """(field, label) for each other<n> of a subsector. The data's own
+    other<n>_def (measured into climatetrace:other_fields) names the field;
+    the data schema adds its unit where it names the same field, and is
+    quoted as disagreeing where it names another. A field only the schema
+    lists is left out: the data does not carry it."""
+    schema_by_field = {n: (name, unit) for n, name, unit in d.get("other", [])}
+    out = []
+    for field, names in sorted(sub_facts.get("other_fields", {}).items(), key=lambda kv: int(kv[0][5:])):
+        label = " / ".join(names)
+        sname, unit = schema_by_field.get(field, ("", ""))
+        if sname and sname.lower() in (n.lower() for n in names):
+            label = with_units(label, unit)
+        elif sname and sname.lower() not in NOT_UNITS:
+            label += f" (the data schema lists `{field}` as \"{sname}\")"
+        out.append((field, label))
+    return out
 
 
 def unlocated_query(sector: str) -> list[str]:
@@ -316,21 +337,22 @@ def sector_agents(sector: str, facts: dict, state: dict) -> str:
         lines.append(f"- Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in "
                      f"[city-boundaries](../city-boundaries/AGENTS.md): {', '.join(f'`{s}`' for s in city_subs)}.")
     lines += [
-        "- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any "
-        "bounding-box filter. Count them before a spatial analysis:",
+        "- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any "
+        "bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:",
         "",
         *unlocated_query(sector),
         "",
         "## What the subsector-specific fields mean",
         "",
-        "`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:",
+        "`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the "
+        "ones this release's rows carry, with the data schema's unit where it names the same field. Cast after "
+        "checking:",
         "",
     ]
     for s in subs:
-        others = others_of(defs.get(s, {}))
+        others = other_fields(facts["subsectors"][s], defs.get(s, {}))
         if others:
-            lines.append(f"- `{s}`: " + "; ".join(
-                f"`{n}` = {nm}" + (f" ({u})" if u and u.upper() != "N/A" else "") for n, nm, u in others) + ".")
+            lines.append(f"- `{s}`: " + "; ".join(f"`{n}` = {label}" for n, label in others) + ".")
     unc = uncertainty_fields(facts)
     if unc:
         lines.append("")

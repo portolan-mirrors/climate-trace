@@ -83,6 +83,25 @@ for path, text in texts:
             if f"[{label}]({href})" not in rendered:
                 errors.append(f"{rel}: no navigation link [{label}]({href})")
 
+# The field labels: the data's names win, the schema's unit is added only
+# where it names the same field, a disagreement is quoted, and markers are
+# not units.
+import docs  # noqa: E402
+
+sub = {"other_fields": {"other1": ["Id: level 1 GADM"], "other2": ["electricity_use"], "other4": ["model"]}}
+schema_entry = {"other": [["other1", "Percentage of the area tilled", "%"], ["other2", "electricity_use", "MWh"],
+                          ["other3", "only in the schema", "t"]]}
+got = dict(docs.other_fields(sub, schema_entry))
+want = {"other1": 'Id: level 1 GADM (the data schema lists `other1` as "Percentage of the area tilled")',
+        "other2": "electricity_use (MWh)", "other4": "model"}
+if got != want:
+    errors.append(f"other_fields: {got}, expected {want}")
+for args, expected in ((("Output", "USD"), "Output (USD)"), (("License restricted", "License restricted"),
+                       "License restricted"), (("utilization", "Field not included"), "utilization"),
+                       (("", ""), "")):
+    if docs.with_units(*args) != expected:
+        errors.append(f"with_units{args} = {docs.with_units(*args)!r}, expected {expected!r}")
+
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)

@@ -21,7 +21,7 @@ GROUP BY gas ORDER BY gas;
 ## How each subsector locates its sources
 
 - Points of individual sources: `coal-mining`, `oil-and-gas-production`, `oil-and-gas-refining`, `oil-and-gas-transport`.
-- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
+- A source without coordinates has a NULL `geometry` (and NULL `bbox` members), so the tiles and any bounding-box filter leave it out. Count them (`geometry IS NULL`) before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -32,11 +32,12 @@ GROUP BY 1 ORDER BY 1;
 
 ## What the subsector-specific fields mean
 
-`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+`other1` to `other10` are text. Each row's `other<n>_def` names its field; the names below are the ones this release's rows carry, with the data schema's unit where it names the same field. Cast after checking:
 
-- `coal-mining`: `other1` = Coal Type; `other2` = Coal Grade; `other3` = Total Reserves (Proven and Probable) (Million tonnes); `other4` = Total Resource (Inferred, Indicated, Measured) (Million Tonnes); `other5` = Primary Consumer, Destination; `other6` = Coal Plant, Steel Plant, Terminal; `other7` = Mine Depth (m); `other8` = Mine Size (km^2).
-- `oil-and-gas-production`: `other1` = basin name.
-- `oil-and-gas-transport`: `other1` = basin polygon.
+- `coal-mining`: `other1` = Coal Type; `other2` = Coal Grade; `other3` = Total Reserves (Proven and Probable) (Million tonnes); `other4` = Total Resource (Inferred, Indicated, Measured) (Million Tonnes); `other5` = Primary Consumer, Destination; `other6` = Coal Plant, Steel Plant, Terminal; `other7` = Mine Depth  (the data schema lists `other7` as "Mine Depth"); `other8` = Mine Size  (the data schema lists `other8` as "Mine Size"); `other9` = GEM Wiki Page (ENG); `other10` = Emissions from fuel combustion.
+- `oil-and-gas-production`: `other1` = basin name; `other2` = emissions from combustion; `other3` = emissions from fugitive; `other4` = emissions from flaring; `other5` = emissions from venting; `other6` = emissions from land use.
+- `oil-and-gas-refining`: `other3` = % combustion; `other4` = % fugitive and processing; `other5` = % flaring.
+- `oil-and-gas-transport`: `other1` = basin polygon; `other2` = emissions from combustion; `other3` = emissions from fugitive; `other4` = emissions from flaring; `other5` = emissions from venting; `other6` = emissions from land use.
 
 ## Recipes
 

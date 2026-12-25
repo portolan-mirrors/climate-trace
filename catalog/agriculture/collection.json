@@ -329,7 +329,7 @@
     {
       "name": "bbox",
       "type": "struct",
-      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. NULL where geometry is NULL."
+      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. Its members are NULL where geometry is NULL; find unlocated rows with geometry IS NULL."
     }
   ],
   "assets": {
@@ -341,8 +341,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 35835,
-      "file:checksum": "1220eea622012a9891283d659ce8cf27bb3a1e5f52ad6e61c29b48a47f34d39e576a"
+      "file:size": 35867,
+      "file:checksum": "12201c879058454bd9882bdaa05e347b5ea4a7cce9ab5c04a4741b150c4bba92a14f"
     },
     "sources": {
       "href": "./agriculture-sources.parquet",
