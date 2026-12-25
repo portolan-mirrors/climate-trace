@@ -130,8 +130,10 @@ runs every Monday at 07:23 UTC:
    not touched.
 3. **publish**: merges the fragments into `state/release.json` file by file (a file whose rows did not
    change keeps its recorded facts; a new release must bring every collection), rewrites the STAC and docs
-   with `tools/stac.py`, and runs the gates. Only then are the staged files copied onto the live paths
-   (server-side, within the bucket) and the metadata uploaded, and every documented query runs against the
+   with `tools/stac.py`, and runs the gates. `tools/sync.py verify --staged` then checks every data file the new
+   state records, by size and S3 ETag, against the bucket with the staged files laid over it. Only then are
+   the staged files copied onto the live paths (server-side, within the bucket, each copy checked) and the
+   metadata uploaded, and every documented query runs against the
    bucket. A failed build or gate leaves the live catalog as it was.
 4. **commit**: `github-actions[bot]` commits `state/` and the changed tracked files to `main`, only after
    the bucket was published.

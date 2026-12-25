@@ -406,6 +406,24 @@ def interleave(parts: list[Path], dest: Path, size: int) -> None:
         writer.close()
 
 
+# tools/publish.py uploads in one part below this size, and in parts of this
+# size from it on; the sync's server-side copies use the same settings.
+S3_PART = 64 * 1024 * 1024
+
+
+def s3_etag(path: Path) -> str:
+    """The ETag S3 gives this file when uploaded as tools/publish.py does:
+    the MD5 below S3_PART, else the MD5 of the 64 MiB part MD5s, "-<parts>"."""
+    if path.stat().st_size < S3_PART:
+        return md5_file(path)
+    outer, parts = hashlib.md5(), 0  # noqa: S324 - matches the S3 ETag
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(S3_PART), b""):
+            outer.update(hashlib.md5(chunk).digest())  # noqa: S324
+            parts += 1
+    return f"{outer.hexdigest()}-{parts}"
+
+
 # Part sizes S3 clients commonly use for multipart uploads, in MiB.
 _PART_MIB = (8, 16, 5, 10, 15, 32, 50, 64, 100, 128, 256, 512)
 

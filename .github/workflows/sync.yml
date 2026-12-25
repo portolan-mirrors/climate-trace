@@ -232,29 +232,20 @@ jobs:
       # Server-side copies within the bucket, so no data leaves AWS. The
       # 64 MiB multipart threshold matches tools/publish.py, so a copied
       # object has the ETag an upload would have had.
-      # Before any live path changes: the whole new catalog must resolve
-      # against the live bucket with this run's staged files laid over it.
-      - name: Preflight the catalog with the staged data
-        run: python3 tools/publish.py --preflight-only --overlay-staged "${{ github.run_id }}"
+      # Before any live path changes: every data file the merged state
+      # records must be in the bucket with its recorded size and ETag, with
+      # this run's staged files laid over the live ones.
+      - name: Check the data with the staged files
+        run: python3 tools/sync.py verify --staged "${{ github.run_id }}"
+      # Server-side copies within the bucket, so no data leaves AWS, with
+      # the 64 MiB parts tools/publish.py uploads with, so the copy has the
+      # ETag the state records. Each copy is checked; a path whose staged
+      # copy is gone counts as done only when the live object matches.
       - name: Promote the staged data files
-        env:
-          STAGE: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
         run: |
-          aws configure set default.s3.multipart_threshold 64MB
-          aws configure set default.s3.multipart_chunksize 64MB
           cat "$RUNNER_TEMP"/fragments/*/*.upload.txt | sort -u > promote.txt
-          echo "promoting:"; cat promote.txt
-          while read -r path; do
-            [ -n "$path" ] || continue
-            # A re-run after a partial clean-up: the object was promoted
-            # already. The strict preflight below checks the live copy
-            # against the recorded size and checksum either way.
-            if ! aws s3 ls "$STAGE/$path" > /dev/null; then
-              echo "already promoted: $path"
-              continue
-            fi
-            aws s3 cp --only-show-errors "$STAGE/$path" "$DATA_PREFIX/$path"
-          done < promote.txt
+          python3 tools/sync.py promote "${{ github.run_id }}" promote.txt
+          python3 tools/sync.py verify
       # One strict preflight over all the metadata before any of it goes up,
       # then items.parquet before the collection JSON that records it.
       - name: Publish the metadata

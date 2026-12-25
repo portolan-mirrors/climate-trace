@@ -158,6 +158,53 @@ check(set(sync.changed_files(STATE, newer)) == {"waste/b/b.parquet", "waste/wast
 fragment = {"version": "v5.15.0", "collections": {"power": sector_facts("")}}
 check(len(sync.changed_files(STATE, fragment)) == 4, "a new release must upload every file of the fragment")
 
+# verify and promote against a fake bucket.
+try:
+    from botocore.exceptions import ClientError
+except ImportError:  # botocore absent: verify/promote cannot run anyway
+    ClientError = None
+
+if ClientError is not None:
+    class FakeS3:
+        def __init__(self, objects):
+            self.objects = dict(objects)
+
+        def head_object(self, Bucket, Key):
+            if Key not in self.objects:
+                raise ClientError({"Error": {"Code": "404"}}, "HeadObject")
+            size, etag = self.objects[Key]
+            return {"ContentLength": size, "ETag": f'"{etag}"'}
+
+        def copy(self, source, bucket, key, Config=None):
+            self.objects[key] = self.objects[source["Key"]]
+
+    small = {"collections": {}, "cities": {"size": 5, "etag": "c1", "tiles": {"size": 6, "etag": "t1"}}}
+    live = {"p/city-boundaries/city-boundaries.parquet": (5, "c0"),
+            "p/city-boundaries/city-boundaries.pmtiles": (6, "t1"),
+            "p/_staging/9/city-boundaries/city-boundaries.parquet": (5, "c1")}
+    fake = FakeS3(live)
+    check(len(sync.verify(small, conn=(fake, "b", "p"))) == 1, "verify missed a live ETag mismatch")
+    check(sync.verify(small, "9", conn=(fake, "b", "p")) == [], "verify ignored the staged overlay")
+    sync.promote(small, "9", ["city-boundaries/city-boundaries.parquet"], conn=(fake, "b", "p"))
+    check(sync.verify(small, conn=(fake, "b", "p")) == [], "promotion did not reach the live path")
+    # A re-run after the staged copy is gone: done, since the live copy matches.
+    del fake.objects["p/_staging/9/city-boundaries/city-boundaries.parquet"]
+    sync.promote(small, "9", ["city-boundaries/city-boundaries.parquet"], conn=(fake, "b", "p"))
+    # Gone and not matching: refuse.
+    fake.objects["p/city-boundaries/city-boundaries.parquet"] = (5, "c0")
+    try:
+        sync.promote(small, "9", ["city-boundaries/city-boundaries.parquet"], conn=(fake, "b", "p"))
+        errors.append("promote accepted a missing staged copy over a stale live object")
+    except SystemExit:
+        pass
+    # A staged copy that is not the recorded file: refuse before copying.
+    fake.objects["p/_staging/9/city-boundaries/city-boundaries.parquet"] = (5, "wrong")
+    try:
+        sync.promote(small, "9", ["city-boundaries/city-boundaries.parquet"], conn=(fake, "b", "p"))
+        errors.append("promote copied a staged object that is not the recorded one")
+    except SystemExit:
+        pass
+
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)

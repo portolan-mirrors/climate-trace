@@ -129,7 +129,8 @@ def build_subsector(sector: str, subsector: str, zips: dict[str, Path], version:
         facts = subsector_facts(con, dest)
         facts["gas_rows"] = gas_rows
         facts["hash"] = ct.row_hash(con, dest)
-        facts.update(size=dest.stat().st_size, checksum=ct.sha256_file(dest), md5=ct.md5_file(dest))
+        facts.update(size=dest.stat().st_size, checksum=ct.sha256_file(dest), md5=ct.md5_file(dest),
+                     etag=ct.s3_etag(dest))
         con.close()
         log(f"  {sector}/{subsector}: {facts['rows']:,} rows, {facts['sources']:,} sources, "
             f"{facts['size'] / 1e6:,.1f} MB in {time.time() - t0:,.0f} s")
@@ -279,6 +280,7 @@ def build_sources(con, sector: str, files: list[Path], year: int, workdir: Path)
         "size": dest.stat().st_size,
         "checksum": ct.sha256_file(dest),
         "md5": ct.md5_file(dest),
+        "etag": ct.s3_etag(dest),
         "breaks": style_breaks(con, dest),
         "subsector_counts": dict(con.execute(
             f"SELECT subsector, count(*) FROM read_parquet({p}) GROUP BY 1 ORDER BY 1").fetchall()),
@@ -340,7 +342,8 @@ def build_tiles(con, sector: str) -> dict:
          "--order-descending-by=co2e_100yr", "--no-tile-stats", str(seq)],
         check=True)
     seq.unlink()
-    return {"size": out.stat().st_size, "checksum": ct.sha256_file(out), "md5": ct.md5_file(out), "layer": "sources"}
+    return {"size": out.stat().st_size, "checksum": ct.sha256_file(out), "md5": ct.md5_file(out),
+            "etag": ct.s3_etag(out), "layer": "sources"}
 
 
 def package_zips(sector: str, version: str, raw: Path | None, heads: dict) -> dict[str, Path]:
@@ -436,6 +439,7 @@ def build_cities(version: str, raw: Path | None, memory: str, threads: int) -> d
         ).fetchone()
         facts = {"rows": n, "bbox": outward((xmin, ymin, xmax, ymax)), "hash": ct.row_hash(con, dest),
                  "size": dest.stat().st_size, "checksum": ct.sha256_file(dest), "md5": ct.md5_file(dest),
+                 "etag": ct.s3_etag(dest),
                  "package": up}
         seq = workdir / "cities.geojsonl"
         con.execute(f"""COPY (SELECT geometry_ref, name, geometry FROM read_parquet({p}))
@@ -445,6 +449,7 @@ def build_cities(version: str, raw: Path | None, memory: str, threads: int) -> d
                         "-Z0", "-z10", "--coalesce-densest-as-needed", "--extend-zooms-if-still-dropping",
                         "--no-tile-stats", str(seq)], check=True)
         facts["tiles"] = {"size": out.stat().st_size, "checksum": ct.sha256_file(out), "md5": ct.md5_file(out),
+                          "etag": ct.s3_etag(out),
                           "layer": "cities"}
         con.close()
     finally:
@@ -510,7 +515,7 @@ def refacts(state: dict, sectors: list[str], args) -> None:
                 dest = CATALOG / sector / sub / f"{sub}.parquet"
                 if dest.stat().st_size != old["size"] or ct.sha256_file(dest) != old["checksum"]:
                     raise RuntimeError(f"{dest}: not the file the state records")
-                old.update(subsector_facts(con, dest))
+                old.update(subsector_facts(con, dest), etag=ct.s3_etag(dest))
                 log(f"  refacts {sector}/{sub}")
             files = [CATALOG / sector / s / f"{s}.parquet" for s in sorted(facts["subsectors"])]
             year = summary_year(con, files)
@@ -522,6 +527,15 @@ def refacts(state: dict, sectors: list[str], args) -> None:
             if changed:
                 facts["built"] = now()
             log(f"{sector}: sources file and tiles rebuilt" + (" (rows changed)" if changed else ""))
+        cities = state.get("cities")
+        if cities:
+            # The city files are not rebuilt; only their upload identities
+            # are recorded, after checking they are the files the state names.
+            for facts, path in ((cities, CATALOG / "city-boundaries" / "city-boundaries.parquet"),
+                                (cities["tiles"], CATALOG / "city-boundaries" / "city-boundaries.pmtiles")):
+                if ct.sha256_file(path) != facts["checksum"]:
+                    raise RuntimeError(f"{path}: not the file the state records")
+                facts["etag"] = ct.s3_etag(path)
         con.close()
     finally:
         shutil.rmtree(workdir, ignore_errors=True)

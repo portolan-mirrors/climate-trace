@@ -230,6 +230,93 @@ def changed_files(old: dict, new: dict) -> list[str]:
     return sorted(p for p, c in after.items() if before.get(p) != c)
 
 
+def expected_objects(state: dict) -> dict[str, tuple[int, str]]:
+    """Path under catalog/ -> (size, ETag) of every data file the state
+    records, as tools/publish.py or the promotion leaves it in the bucket."""
+    out = {}
+    for sector, facts in state.get("collections", {}).items():
+        for sub, f in facts["subsectors"].items():
+            out[f"{sector}/{sub}/{sub}.parquet"] = (f["size"], f["etag"])
+        out[f"{sector}/{sector}-sources.parquet"] = (facts["sources"]["size"], facts["sources"]["etag"])
+        out[f"{sector}/{sector}.pmtiles"] = (facts["tiles"]["size"], facts["tiles"]["etag"])
+    if "cities" in state:
+        c = state["cities"]
+        out["city-boundaries/city-boundaries.parquet"] = (c["size"], c["etag"])
+        out["city-boundaries/city-boundaries.pmtiles"] = (c["tiles"]["size"], c["tiles"]["etag"])
+    return out
+
+
+def bucket_client():
+    """(client, bucket, prefix) for write_prefix in catalog.publish.yaml,
+    with the PUBLISH_* overrides tools/publish.py honours."""
+    import publish
+
+    config = publish.load_config()
+    bucket, prefix = publish.split_s3_uri(config["write_prefix"])
+    return publish.s3_client(publish.aws_session(config), config), bucket, prefix
+
+
+def head(client, bucket: str, key: str) -> tuple[int, str] | None:
+    """(size, ETag) of an object, None when it does not exist. Any other
+    error is raised: an unreadable object is not an absent one."""
+    from botocore.exceptions import ClientError
+
+    try:
+        r = client.head_object(Bucket=bucket, Key=key)
+    except ClientError as exc:
+        if exc.response.get("Error", {}).get("Code") in ("404", "NoSuchKey", "NotFound"):
+            return None
+        raise
+    return r["ContentLength"], r["ETag"].strip('"')
+
+
+def verify(state: dict, staged_run: str | None = None, conn=None) -> list[str]:
+    """Every data file the state records, checked by size and ETag against
+    the live bucket, or, with staged_run, against the bucket as it will be
+    once that run's staged files are promoted. Returns the mismatches."""
+    client, bucket, prefix = conn or bucket_client()
+    problems = []
+    for path, want in sorted(expected_objects(state).items()):
+        got = None
+        if staged_run:
+            got = head(client, bucket, f"{prefix}/_staging/{staged_run}/{path}")
+        if got is None:
+            got = head(client, bucket, f"{prefix}/{path}")
+        if got is None:
+            problems.append(f"{path}: not in the bucket")
+        elif got != want:
+            problems.append(f"{path}: the bucket holds {got[0]} bytes, ETag {got[1]}; "
+                            f"the state records {want[0]} bytes, ETag {want[1]}")
+    return problems
+
+
+def promote(state: dict, run: str, paths: list[str], conn=None) -> None:
+    """Copy each staged file onto its live path (server-side), then confirm
+    the live object is the one the state records. A path whose staged copy
+    is gone counts as done only if the live object already matches."""
+    import publish
+
+    client, bucket, prefix = conn or bucket_client()
+    want = expected_objects(state)
+    for path in paths:
+        if path not in want:
+            raise SystemExit(f"{path}: staged but not a data file of the merged state")
+        live = f"{prefix}/{path}"
+        staged = f"{prefix}/_staging/{run}/{path}"
+        source = head(client, bucket, staged)
+        if source is None:
+            if head(client, bucket, live) != want[path]:
+                raise SystemExit(f"{path}: no staged copy, and the live object is not the recorded one")
+            print(f"already promoted: {path}")
+            continue
+        if source != want[path]:
+            raise SystemExit(f"{path}: the staged copy is {source}, the state records {want[path]}")
+        client.copy({"Bucket": bucket, "Key": staged}, bucket, live, Config=publish.transfer_config())
+        if head(client, bucket, live) != want[path]:
+            raise SystemExit(f"{path}: the live object after the copy is not the recorded one")
+        print(f"promoted: {path}")
+
+
 ALL = [*ct.SECTORS, "city-boundaries"]
 
 
@@ -273,6 +360,11 @@ def main(argv=None) -> int:
     p.add_argument("--only", help="comma-separated collections to consider (default: all)")
     m = sub.add_parser("merge", help="merge build fragments into state/release.json")
     m.add_argument("fragments", type=Path, help="directory of *.json fragments")
+    v = sub.add_parser("verify", help="check every recorded data file in the bucket by size and ETag")
+    v.add_argument("--staged", metavar="RUN_ID", help="as if this run's staged files were promoted")
+    pr = sub.add_parser("promote", help="copy a run's staged data files onto their live paths")
+    pr.add_argument("run", help="the run id of _staging/<run id>/")
+    pr.add_argument("paths", type=Path, help="file listing the paths under catalog/ to promote")
     c = sub.add_parser("changed", help="data files whose content differs between two states")
     c.add_argument("old", type=Path)
     c.add_argument("new", type=Path)
@@ -303,6 +395,19 @@ def main(argv=None) -> int:
         STATE.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n")
         print(json.dumps({"changed": changed}))
         github_output("changed", json.dumps(changed))
+        return 0
+    if args.cmd == "verify":
+        problems = verify(state, args.staged)
+        for line in problems:
+            print(f"error  {line}")
+        if problems:
+            return 1
+        print("OK: every data file the state records is in the bucket"
+              + (f" (with the files staged by run {args.staged})" if args.staged else ""))
+        return 0
+    if args.cmd == "promote":
+        paths = [p for p in args.paths.read_text().split() if p]
+        promote(state, args.run, paths)
         return 0
     old = json.loads(args.old.read_text())
     new = json.loads(args.new.read_text())
