@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Offline tests of the sync decisions in tools/sync.py.
+
+The upstream listing is replaced by fixtures, so nothing touches the
+network. Covered: a quiet week does nothing; a newer release with every
+package makes every collection due; a newer release without packages is a
+notice only; a republished package makes only its sector due; merge keeps
+the recorded facts of unchanged files, takes changed ones, refuses a
+partial new release; and `changed` lists only files whose rows changed.
+
+Run: python3 tests/test_sync_tool.py
+"""
+from __future__ import annotations
+
+import copy
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import ct  # noqa: E402
+import sync  # noqa: E402
+
+V = "v5.10.0"
+errors: list[str] = []
+
+
+def check(cond: bool, what: str) -> None:
+    if not cond:
+        errors.append(what)
+
+
+def sector_facts(tag: str) -> dict:
+    return {
+        "packages": {g: {"etag": f"e-{g}", "size": 10} for g in ct.GASES},
+        "subsectors": {"a": {"hash": f"ha{tag}", "checksum": f"ca{tag}"},
+                       "b": {"hash": "hb", "checksum": "cb"}},
+        "sources": {"hash": f"hs{tag}", "checksum": f"cs{tag}"},
+        "tiles": {"checksum": f"ct{tag}"},
+        "summary_year": 2025,
+        "built": f"2026-01-0{len(tag) + 1}T00:00:00Z",
+    }
+
+
+STATE = {
+    "version": V,
+    "built": "2026-01-01T00:00:00Z",
+    "collections": {s: sector_facts("") for s in ct.SECTORS},
+    "cities": {"hash": "hc", "checksum": "cc", "tiles": {"checksum": "tc"},
+               "package": {"etag": "g", "size": 5}, "built": "2026-01-01T00:00:00Z"},
+}
+
+
+def fake_listing(versions: list[str], packages: dict[str, dict], gpkg: dict | None):
+    def list_bucket(prefix: str = "", delimiter: str = ""):
+        if delimiter:
+            return [], [f"{v}/" for v in versions] + ["latest/", "raster/"]
+        if prefix.endswith("geometries.gpkg.zip"):
+            return ([{"key": prefix, **gpkg}] if gpkg else []), []
+        return [{"key": k, **o} for k, o in packages.items() if k.startswith(prefix)], []
+    return list_bucket
+
+
+def recorded_packages(version: str = V, change: str | None = None) -> dict[str, dict]:
+    out = {}
+    for s in ct.SECTORS:
+        for g in ct.GASES:
+            etag = "new" if (s == change and g == "ch4") else f"e-{g}"
+            out[ct.package_key(version, g, s)] = {"etag": etag, "size": 10}
+    return out
+
+
+def run_probe(versions, packages, gpkg={"etag": "g", "size": 5}):
+    sync.list_bucket = fake_listing(versions, packages, gpkg)
+    return sync.probe(copy.deepcopy(STATE))
+
+
+# A quiet week.
+r = run_probe([V], recorded_packages())
+check(r["due"] == [] and r["version"] == V, f"quiet week: {r}")
+
+# A newer release without static packages is a notice only.
+r = run_probe([V, "v5.14.0"], recorded_packages())
+check(r["due"] == [] and any("v5.14.0" in n for n in r["notices"]), f"release without packages: {r}")
+
+# A newer release with every package: everything is due.
+pk = {**recorded_packages(), **recorded_packages("v5.15.0")}
+r = run_probe([V, "v5.14.0", "v5.15.0"], pk)
+check(r["version"] == "v5.15.0" and set(r["due"]) == {*ct.SECTORS, "city-boundaries"}, f"new release: {r}")
+
+# A newer release with only some packages waits.
+partial = {k: v for k, v in recorded_packages("v5.15.0").items() if "/power.zip" in k}
+r = run_probe([V, "v5.15.0"], {**recorded_packages(), **partial})
+check(r["due"] == [] and any("part" in n for n in r["notices"]), f"partial release: {r}")
+
+# One republished package: only its sector.
+r = run_probe([V], recorded_packages(change="waste"))
+check(r["due"] == ["waste"], f"republished waste: {r}")
+
+# A republished GeoPackage: only the cities.
+r = run_probe([V], recorded_packages(), gpkg={"etag": "g2", "size": 5})
+check(r["due"] == ["city-boundaries"], f"republished gpkg: {r}")
+
+# merge: an unchanged rebuild keeps the recorded facts and built time.
+frag = {"version": V, "built": "2026-02-01T00:00:00Z", "collections": {"power": sector_facts("")}}
+frag["collections"]["power"]["subsectors"]["a"]["checksum"] = "other-bytes"
+frag["collections"]["power"]["built"] = "2026-02-01T00:00:00Z"
+new, changed = sync.merge(copy.deepcopy(STATE), [frag])
+check(changed == [], f"unchanged merge reported {changed}")
+check(new["collections"]["power"]["subsectors"]["a"]["checksum"] == "ca", "unchanged file lost its recorded checksum")
+check(new["collections"]["power"]["built"] == STATE["collections"]["power"]["built"], "unchanged sector got a new built")
+check(new["built"] == STATE["built"], "unchanged merge moved the root built time")
+
+# merge: one changed subsector replaces only that file's facts.
+frag = {"version": V, "built": "2026-02-01T00:00:00Z", "collections": {"power": sector_facts("x")}}
+frag["collections"]["power"]["sources"] = dict(STATE["collections"]["power"]["sources"])
+new, changed = sync.merge(copy.deepcopy(STATE), [frag])
+check(changed == ["power"], f"changed merge reported {changed}")
+check(new["collections"]["power"]["subsectors"]["a"]["hash"] == "hax", "changed file not taken")
+check(new["collections"]["power"]["sources"]["checksum"] == "cs", "unchanged sources file not kept")
+
+# merge: a new release must bring every collection.
+frag = {"version": "v5.15.0", "built": "2026-02-01T00:00:00Z", "collections": {"power": sector_facts("")}}
+try:
+    sync.merge(copy.deepcopy(STATE), [frag])
+    errors.append("a partial new release merged")
+except SystemExit:
+    pass
+
+# changed: only files whose rows changed; everything on a new release.
+newer = copy.deepcopy(STATE)
+newer["collections"]["waste"]["subsectors"]["b"]["hash"] = "hb2"
+check(sync.changed_files(STATE, newer) == ["waste/b/b.parquet"], f"changed: {sync.changed_files(STATE, newer)}")
+newer["collections"]["waste"]["sources"]["hash"] = "hs2"
+check(set(sync.changed_files(STATE, newer)) == {"waste/b/b.parquet", "waste/waste-sources.parquet",
+                                                 "waste/waste.pmtiles"}, "sources change must carry its tiles")
+fragment = {"version": "v5.15.0", "collections": {"power": sector_facts("")}}
+check(len(sync.changed_files(STATE, fragment)) == 4, "a new release must upload every file of the fragment")
+
+if errors:
+    print("\n".join(f"error  {e}" for e in errors))
+    raise SystemExit(1)
+print("OK: the sync probe, merge and changed-file decisions behave as documented")

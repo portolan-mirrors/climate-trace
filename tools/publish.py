@@ -20,7 +20,8 @@ inherited from what a bucket listing can tell you:
   CONTENT_TYPES.
 - Multipart-uploaded objects have a compound ETag that is not an MD5. Those are
   compared on size alone.
-- ``--force`` skips the listing entirely.
+- ``--force`` re-uploads every selected file; the listing still runs,
+  because the preflight needs it.
 
 **It never deletes.** Removing a file from the published directory does not
 unpublish it. Delete the object yourself if that is what you meant.
@@ -105,7 +106,9 @@ def load_config(path: Path = CONFIG) -> dict[str, str]:
     nesting to it.
 
     ``write_prefix``, ``public_base`` and ``publish_dir`` are required.
-    ``region`` and ``profile`` are optional scalars and may be absent or empty.
+    ``region``, ``profile`` and ``endpoint_url`` are optional scalars and may
+    be absent or empty. ``endpoint_url`` targets an S3-compatible host such
+    as Source Cooperative, which does not serve from AWS S3.
     """
     config: dict[str, str] = {}
     for line in path.read_text().splitlines():
@@ -117,6 +120,18 @@ def load_config(path: Path = CONFIG) -> dict[str, str]:
     missing = {"write_prefix", "public_base", "publish_dir"} - config.keys()
     if missing:
         sys.exit(f"{path.name} is missing: {', '.join(sorted(missing))}")
+    # A maintainer publishing from their own machine has source-coop CLI
+    # credentials, which work only at the data.source.coop gateway, where the
+    # bucket is the account. These two variables point one run there without
+    # editing the file CI reads:
+    #   PUBLISH_WRITE_PREFIX=s3://portolan-mirrors/climate-trace
+    #   PUBLISH_ENDPOINT_URL=https://data.source.coop
+    import os
+
+    for key, variable in (("write_prefix", "PUBLISH_WRITE_PREFIX"),
+                          ("endpoint_url", "PUBLISH_ENDPOINT_URL")):
+        if os.environ.get(variable):
+            config[key] = os.environ[variable]
     return config
 
 
@@ -179,6 +194,106 @@ def collect_uploads(config: dict[str, str], root: Path = ROOT) -> list[Upload]:
     return uploads
 
 
+def missing_targets(base: Path, public_base: str = "", strict: bool = True,
+                    remote: dict[str, tuple[int, str]] | None = None,
+                    selected: set[str] | None = None) -> list[str]:
+    """Relative hrefs of the STAC under base that would not resolve once published.
+
+    ``selected`` is the set of paths (relative to base) this run uploads;
+    None means every publishable file. Only the STAC documents in it are
+    checked, and a target resolves when it is selected (a publishable file
+    inside base, matching its file:checksum if it has one) or already in the
+    bucket: ``remote`` maps published paths to (size, ETag), and a remote
+    data asset must have the file:size its asset records. When the file is
+    also on disk but not uploaded, the local copy must match the asset's
+    file:checksum and, for a single-part object, the remote ETag (its MD5),
+    so a same-size revision cannot pass on size alone. A rel:pmtiles link has no
+    recorded size, so the remote tileset must be non-empty, and match a local
+    copy if there is one. An asset
+    with the archive role is an immutable earlier version that lives only in
+    the bucket; it must answer at public_base. When strict is false (a dry
+    run), an archive that cannot be checked is reported as a note, not a
+    problem.
+    """
+    import json
+    import urllib.request
+
+    root = base.resolve()
+    remote = remote or {}
+    problems = []
+    for path in sorted(base.rglob("*.json")):
+        rel = path.relative_to(base)
+        if any(part.startswith(".") for part in rel.parts) or "styles" in rel.parts:
+            continue
+        if selected is not None and rel.as_posix() not in selected:
+            continue
+        try:
+            doc = json.loads(path.read_text())
+        except ValueError:
+            continue
+        if not isinstance(doc, dict) or doc.get("type") not in {"Catalog", "Collection", "Feature"}:
+            continue
+        targets = [(link.get("href", ""), None, link.get("rel")) for link in doc.get("links", [])]
+        targets += [(a.get("href", ""), a, None) for a in (doc.get("assets") or {}).values()]
+        for href, asset, rel_type in targets:
+            if not href or "://" in href or href.startswith(("#", "mailto:")):
+                continue
+            target = (path.parent / href).resolve()
+            where = f"{rel}: {href}"
+            if not target.is_relative_to(root):
+                problems.append(f"{where} (outside {base.name}/)")
+                continue
+            target_rel = target.relative_to(root)
+            key = target_rel.as_posix()
+            if asset is not None and "archive" in asset.get("roles", []) and not target.exists():
+                url = f"{public_base.rstrip('/')}/{key}"
+                try:
+                    request = urllib.request.Request(url, method="HEAD")
+                    with urllib.request.urlopen(request, timeout=60) as response:
+                        size = int(response.headers.get("Content-Length") or -1)
+                    if asset.get("file:size") not in (None, size):
+                        problems.append(f"{where} (published archive has {size} bytes)")
+                except Exception as exc:  # noqa: BLE001 - any failure blocks
+                    if strict:
+                        problems.append(f"{where} (archive not published: {exc})")
+                    else:
+                        print(f"note: could not check {where} in the bucket ({exc}); "
+                              "a confirmed publish will", file=sys.stderr)
+                continue
+            uploading = target.is_file() and is_publishable(target_rel) and (
+                selected is None or key in selected)
+            if not uploading:
+                # Not part of this upload: it must already be in the bucket.
+                if key not in remote:
+                    problems.append(f"{where} (missing or not publishable, and not in the bucket)")
+                    continue
+                size, etag = remote[key]
+                if asset is not None and asset.get("file:size") not in (None, size):
+                    problems.append(f"{where} (the bucket holds {size} bytes, not {asset['file:size']})")
+                elif asset is None and rel_type == "pmtiles" and size <= 0:
+                    problems.append(f"{where} (the published tileset is empty)")
+                elif target.is_file():
+                    # A local copy exists, so the bucket must hold the same
+                    # bytes: checksum against the asset when it has one, and
+                    # MD5 against a single-part ETag for assets and links.
+                    etag = (etag or "").strip('"')
+                    expected = asset.get("file:checksum") if asset is not None else None
+                    if expected and "1220" + hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+                        problems.append(f"{where} (the local copy does not match file:checksum)")
+                    elif etag and "-" not in etag and etag != md5(target):
+                        problems.append(f"{where} (the bucket holds different bytes; upload it too)")
+                    elif size != target.stat().st_size:
+                        problems.append(f"{where} (the bucket holds {size} bytes, the local copy "
+                                        f"{target.stat().st_size})")
+                continue
+            expected = asset.get("file:checksum") if asset is not None else None
+            if expected and expected.startswith("1220"):
+                actual = "1220" + hashlib.sha256(target.read_bytes()).hexdigest()
+                if actual != expected:
+                    problems.append(f"{where} (file:checksum does not match; rebuild)")
+    return problems
+
+
 def md5(path: Path) -> str:
     digest = hashlib.md5()  # noqa: S324 - matches S3 ETag, not a security use
     with path.open("rb") as handle:
@@ -214,10 +329,91 @@ def aws_session(config: dict[str, str]):
     """
     import boto3
 
+    # In CI there is no named profile: credentials arrive as environment
+    # variables. Honour the configured profile only when it exists locally.
+    import os
+    profile = config.get("profile") or None
+    if os.environ.get("AWS_ACCESS_KEY_ID"):
+        profile = None
     return boto3.Session(
-        profile_name=config.get("profile") or None,
+        profile_name=profile,
         region_name=config.get("region") or None,
     )
+
+
+# Source Cooperative sits behind a CDN that answers 524 when its origin takes
+# too long on an UploadPart. botocore's standard retry mode covers 500, 502,
+# 503 and 504 but not 524, so a part that times out fails the whole file. Both
+# 2022 and 2023 died this way after their data had already been rebuilt.
+RETRY_STATUS = {500, 502, 503, 504, 520, 522, 524}
+# A dropped connection carries no HTTP status at all, so a status-only rule
+# never retries it. A 1.3 GB archive is twenty-odd parts, and losing any one of
+# them failed the whole file: "Could not connect to the endpoint URL ...
+# partNumber=7". Matched by class name to avoid importing botocore here, which
+# the dry-run and test paths deliberately run without.
+RETRY_EXCEPTIONS = {
+    "EndpointConnectionError", "ConnectionClosedError", "ConnectTimeoutError",
+    "ReadTimeoutError", "ConnectionError", "IncompleteReadError",
+    "ResponseStreamingError", "RemoteDisconnected", "ProtocolError",
+}
+UPLOAD_ATTEMPTS = 6
+
+
+def client_config():
+    """botocore retry and timeout settings, or None when botocore is absent.
+
+    Returning None rather than raising keeps the dry-run and test paths, which
+    never touch AWS, working without boto3 installed.
+    """
+    try:
+        from botocore.config import Config
+    except ImportError:
+        return None
+    return Config(retries={"max_attempts": 10, "mode": "standard"},
+                  read_timeout=180, connect_timeout=30)
+
+
+def transfer_config():
+    """Multipart settings, or None when boto3 is absent.
+
+    Larger parts mean fewer requests and so fewer chances to hit a timeout: a
+    460 MB file is 58 parts at the 8 MB default and 8 parts at 64 MB.
+    """
+    try:
+        from boto3.s3.transfer import TransferConfig
+    except ImportError:
+        return None
+    return TransferConfig(multipart_threshold=64 * 1024 * 1024,
+                          multipart_chunksize=64 * 1024 * 1024,
+                          max_concurrency=4, use_threads=True)
+
+
+def s3_client(session, config: dict[str, str]):
+    """An S3 client honoring ``endpoint_url`` when the config sets one.
+
+    Source Cooperative serves S3 at its own host, so a client built without
+    the endpoint silently talks to AWS instead.
+    """
+    kwargs = {}
+    endpoint = config.get("endpoint_url") or None
+    if endpoint:
+        kwargs["endpoint_url"] = endpoint
+    cfg = client_config()
+    if cfg is not None:
+        kwargs["config"] = cfg
+    return session.client("s3", **kwargs)
+
+
+def status_of(exc) -> int | None:
+    meta = getattr(exc, "response", None) or {}
+    return (meta.get("ResponseMetadata") or {}).get("HTTPStatusCode")
+
+
+def is_transient(exc) -> bool:
+    """Worth another attempt: a gateway status, or a lost connection."""
+    if status_of(exc) in RETRY_STATUS:
+        return True
+    return any(t.__name__ in RETRY_EXCEPTIONS for t in type(exc).__mro__)
 
 
 def remote_index(
@@ -225,7 +421,7 @@ def remote_index(
 ) -> dict[str, tuple[int, str]]:
     """Size and ETag for every object under the prefix, or {} when unreadable."""
     try:
-        client = aws_session(config).client("s3")
+        client = s3_client(aws_session(config), config)
         index = {}
         paginator = client.get_paginator("list_objects_v2")
         for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
@@ -241,7 +437,7 @@ def remote_index(
         return {}
 
 
-def upload_all(session, bucket: str, uploads: list[Upload]) -> list[str]:
+def upload_all(session, bucket: str, uploads: list[Upload], config: dict[str, str] | None = None) -> list[str]:
     """Upload every object on a bounded pool. Returns the keys that failed.
 
     Every upload is attempted. One failure does not cancel the rest, so the
@@ -259,16 +455,33 @@ def upload_all(session, bucket: str, uploads: list[Upload]) -> list[str]:
         if existing is not None:
             return existing
         with new_client:
-            thread_state.client = session.client("s3")
+            thread_state.client = s3_client(session, config or {})
         return thread_state.client
 
+    xfer = transfer_config()
+
     def put(upload: Upload) -> None:
-        client().upload_file(
-            str(upload.local),
-            bucket,
-            upload.key,
-            ExtraArgs={"ContentType": upload.content_type},
-        )
+        # Retry the whole file on a gateway-class failure. Uploading a part
+        # twice is safe: multipart parts are addressed by number, so a repeat
+        # replaces rather than appends.
+        import time
+
+        extra = {"ExtraArgs": {"ContentType": upload.content_type}}
+        if xfer is not None:
+            extra["Config"] = xfer
+        for attempt in range(1, UPLOAD_ATTEMPTS + 1):
+            try:
+                client().upload_file(
+                    str(upload.local), bucket, upload.key, **extra)
+                return
+            except Exception as exc:  # noqa: BLE001 - retry decision below
+                if not is_transient(exc) or attempt == UPLOAD_ATTEMPTS:
+                    raise
+                wait = min(60, 2 ** attempt)
+                why = status_of(exc) or type(exc).__name__
+                print(f"  retry {upload.key} after {why} "
+                      f"({attempt}/{UPLOAD_ATTEMPTS - 1}, {wait}s)")
+                time.sleep(wait)
 
     failures: list[str] = []
     done = 0
@@ -300,7 +513,15 @@ def main() -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="re-upload everything; skip the remote listing",
+        help="re-upload every selected file, changed or not (the bucket is still listed)",
+    )
+    parser.add_argument(
+        "--tracked", action="store_true",
+        help="publish only files git tracks (metadata and documentation changes)",
+    )
+    parser.add_argument(
+        "--include", metavar="GLOB", action="append", default=[],
+        help="publish only files whose path under publish_dir matches (repeatable)",
     )
     args = parser.parse_args()
 
@@ -315,13 +536,54 @@ def main() -> int:
         return 1
 
     bucket, prefix = split_s3_uri(config["write_prefix"])
+    strip = len(prefix) + 1 if prefix else 0
     uploads = collect_uploads(config)
+    if args.tracked:
+        # Only what git tracks: a metadata or documentation change. Files
+        # build.py generated locally (subsector GeoParquet, sources files, tiles) stay
+        # out, whatever --include matches.
+        import subprocess
+
+        listed = subprocess.run(["git", "ls-files", "-z", "--", config["publish_dir"]],
+                                cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        tracked = {(ROOT / p).resolve() for p in listed.split("\0") if p}
+        uploads = [u for u in uploads if u.local.resolve() in tracked]
+    if args.include:
+        # A phase of a publish: the sync uploads new archived versions first
+        # and replaces the current indexes only once those succeeded.
+        import fnmatch
+
+        uploads = [u for u in uploads
+                   if any(fnmatch.fnmatch(u.key[strip:], g) for g in args.include)]
+        if not uploads:
+            print(f"nothing matches {args.include}; nothing to do")
+            return 0
     if not uploads:
         print(f"nothing under {config['publish_dir']}/ to publish",
               file=sys.stderr)
         return 1
 
-    index = {} if args.force else remote_index(bucket, prefix, config)
+    # The preflight always needs to know what the bucket holds: a run can
+    # upload part of the tree, or come from a checkout without the data.
+    # --force only skips the unchanged-bytes check below.
+    index = remote_index(bucket, prefix, config)
+    remote = {key[strip:]: entry for key, entry in index.items()}
+    selected = {u.key[strip:] for u in uploads}
+    missing = missing_targets(ROOT / config["publish_dir"], config["public_base"],
+                              strict=args.confirm, remote=remote, selected=selected)
+    if missing:
+        # The GeoParquet, items.parquet and the PMTiles are
+        # generated and ignored by git, so a fresh checkout lacks them.
+        # Publishing its metadata would point readers at objects that are
+        # not there.
+        print("refusing to publish: these targets would not resolve "
+              "(run tools/build.py first, or publish the data):", file=sys.stderr)
+        for line in missing[:20]:
+            print(f"  {line}", file=sys.stderr)
+        if len(missing) > 20:
+            print(f"  ... and {len(missing) - 20} more", file=sys.stderr)
+        return 1
+
     changed = [u for u in uploads if args.force or not is_unchanged(u, index)]
 
     print(f"publish_dir: {config['publish_dir']}/")
@@ -351,7 +613,7 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 - stop before any upload
         sys.exit(f"cannot build an AWS session: {exc}")
 
-    failed = upload_all(session, bucket, changed)
+    failed = upload_all(session, bucket, changed, config)
     if failed:
         print(f"\n{len(failed)} of {len(changed)} file(s) failed:",
               file=sys.stderr)

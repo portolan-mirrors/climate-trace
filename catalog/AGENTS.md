@@ -1,37 +1,56 @@
-# AGENTS.md — Example Catalog
+# Climate TRACE mirror: agent guide
 
-Guidance for AI agents and automated clients working with this catalog.
+Every claim here is quoted from Climate TRACE's data guide (`about_the_data.pdf`, the `about-the-data` asset
+of each collection) or measured from the data with the query beside it.
 
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+Root: `https://data.source.coop/portolan-mirrors/climate-trace/catalog.json`. S3, no credentials:
+`s3://us-west-2.opendata.source.coop/portolan-mirrors/climate-trace/` (in DuckDB, `SET s3_region =
+'us-west-2'; SET s3_url_style = 'path';`).
 
-## What this catalog holds
+## Layout
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+- `<sector>/collection.json` for nine sectors: power, manufacturing, fossil-fuel-operations,
+  mineral-extraction, transportation, buildings, waste, agriculture, forestry-and-land-use.
+- `<sector>/<subsector>/<subsector>.parquet`: one item per subsector. One row per `source_id`, `start_time`
+  and `gas`. Every subsector file of every sector has the same columns (`table:columns`).
+- `<sector>/<sector>-sources.parquet`: one row per `source_id`, with totals per gas for
+  `climatetrace:summary_year`.
+- `<sector>/<sector>.pmtiles`: points of the sources file, layer `sources`.
+- `city-boundaries/city-boundaries.parquet`: urban-area polygons, keyed by `geometry_ref`.
 
-## How to read it
+Read the collection `AGENTS.md` before you query a sector: it names the subsectors and has tested recipes.
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+## Traps that give wrong answers
 
-## Join keys
+- The subsector files are long: five gases per source and time step. `co2e_100yr` and `co2e_20yr` already
+  contain CO2, CH4 and N2O. Filter `gas` before you sum `emissions_quantity`.
+- Units are metric tonnes; tonnes of CO2-equivalent for the `co2e_*` gases, with IPCC AR6 global warming
+  potentials over 100 and 20 years.
+- There is no `iso3_country`. Use `ne_adm0_a3` (Natural Earth, derived by this mirror from the source
+  point). Climate TRACE's own country attribution follows GADM and can differ near borders.
+- `source_name` is NULL for sources aggregated to GADM areas.
+- Aggregated sources (a district's road traffic, a district's cropland) sit at the centroid of their area.
+  Do not treat them as facilities.
+- Negative `emissions_quantity` is a net removal; NULL is "not yet estimated".
+- A release can revise every past month. The release is `version` on each collection.
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+## Joins
 
-## Quirks that produce silently wrong answers
+- Subsector file to sources file: `source_id` (unique in the sources file).
+- Any sector to city-boundaries: `geometry_ref` = `ghs-fua_<id>` (unique in city-boundaries).
+- Across sectors: `source_id` identifies a source within its subsector. The data guide says a source is
+  "a unique combination of facility name, country, source type, and subsector".
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
+<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/power/power-sources.parquet') GROUP BY 1 HAVING count(*) > 1 LIMIT 5 -->
 
-## Structure
+## A first query
 
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+The power sector's biggest emitters of the summary year:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT source_name, ne_country, summary_year, round(co2e_100yr / 1e6, 2) AS mt_co2e_100yr
+FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/power/power-sources.parquet')
+ORDER BY co2e_100yr DESC NULLS LAST
+LIMIT 10;
+```

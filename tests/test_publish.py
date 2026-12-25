@@ -28,6 +28,7 @@ from publish import (  # noqa: E402
     collect_uploads,
     content_type_for,
     is_unchanged,
+    missing_targets,
     split_s3_uri,
     unedited_sentinels,
     upload_all,
@@ -165,7 +166,9 @@ class FakeClient:
         self.calls = calls
         self.fail_key = fail_key
 
-    def upload_file(self, local, bucket, key, ExtraArgs):
+    # Mirrors boto3's signature: the real client takes Config, and s3_client
+    # passes botocore settings, so a fake that refuses them hides real breakage.
+    def upload_file(self, local, bucket, key, ExtraArgs, Config=None):
         if key == self.fail_key:
             raise RuntimeError("boom")
         self.calls.append((local, bucket, key, ExtraArgs["ContentType"]))
@@ -177,7 +180,7 @@ class FakeSession:
         self.clients = 0
         self.fail_key = fail_key
 
-    def client(self, name):
+    def client(self, name, **kwargs):
         self.clients += 1
         return FakeClient(self.calls, self.fail_key)
 
@@ -236,6 +239,11 @@ else:
         )
         os.environ["AWS_CONFIG_FILE"] = str(conf)
         os.environ.pop("AWS_PROFILE", None)
+        # Exported credentials override a named profile (see aws_session), so
+        # keep the maintainer's environment out of the profile checks.
+        saved = {k: os.environ.pop(k) for k in
+                 ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
+                 if k in os.environ}
 
         named = aws_session({"profile": "a-profile", "region": "us-west-2"})
         check(named.profile_name == "a-profile", "profile reaches the session")
@@ -252,6 +260,223 @@ else:
 
         empty = aws_session({"profile": "", "region": ""})
         check(empty.profile_name == "default", "an empty profile is no profile")
+
+        os.environ["AWS_ACCESS_KEY_ID"] = "AKIDEXAMPLE"
+        os.environ["AWS_SECRET_ACCESS_KEY"] = "example"
+        exported = aws_session({"profile": "a-profile", "region": "us-west-2"})
+        check(exported.profile_name == "default",
+              "exported credentials take precedence over a named profile")
+        for key in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):
+            os.environ.pop(key, None)
+        os.environ.update(saved)
+
+# Reporting happens once, at the very end of the file, so every check below
+# is covered too.
+
+
+# --- gateway retry -----------------------------------------------------------
+# Source Cooperative's CDN answers 524 on a slow UploadPart, which botocore's
+# standard retry mode does not treat as retryable. 2022 and 2023 both failed
+# publishing that way after their data had already been rebuilt.
+import time  # noqa: E402
+
+from publish import (  # noqa: E402
+    RETRY_STATUS, UPLOAD_ATTEMPTS, is_transient, status_of,
+)
+
+# The backoff is real seconds in production and pointless here.
+time.sleep = lambda *_a, **_k: None
+
+
+class Boom(Exception):
+    def __init__(self, code):
+        self.response = {"ResponseMetadata": {"HTTPStatusCode": code}}
+
+
+class FlakyClient:
+    """Fails for the first `n` attempts, then succeeds.
+
+    `code` is an HTTP status, or an exception instance to raise as-is.
+    """
+
+    def __init__(self, code, n, log):
+        self.code, self.left, self.log = code, n, log
+
+    def upload_file(self, local, bucket, key, ExtraArgs, Config=None):
+        if self.left > 0:
+            self.left -= 1
+            raise self.code if isinstance(self.code, Exception) else Boom(self.code)
+        self.log.append(key)
+
+
+class FlakySession:
+    def __init__(self, code, n):
+        self.log: list = []
+        self.client_obj = FlakyClient(code, n, self.log)
+
+    def client(self, name, **kwargs):
+        return self.client_obj
+
+
+check(status_of(Boom(524)) == 524, "status_of reads the HTTP status")
+
+
+# A dropped connection has no HTTP status. Retrying only on status codes let a
+# single lost part fail a 1.3 GB upload outright.
+class EndpointConnectionError(Exception):
+    pass
+
+
+class ReadTimeoutError(Exception):
+    pass
+
+
+class Refused(Exception):
+    pass
+
+
+check(is_transient(Boom(524)), "a gateway status is transient")
+check(is_transient(EndpointConnectionError("no route")),
+      "a lost connection is transient even with no HTTP status")
+check(is_transient(ReadTimeoutError("slow")), "a read timeout is transient")
+check(not is_transient(Boom(403)), "403 is not transient")
+check(not is_transient(Refused("nope")), "an unknown error is not transient")
+check(status_of(EndpointConnectionError("x")) is None,
+      "a connection error carries no status")
+check(status_of(RuntimeError("x")) is None, "status_of tolerates a plain error")
+check(524 in RETRY_STATUS, "524 is retryable")
+check(403 not in RETRY_STATUS, "403 is not retryable")
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    one = [Upload(write(root / "r.json"), "p/r.json", "application/json")]
+
+    # Two 524s then success: the file must land, not be reported failed.
+    sess = FlakySession(524, 2)
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        failed = upload_all(sess, "a-bucket", one)
+    check(failed == [], "a file that 524s twice still uploads")
+    check(sess.log == ["p/r.json"], "the retried file is uploaded exactly once")
+
+    # 403 is a real refusal and must not be retried into a long backoff.
+    sess = FlakySession(403, 1)
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        failed = upload_all(sess, "a-bucket", one)
+    check(failed == ["p/r.json"], "403 fails immediately instead of retrying")
+
+    # The real 2020 failure: the connection dropped on part 7 of a multipart
+    # upload, with no HTTP status anywhere.
+    sess = FlakySession(EndpointConnectionError("could not connect"), 3)
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        failed = upload_all(sess, "a-bucket", one)
+    check(failed == [], "a dropped connection is retried, not fatal")
+    check(sess.log == ["p/r.json"], "the file lands after reconnecting")
+
+    # A permanently broken gateway must give up rather than hang forever.
+    sess = FlakySession(524, UPLOAD_ATTEMPTS + 5)
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        failed = upload_all(sess, "a-bucket", one)
+    check(failed == ["p/r.json"], "a persistent 524 eventually gives up")
+
+# --- the preflight: every target resolves once this run is published ----
+with tempfile.TemporaryDirectory() as tmp:
+    import json as _json
+
+    base = Path(tmp) / "catalog"
+    data = write(base / "c/1990s/1990/c-1990.parquet", "rows")
+    digest = "1220" + hashlib.sha256(b"rows").hexdigest()
+    write(base / "c/c.pmtiles", "tiles")
+    write(base / "c/collection.json", _json.dumps({
+        "type": "Collection",
+        "links": [{"rel": "pmtiles", "href": "./c.pmtiles"}],
+        "assets": {"data": {"href": "./1990s/1990/c-1990.parquet",
+                            "file:size": 4, "file:checksum": digest}},
+    }))
+    every = {"c/collection.json", "c/1990s/1990/c-1990.parquet", "c/c.pmtiles"}
+
+    def run(selected=None, remote=None) -> list[str]:
+        return missing_targets(base, "https://example.invalid", strict=True,
+                               remote=remote, selected=selected)
+
+    check(run() == [], f"a full local tree resolves: {run()}")
+    check(run(every) == [], "uploading everything resolves")
+
+    # --include '*.json': the parquet and tiles are not uploaded, so they
+    # must already be in the bucket at the recorded size.
+    meta = {"c/collection.json"}
+    check(len(run(meta, {})) == 2, f"metadata alone, empty bucket: {run(meta, {})}")
+    rows_md5 = hashlib.md5(b"rows").hexdigest()  # noqa: S324 - an S3 ETag
+    published = {"c/1990s/1990/c-1990.parquet": (4, f'"{rows_md5}"'), "c/c.pmtiles": (5, '"x-2"')}
+    check(run(meta, published) == [], f"metadata alone, data published: {run(meta, published)}")
+    truncated = {"c/1990s/1990/c-1990.parquet": (3, '"a"'), "c/c.pmtiles": (5, '"x-2"')}
+    check(any("3 bytes" in p for p in run(meta, truncated)), "a truncated remote parquet is refused")
+    empty = {"c/1990s/1990/c-1990.parquet": (4, f'"{rows_md5}"'), "c/c.pmtiles": (0, '""')}
+    other = {"c/1990s/1990/c-1990.parquet": (4, '"0123456789abcdef0123456789abcdef"'), "c/c.pmtiles": (5, '"x-2"')}
+    check(any("different bytes" in p for p in run(meta, other)),
+          "a same-size remote file with other bytes is refused when the local copy exists")
+    check(any("empty" in p for p in run(meta, empty)), "an empty remote tileset is refused")
+
+    # A local tileset that is not uploaded must match the bucket's copy.
+    tiles_md5 = hashlib.md5(b"tiles").hexdigest()  # noqa: S324 - an S3 ETag
+    same = {**published, "c/c.pmtiles": (5, f'"{tiles_md5}"')}
+    check(run(meta, same) == [], f"a matching single-part tileset passes: {run(meta, same)}")
+    stale_tiles = {**published, "c/c.pmtiles": (5, '"0123456789abcdef0123456789abcdef"')}
+    check(any("different bytes" in p for p in run(meta, stale_tiles)),
+          "a single-part tileset with other bytes is refused")
+    resized = {**published, "c/c.pmtiles": (9, '"x-2"')}
+    check(any("9 bytes" in p for p in run(meta, resized)),
+          "a multipart tileset of another size than the local copy is refused")
+
+    # A fresh clone: the data file is absent locally and present remotely.
+    data.unlink()
+    check(run(None, published) == [], "a fresh clone resolves against the bucket")
+    check(run(None, {}) != [], "a fresh clone with an empty bucket is refused")
+
+    # A stale local file is caught by its checksum.
+    write(base / "c/1990s/1990/c-1990.parquet", "ROWS")
+    check(any("checksum" in p for p in run()), "a stale local file is refused")
+
+    # An archive-only phase checks no STAC document, so unrelated
+    # metadata does not block it.
+    check(run({"c/1990s/1990/versions/2026-01-01.parquet"}, {}) == [],
+          "an archive-only upload is not blocked by unrelated metadata")
+
+# --- the CLI lists the bucket even with --force --------------------------
+import publish as _publish  # noqa: E402
+
+listed: list[str] = []
+real_index, real_argv = _publish.remote_index, sys.argv
+
+
+def fake_index(bucket, prefix, config):  # noqa: ARG001
+    listed.append(prefix)
+    return {}
+
+
+def no_network(*args, **kwargs):  # noqa: ARG001
+    raise OSError("this test is offline")
+
+
+_publish.remote_index = fake_index
+import urllib.request as _urlreq  # noqa: E402
+
+real_urlopen = _urlreq.urlopen
+_urlreq.urlopen = no_network  # archive HEAD checks in the preflight stay offline
+try:
+    for argv in (["publish.py", "--force"], ["publish.py", "--force", "--include", "*.json"]):
+        listed.clear()
+        sys.argv = argv
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            _publish.main()
+        check(listed != [], f"{' '.join(argv[1:])} still lists the bucket for the preflight")
+finally:
+    _publish.remote_index, sys.argv = real_index, real_argv
+    _urlreq.urlopen = real_urlopen
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))

@@ -1,0 +1,53 @@
+# Publish on merge: a change to the tracked catalog files on main reaches the
+# bucket with no maintainer step. Only files git tracks are uploaded (STAC
+# JSON, styles, READMEs, agent guides, thumbnails); data files are uploaded
+# by the sync, and publish.py's preflight refuses to publish metadata whose
+# data assets are not in the bucket with the recorded size.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One writer at a time: shared with sync.yml.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The sync commits what it already published; skip its own commits.
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore(sync):')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Install the tools
+        run: python -m pip install 'duckdb==1.5.6' 'pyarrow==27.0.0' 'stac-geoparquet==0.9.1' 'boto3>=1.40' pyyaml
+      # items.parquet is generated, not tracked: rebuild it from the item JSON.
+      - name: Rebuild the generated files
+        run: python3 tools/stac.py
+      - name: Assume the portolan-mirrors publishing role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
+          role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
+          aws-region: us-west-2
+      - name: Publish the tracked catalog files and items.parquet
+        run: |
+          python3 tools/publish.py --confirm --tracked
+          python3 tools/publish.py --confirm --include '*/items.parquet'
