@@ -27,7 +27,7 @@ GROUP BY 1 ORDER BY 1;
 
 ## Fields that differ by subsector
 
-The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. From the data schema:
+The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. `source_type`, `emissions_factor` and `capacity_factor` are quoted from the data schema; the names of the other fields are the ones this release's rows carry in `other<n>_def`, with the schema's unit where it names the same field and its own name quoted where it names another:
 
 - **domestic-aviation**: `emissions_factor`: t of CO2 per t of fuel; `capacity_factor`: Fuel burnt per flight (t of fuel per flight); `other1`: lto_CO2_tonnes (t of CO2); `other2`: lto_NOx_tonnes (t of NO2); time step: month.
 - **domestic-shipping**: `emissions_factor`: t of CO2 per Nautical Miles (nmi); `capacity_factor`: Ratio of (Total nautical miles recorded for the trips that happened on port / Total number of voyages and stays recorded for the port) (Nautical miles (nmi) per voyages and stays); `other1`: economic_zone; `other2`: CO2_emissions_factor; time step: month.

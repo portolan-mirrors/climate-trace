@@ -141,14 +141,17 @@ def other_fields(sub_facts: dict, d: dict) -> list[tuple[str, str]]:
     the data schema adds its unit where it names the same field, and is
     quoted as disagreeing where it names another. A field only the schema
     lists is left out: the data does not carry it."""
+    def norm(text: str) -> str:
+        return " ".join(text.split()).lower()
+
     schema_by_field = {n: (name, unit) for n, name, unit in d.get("other", [])}
     out = []
     for field, names in sorted(sub_facts.get("other_fields", {}).items(), key=lambda kv: int(kv[0][5:])):
-        label = " / ".join(names)
+        label = " / ".join(" ".join(n.split()) for n in names)
         sname, unit = schema_by_field.get(field, ("", ""))
-        if sname and sname.lower() in (n.lower() for n in names):
+        if sname and norm(sname) in (norm(n) for n in names):
             label = with_units(label, unit)
-        elif sname and sname.lower() not in NOT_UNITS:
+        elif sname and norm(sname) not in NOT_UNITS:
             label += f" (the data schema lists `{field}` as \"{sname}\")"
         out.append((field, label))
     return out
@@ -205,8 +208,10 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
         "## Fields that differ by subsector",
         "",
         "The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, "
-        "`activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. From the "
-        "data schema:",
+        "`activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. "
+        "`source_type`, `emissions_factor` and `capacity_factor` are quoted from the data schema; the names of "
+        "the other fields are the ones this release's rows carry in `other<n>_def`, with the schema's unit "
+        "where it names the same field and its own name quoted where it names another:",
         "",
         *field_notes(facts, state),
         "",

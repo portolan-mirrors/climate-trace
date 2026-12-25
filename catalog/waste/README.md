@@ -25,7 +25,7 @@ GROUP BY 1 ORDER BY 1;
 
 ## Fields that differ by subsector
 
-The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. From the data schema:
+The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. `source_type`, `emissions_factor` and `capacity_factor` are quoted from the data schema; the names of the other fields are the ones this release's rows carry in `other<n>_def`, with the schema's unit where it names the same field and its own name quoted where it names another:
 
 - **domestic-wastewater-treatment-and-discharge**: `source_type`: Centralized WWTP type; `emissions_factor`: N/A; `capacity_factor`: 1 (Unitless); `other1`: dilution_factor (the data schema lists `other1` as "dillution_factor"); `other2`: population_served (population served); `other3`: population_equivalent (population_equiavlent); `other4`: Plant identification method; time step: month.
 - **industrial-wastewater-treatment-and-discharge**: `source_type`: Industry; `emissions_factor`: N/A; `capacity_factor`: 1 (Unitless); `other1`: Plant identification method (‘hydrowaste’, ‘satellite_detected’, ‘government_reported’, ‘modeled’); time step: month.

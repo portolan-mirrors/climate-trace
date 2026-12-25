@@ -23,7 +23,7 @@ GROUP BY 1 ORDER BY 1;
 
 ## Fields that differ by subsector
 
-The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. From the data schema:
+The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. `source_type`, `emissions_factor` and `capacity_factor` are quoted from the data schema; the names of the other fields are the ones this release's rows carry in `other<n>_def`, with the schema's unit where it names the same field and its own name quoted where it names another:
 
 - **electricity-generation**: `source_type`: Fuel type; `emissions_factor`: t of [gas] per MWh; `capacity_factor`: utilization (MWh per MW); `other1`: Uncertainty methodology; `other2`: Biomass capacity (MW); `other3`: Biomass generation (MWh); `other4`: Biomass emissions (t of CO2); `other5`: capacity_factor (MW per MW); `other7`: grid_marginal_operating_emissions_intensity (t CO2 per MWH); time step: month.
 

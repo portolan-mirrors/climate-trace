@@ -57,8 +57,9 @@ collection here.
 - Climate TRACE publishes no numeric uncertainty (no error bars or ranges) in these files. Where a subsector
   documents how it treats uncertainty, it does so in an `other<n>` field; each collection README names it.
 - `activity`, `capacity` and `capacity_factor` have unit columns or units in the data schema; `emissions_factor`
-  differs by gas. What they and `other1` to `other10` hold differs by subsector: each collection README lists it
-  from the data schema.
+  differs by gas. What they hold differs by subsector: each collection README quotes the data schema. The names
+  of `other1` to `other10` come from each row's own `other<n>_def`; the README adds the schema's unit where the
+  schema names the same field and quotes it where it names another.
 
 ## Licence and what was removed
 

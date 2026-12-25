@@ -37,8 +37,9 @@ Read the collection `AGENTS.md` before you query a sector: it names the subsecto
 - Geometry is a point, OGC:CRS84: the source's location, or for an aggregated source the centroid of its area.
   A source without coordinates has a NULL `geometry` (and NULL `bbox` members): a bounding-box filter and the
   tiles leave it out. Find such rows with `geometry IS NULL`.
-- `other1` to `other10` are text whose meaning changes by subsector. Each collection's AGENTS.md lists what the
-  data schema says they hold; cast after checking.
+- `other1` to `other10` are text whose meaning changes by subsector; each row's `other<n>_def` names the field.
+  Each collection's AGENTS.md lists those names, with the data schema's unit where it agrees; cast after
+  checking.
 - The sources files total `summary_year` only. For other years, aggregate the subsector files.
 
 ## Joins

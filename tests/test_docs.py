@@ -88,7 +88,7 @@ for path, text in texts:
 # not units.
 import docs  # noqa: E402
 
-sub = {"other_fields": {"other1": ["Id: level 1 GADM"], "other2": ["electricity_use"], "other4": ["model"]}}
+sub = {"other_fields": {"other1": ["Id: level 1 GADM"], "other2": ["electricity_use "], "other4": ["model"]}}
 schema_entry = {"other": [["other1", "Percentage of the area tilled", "%"], ["other2", "electricity_use", "MWh"],
                           ["other3", "only in the schema", "t"]]}
 got = dict(docs.other_fields(sub, schema_entry))
