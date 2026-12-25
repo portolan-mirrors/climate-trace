@@ -22,8 +22,11 @@ concurrency:
 
 jobs:
   publish:
-    # The sync commits what it already published; skip its own commits.
-    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore(sync):')
+    # Only main publishes, by push or by dispatch. The sync commits what it
+    # already published; skip its own commits.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore(sync):'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -47,7 +50,9 @@ jobs:
           role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
           role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
           aws-region: us-west-2
-      - name: Publish the tracked catalog files and items.parquet
+      # items.parquet first: the collection JSON records its checksum, and
+      # the --tracked preflight checks that the bucket already holds it.
+      - name: Publish items.parquet, then the tracked catalog files
         run: |
-          python3 tools/publish.py --confirm --tracked
           python3 tools/publish.py --confirm --include '*/items.parquet'
+          python3 tools/publish.py --confirm --tracked

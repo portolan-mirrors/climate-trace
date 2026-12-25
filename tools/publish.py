@@ -169,7 +169,13 @@ def is_publishable(rel: Path) -> bool:
     .portolan/metadata.yaml holds something they want public, so it publishes
     none of it.
     """
-    return not any(part.startswith(".") for part in rel.parts)
+    if any(part.startswith(".") for part in rel.parts):
+        return False
+    # Unfinished build outputs (tools/build.py writes <file>.tmp, then renames).
+    return rel.suffix not in UNFINISHED_SUFFIXES
+
+
+UNFINISHED_SUFFIXES = {".tmp", ".mixed", ".sorted", ".partial"}
 
 
 def collect_uploads(config: dict[str, str], root: Path = ROOT) -> list[Upload]:
@@ -183,9 +189,14 @@ def collect_uploads(config: dict[str, str], root: Path = ROOT) -> list[Upload]:
     if not base.is_dir():
         sys.exit(f"publish_dir does not exist: {base}")
     uploads = []
+    real_base = base.resolve()
     for path in sorted(base.rglob("*")):
+        if path.is_symlink():
+            sys.exit(f"refusing to publish a symlink: {path}")
         if not path.is_file():
             continue
+        if not path.resolve().is_relative_to(real_base):
+            sys.exit(f"refusing to publish a file outside {base}: {path}")
         rel = path.relative_to(base)
         if not is_publishable(rel):
             continue
@@ -278,7 +289,7 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
                     # MD5 against a single-part ETag for assets and links.
                     etag = (etag or "").strip('"')
                     expected = asset.get("file:checksum") if asset is not None else None
-                    if expected and "1220" + hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+                    if expected and sha256_multihash(target) != expected:
                         problems.append(f"{where} (the local copy does not match file:checksum)")
                     elif etag and "-" not in etag and etag != md5(target):
                         problems.append(f"{where} (the bucket holds different bytes; upload it too)")
@@ -288,10 +299,19 @@ def missing_targets(base: Path, public_base: str = "", strict: bool = True,
                 continue
             expected = asset.get("file:checksum") if asset is not None else None
             if expected and expected.startswith("1220"):
-                actual = "1220" + hashlib.sha256(target.read_bytes()).hexdigest()
+                actual = sha256_multihash(target)
                 if actual != expected:
                     problems.append(f"{where} (file:checksum does not match; rebuild)")
     return problems
+
+
+def sha256_multihash(path: Path) -> str:
+    """The file's sha256 as a multihash, read in chunks."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return "1220" + digest.hexdigest()
 
 
 def md5(path: Path) -> str:
@@ -405,15 +425,32 @@ def s3_client(session, config: dict[str, str]):
 
 
 def status_of(exc) -> int | None:
-    meta = getattr(exc, "response", None) or {}
-    return (meta.get("ResponseMetadata") or {}).get("HTTPStatusCode")
+    """The HTTP status of a botocore error, looking through the exceptions it
+    was raised from: boto3's S3Transfer wraps a ClientError in an
+    S3UploadFailedError, which has no response of its own."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        meta = getattr(exc, "response", None) or {}
+        status = (meta.get("ResponseMetadata") or {}).get("HTTPStatusCode")
+        if status is not None:
+            return status
+        exc = exc.__cause__ or exc.__context__
+    return None
 
 
 def is_transient(exc) -> bool:
-    """Worth another attempt: a gateway status, or a lost connection."""
+    """Worth another attempt: a gateway status, or a lost connection,
+    raised directly or wrapped."""
     if status_of(exc) in RETRY_STATUS:
         return True
-    return any(t.__name__ in RETRY_EXCEPTIONS for t in type(exc).__mro__)
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if any(t.__name__ in RETRY_EXCEPTIONS for t in type(exc).__mro__):
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
 
 
 def remote_index(
@@ -546,8 +583,8 @@ def main() -> int:
 
         listed = subprocess.run(["git", "ls-files", "-z", "--", config["publish_dir"]],
                                 cwd=ROOT, capture_output=True, text=True, check=True).stdout
-        tracked = {(ROOT / p).resolve() for p in listed.split("\0") if p}
-        uploads = [u for u in uploads if u.local.resolve() in tracked]
+        tracked = {Path(p) for p in listed.split("\0") if p}
+        uploads = [u for u in uploads if u.local.relative_to(ROOT) in tracked]
     if args.include:
         # A phase of a publish: the sync uploads new archived versions first
         # and replaces the current indexes only once those succeeded.

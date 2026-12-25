@@ -230,6 +230,34 @@ def changed_files(old: dict, new: dict) -> list[str]:
     return sorted(p for p, c in after.items() if before.get(p) != c)
 
 
+ALL = [*ct.SECTORS, "city-boundaries"]
+
+
+def decide(result: dict, state: dict, force: bool, only: str | None) -> dict:
+    """Apply --force and --only to a probe result.
+
+    --force makes every collection due, whatever the probe found. --only
+    narrows the due list, but never across a release transition: a new
+    release must rebuild every collection together (the merge refuses
+    anything less), so a restricted probe of one fails here, before any
+    runner uploads data.
+    """
+    if force:
+        result["reason"] = {c: result["reason"].get(c, "forced") for c in ALL}
+        result["due"] = list(ALL)
+    if only:
+        wanted = set(only.split(","))
+        unknown = wanted - set(ALL)
+        if unknown:
+            raise SystemExit(f"--only names unknown collections: {sorted(unknown)}")
+        if result["version"] != state.get("version") and result["due"]:
+            raise SystemExit(f"{result['version']} is a new release (the state records {state.get('version')}); "
+                             "it rebuilds every collection, so --only cannot narrow it")
+        result["due"] = [c for c in result["due"] if c in wanted]
+        result["reason"] = {c: r for c, r in result["reason"].items() if c in wanted}
+    return result
+
+
 def github_output(name: str, value: str) -> None:
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
@@ -252,13 +280,7 @@ def main(argv=None) -> int:
     state = json.loads(STATE.read_text()) if STATE.exists() else {"collections": {}}
 
     if args.cmd == "probe":
-        result = probe(state)
-        if args.force and not result["due"]:
-            result["due"] = [*ct.SECTORS, "city-boundaries"]
-            result["reason"] = {c: "forced" for c in result["due"]}
-        if args.only:
-            only = set(args.only.split(","))
-            result["due"] = [c for c in result["due"] if c in only]
+        result = decide(probe(state), state, args.force, args.only)
         print(json.dumps(result, indent=1))
         github_output("due", json.dumps(result["due"]))
         github_output("changed", "true" if result["due"] else "false")

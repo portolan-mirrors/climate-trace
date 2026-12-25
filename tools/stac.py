@@ -23,6 +23,7 @@ import copy
 import hashlib
 import json
 import posixpath
+import shutil
 import sys
 from pathlib import Path
 
@@ -102,6 +103,7 @@ def make_item(sector: str, sub: str, facts: dict, state: dict, built: str) -> di
         "climatetrace:temporal_granularity": facts["temporal_granularity"],
         "climatetrace:other_fields": facts["other_fields"],
         "table:row_count": facts["rows"],
+        "license": item_license(sector, sub)[0],
         "table:primary_geometry": "geometry",
         "table:columns": schema.columns(schema.EMISSIONS_COLUMNS),
     }
@@ -136,7 +138,7 @@ def make_item(sector: str, sub: str, facts: dict, state: dict, built: str) -> di
             {"rel": "root", "href": "../../catalog.json", "type": JSON_T, "title": cd.CATALOG["title"]},
             {"rel": "parent", "href": "../collection.json", "type": JSON_T, "title": sector_title(sector)},
             {"rel": "collection", "href": "../collection.json", "type": JSON_T, "title": sector_title(sector)},
-            {"rel": "license", "href": cd.CC_BY, "type": "text/html", "title": "CC BY 4.0"},
+            *item_license(sector, sub)[1],
         ],
         "assets": assets,
     }
@@ -159,6 +161,15 @@ def write_items_parquet(items: list[dict], path: Path) -> None:
 
     table = sga.parse_stac_items_to_arrow(items).read_all()
     sga.to_parquet(table, path, compression="zstd")
+
+
+def item_license(sector: str, sub: str) -> tuple[str, list[dict]]:
+    """The collection's licence, third-party terms included, for a subsector
+    that holds third-party estimates; else CC BY 4.0 under the Climate TRACE
+    terms."""
+    if sub in cd.THIRD_PARTY_SUBSECTORS.get(sector, []):
+        return license_for(sector)
+    return "CC-BY-4.0", list(cd.LICENSE_LINKS)
 
 
 def license_for(sector: str) -> tuple[str, list[dict]]:
@@ -427,6 +438,20 @@ def write_root(child_links: list[dict], updated: str, version: str) -> None:
     })
 
 
+def prune(directory: Path, subsectors: set[str], style_files: set[str]) -> None:
+    """Remove generated files the state no longer describes: the item
+    directory of a subsector upstream dropped (its JSON and its local data
+    file) and a style whose gas has no positive totals any more. The bucket
+    keeps its copies; tools/publish.py never deletes."""
+    for item_json in directory.glob("*/*.json"):
+        sub = item_json.parent
+        if item_json.stem == sub.name and sub.name not in subsectors:
+            shutil.rmtree(sub)
+    for style in (directory / "styles").glob("*.json"):
+        if style.name not in style_files:
+            style.unlink()
+
+
 def main() -> int:
     state = json.loads(STATE.read_text())
     missing = set(ct.SECTORS) - set(state["collections"])
@@ -443,6 +468,7 @@ def main() -> int:
             item = make_item(sector, sub, facts["subsectors"][sub], state, facts["built"])
             write_json(directory / sub / f"{sub}.json", item)
             items.append(item)
+        prune(directory, set(facts["subsectors"]), {f"{spec['name']}.json" for spec in specs})
         mirror = directory / "items.parquet"
         write_items_parquet([absolute_hrefs(it, f"{sector}/{it['id']}/{it['id']}.json") for it in items], mirror)
         write_json(directory / "collection.json", make_collection(sector, facts, state, items, mirror, specs))

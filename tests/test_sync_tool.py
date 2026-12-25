@@ -101,6 +101,27 @@ check(r["due"] == ["waste"], f"republished waste: {r}")
 r = run_probe([V], recorded_packages(), gpkg={"etag": "g2", "size": 5})
 check(r["due"] == ["city-boundaries"], f"republished gpkg: {r}")
 
+# decide: --force covers every collection even when the probe found one
+# change; --only narrows a same-release run and refuses a new release.
+base = lambda: {"version": V, "due": ["waste"], "reason": {"waste": "package changed"}, "notices": []}  # noqa: E731
+r = sync.decide(base(), STATE, force=True, only=None)
+check(set(r["due"]) == set(sync.ALL) and r["reason"]["waste"] == "package changed", f"force: {r}")
+r = sync.decide(base(), STATE, force=True, only="power")
+check(r["due"] == ["power"], f"force with only=power: {r}")
+r = sync.decide(base(), STATE, force=False, only="power")
+check(r["due"] == [], f"only=power, waste changed: {r}")
+new_release = {"version": "v5.15.0", "due": list(sync.ALL), "reason": {}, "notices": []}
+try:
+    sync.decide(new_release, STATE, force=False, only="power")
+    errors.append("--only narrowed a new release")
+except SystemExit:
+    pass
+try:
+    sync.decide(base(), STATE, force=False, only="nonsense")
+    errors.append("--only accepted an unknown collection")
+except SystemExit:
+    pass
+
 # merge: an unchanged rebuild keeps the recorded facts and built time.
 frag = {"version": V, "built": "2026-02-01T00:00:00Z", "collections": {"power": sector_facts("")}}
 frag["collections"]["power"]["subsectors"]["a"]["checksum"] = "other-bytes"

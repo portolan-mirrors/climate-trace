@@ -77,8 +77,9 @@ python tools/stac.py                 # STAC and docs only, from state/release.js
 CI_LIGHT=1 python tests/run_all.py   # the gates as CI runs them, without the data
 ```
 
-A metadata or documentation change needs only `tools/stac.py`. To rebuild the data (about 16 GB of zips,
-about 550 GB of CSV streamed through pyarrow; 15 minutes on 36 cores):
+A metadata or documentation change needs only `tools/stac.py`. To rebuild the data (16.5 GB of zips, whose
+CSV members are streamed through pyarrow; about 40 minutes with `--jobs 6` on a 36-core machine, with up to
+about 15 GB of DuckDB spill in `CT_CACHE`):
 
 ```bash
 export CT_CACHE=/big/scratch/disk
@@ -124,11 +125,14 @@ runs every Monday at 07:23 UTC:
    summary and changes nothing. Most runs stop here.
 2. **build**: one runner per due collection. A new release makes every collection due; a package
    republished in place makes only its sector due. The runner downloads that sector's five packages,
-   runs `tools/build.py --state-out`, and uploads only the files whose row hash changed
-   (`tools/sync.py changed`), with the OIDC role.
+   runs `tools/build.py --state-out`, and uploads the files whose row hash changed
+   (`tools/sync.py changed`) to `_staging/<run id>/` in the bucket, with the OIDC role. The live files are
+   not touched.
 3. **publish**: merges the fragments into `state/release.json` file by file (a file whose rows did not
-   change keeps its recorded facts), rewrites the STAC and docs with `tools/stac.py`, runs the gates, and
-   uploads the metadata. Then every documented query runs against the bucket.
+   change keeps its recorded facts; a new release must bring every collection), rewrites the STAC and docs
+   with `tools/stac.py`, and runs the gates. Only then are the staged files copied onto the live paths
+   (server-side, within the bucket) and the metadata uploaded, and every documented query runs against the
+   bucket. A failed build or gate leaves the live catalog as it was.
 4. **commit**: `github-actions[bot]` commits `state/` and the changed tracked files to `main`, only after
    the bucket was published.
 5. **report**: a failure opens or updates one "Scheduled sync failed" issue with recovery steps.
@@ -138,8 +142,8 @@ Earlier releases are not archived here: Climate TRACE keeps each one at its own 
 the `source-*` assets of each collection link, and on [Zenodo](https://zenodo.org/records/19952746). The
 thumbnails are not re-rendered by the sync; they are world maps that a release barely changes.
 
-Dispatch the workflow with `force` to rebuild now, `only` to limit it to some collections, or `dry_run` to
-probe only. [`docs-check.yml`](.github/workflows/docs-check.yml) runs weekly: every documented query and
+Dispatch the workflow with `force` to rebuild every collection now, `only` to limit it to some collections
+(refused across a release change, which rebuilds everything), or `dry_run` to probe only. [`docs-check.yml`](.github/workflows/docs-check.yml) runs weekly: every documented query and
 claim check against the bucket, and the published JSON and docs compared with `main`.
 
 ## Upstream gaps

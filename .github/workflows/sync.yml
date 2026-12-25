@@ -7,11 +7,14 @@
 #          stop here. See tools/sync.py.
 # build    one runner per due collection (matrix): downloads that sector's
 #          five gas packages, converts them (tools/build.py --state-out),
-#          assumes the org-wide portolan-mirrors OIDC role and uploads only
-#          the data files whose rows changed. No repository secret.
+#          assumes the org-wide portolan-mirrors OIDC role and uploads the
+#          data files whose rows changed to _staging/<run id>/, not to the
+#          live paths. No repository secret.
 # publish  merges the fragments into state/release.json, rewrites the STAC
-#          and docs (tools/stac.py), runs the gates, uploads the metadata,
-#          then runs the documented queries against the bucket.
+#          and docs (tools/stac.py) and runs the gates. Only then does it
+#          copy the staged files onto the live paths (server-side), upload
+#          the metadata, and run the documented queries against the bucket.
+#          A build or gate failure leaves the live catalog untouched.
 # commit   commits state/ and the tracked catalog files to main, with no
 #          cloud credentials.
 # report   opens or updates one issue when a run fails.
@@ -40,6 +43,10 @@ on:
 
 permissions:
   contents: read
+
+env:
+  # write_prefix in catalog.publish.yaml.
+  DATA_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/climate-trace
 
 # One writer at a time: this workflow and publish.yml share the group.
 concurrency:
@@ -126,10 +133,11 @@ jobs:
             > "$RUNNER_TEMP/upload.txt"
           echo "files whose rows changed:"
           cat "$RUNNER_TEMP/upload.txt"
+          cp "$RUNNER_TEMP/upload.txt" "$RUNNER_TEMP/fragment/$COLLECTION.upload.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: fragment-${{ matrix.collection }}
-          path: ${{ runner.temp }}/fragment/${{ matrix.collection }}.json
+          path: ${{ runner.temp }}/fragment/
           retention-days: 30
 
       # The org-wide role whose trust policy admits every portolan-mirrors
@@ -142,10 +150,13 @@ jobs:
           role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
           aws-region: us-west-2
 
-      # Data only; the metadata that describes it goes up in the publish job.
-      # --force because a multipart object is compared on size alone, and
-      # only files whose rows changed are listed.
-      - name: Upload the changed data files
+      # Data only, and to a staging prefix of this run: readers keep the
+      # current files until the publish job has every fragment and the gates
+      # passed. --force because a multipart object is compared on size
+      # alone, and only files whose rows changed are listed.
+      - name: Stage the changed data files
+        env:
+          PUBLISH_WRITE_PREFIX: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
         run: |
           while read -r path; do
             if [ -n "$path" ]; then
@@ -199,9 +210,13 @@ jobs:
         env:
           CI_LIGHT: "1"
         run: python3 tests/run_all.py
+      # Deleted files (an item upstream dropped) travel as a list, since tar
+      # cannot carry a deletion.
       - name: Keep the changed tracked files for the commit job
         run: |
-          git status --porcelain -- catalog state | cut -c4- > changed.txt
+          git ls-files --deleted -- catalog state > deleted.txt
+          { git ls-files --modified --others --exclude-standard -- catalog state | grep -vxF -f deleted.txt || true; } > changed.txt
+          echo deleted.txt >> changed.txt
           tar -czf sync-changes.tgz -T changed.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -214,11 +229,28 @@ jobs:
           role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
           role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
           aws-region: us-west-2
+      # Server-side copies within the bucket, so no data leaves AWS. The
+      # 64 MiB multipart threshold matches tools/publish.py, so a copied
+      # object has the ETag an upload would have had.
+      - name: Promote the staged data files
+        env:
+          STAGE: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
+        run: |
+          aws configure set default.s3.multipart_threshold 64MB
+          aws configure set default.s3.multipart_chunksize 64MB
+          cat "$RUNNER_TEMP"/fragments/*/*.upload.txt | sort -u > promote.txt
+          echo "promoting:"; cat promote.txt
+          while read -r path; do
+            [ -n "$path" ] || continue
+            aws s3 cp --only-show-errors "$STAGE/$path" "$DATA_PREFIX/$path"
+          done < promote.txt
+          aws s3 rm --only-show-errors --recursive "$STAGE/"
       - name: Publish the metadata
         id: publish
         run: |
           for attempt in 1 2 3; do
-            python3 tools/publish.py --confirm && exit 0
+            python3 tools/publish.py --confirm --include '*/items.parquet' && \
+              python3 tools/publish.py --confirm && exit 0
             echo "publish attempt $attempt failed; retrying in 60 s"
             sleep 60
           done
@@ -251,6 +283,10 @@ jobs:
         run: |
           tar -xzf sync-changes.tgz
           rm sync-changes.tgz
+          if [ -s deleted.txt ]; then
+            xargs git rm -q --ignore-unmatch -- < deleted.txt
+          fi
+          rm deleted.txt
           git add catalog state
           if git diff --cached --quiet; then
             echo "nothing to commit"
@@ -285,8 +321,8 @@ jobs:
 
           Find the first failed step:
           - probe: the upstream listing failed. The next run retries.
-          - build, before \"Upload the changed data files\": nothing reached the bucket. A failure that names a changed header or an unparseable value means Climate TRACE changed the CSV shape: update tools/ct.py, then dispatch the workflow.
-          - build, \"Upload the changed data files\": some data files of the new rows may be in the bucket while the metadata still describes the old ones. Dispatch the workflow again (force for a release that is already recorded): uploads are idempotent.
-          - publish: the bucket may hold new data with old metadata. Dispatch again.
+          - build (any runner): the live catalog is unchanged; at most this run's _staging/<run id>/ prefix holds files, and the next run's publish ignores them. A failure that names a changed header or an unparseable value means Climate TRACE changed the CSV shape: update tools/ct.py, then dispatch the workflow.
+          - publish, before \"Promote the staged data files\": the live catalog is unchanged. Fix the gate and dispatch again.
+          - publish, at or after \"Promote the staged data files\": the live data may be newer than the live metadata. Re-run the failed publish job from the run page: promotion and publishing are idempotent and the staged files stay until promotion completes.
           - commit (push rejected because main moved): download the sync-changes artifact, extract it onto main, review, commit and push."
           fi

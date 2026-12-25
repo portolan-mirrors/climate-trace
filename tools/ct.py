@@ -229,6 +229,9 @@ def stage_gas(con, zip_path: Path, subsector: str, version: str, gas: str, workd
                          FROM read_parquet({sql_literal(conf_raw)}))
                     TO {sql_literal(conf_pq)} (FORMAT parquet, COMPRESSION zstd)""")
     conf_raw.unlink()
+    bad = con.execute(f"SELECT count(*) FROM {sql_literal(conf_pq)} WHERE gas IS DISTINCT FROM ?", [gas]).fetchone()[0]
+    if bad:
+        raise RuntimeError(f"{subsector}: {bad} confidence rows in the {gas} package carry another gas")
     dup = con.execute(f"""SELECT count(*) FROM (SELECT source_id, start_time, gas FROM {sql_literal(conf_pq)}
                           GROUP BY ALL HAVING count(*) > 1)""").fetchone()[0]
     if dup:
@@ -265,11 +268,20 @@ def load_countries(con, cache: Path) -> None:
 
     dest = cache / "ne_10m_admin_0_countries.geojson"
     if not dest.exists():
+        import os
+        import tempfile
+
         cache.mkdir(parents=True, exist_ok=True)
-        tmp = dest.with_suffix(".tmp")
-        with urllib.request.urlopen(NATURAL_EARTH_URL, timeout=300) as resp, open(tmp, "wb") as out:
-            out.write(resp.read())
-        tmp.replace(dest)
+        # A unique temporary name per worker: two workers that both find the
+        # cache empty each download, and the atomic rename keeps one whole copy.
+        fd, name = tempfile.mkstemp(prefix=dest.name + ".", suffix=".tmp", dir=cache)
+        try:
+            with urllib.request.urlopen(NATURAL_EARTH_URL, timeout=300) as resp, os.fdopen(fd, "wb") as out:
+                out.write(resp.read())
+            os.replace(name, dest)
+        except BaseException:
+            Path(name).unlink(missing_ok=True)
+            raise
     con.execute(f"""CREATE OR REPLACE TABLE ne_countries AS
                     SELECT ADM0_A3 AS ne_adm0_a3, NAME AS ne_country, geom AS geometry
                     FROM ST_Read({sql_literal(dest)})""")
@@ -314,24 +326,32 @@ def write_subsector(con, staged: list[Path], dest: Path) -> None:
             ORDER BY ST_Hilbert(ST_Point(s.lon, s.lat), {WORLD}), s.source_id, s.start_time)
             TO {sql_literal(part)} (FORMAT parquet, COMPRESSION zstd)""")
         parts.append(part)
-    mixed = dest.with_name(dest.name + ".mixed")
+    # Intermediates stay in the worker's scratch directory, outside catalog/.
+    mixed = staged[0].parent / f"{dest.stem}.mixed.parquet"
     interleave(parts, mixed, BLOCK_ROWS)
     for part in parts:
         part.unlink()
+    # The finished file is written beside its destination (same disk, so the
+    # rename is atomic) with a suffix git and tools/publish.py both skip, and
+    # removed if anything fails.
     tmp = dest.with_name(dest.name + ".tmp")
-    # A plain scan with insertion order kept streams without sorting.
-    con.execute("SET preserve_insertion_order = true")
     try:
-        con.execute(f"""COPY (SELECT * REPLACE (ST_GeomFromWKB(geometry) AS geometry)
-                              FROM read_parquet({sql_literal(mixed)}))
-            TO {sql_literal(tmp)} (FORMAT parquet, COMPRESSION zstd,
-                                   ROW_GROUP_SIZE {BLOCK_ROWS * len(parts)}, GEOPARQUET_VERSION 'V2')""")
-    finally:
-        con.execute("SET preserve_insertion_order = false")
-    mixed.unlink()
-    # gpio writes the covering metadata that names the bbox column.
-    subprocess.run(["gpio", "add", "bbox-metadata", str(tmp)], check=True, capture_output=True)
-    tmp.replace(dest)
+        # A plain scan with insertion order kept streams without sorting.
+        con.execute("SET preserve_insertion_order = true")
+        try:
+            con.execute(f"""COPY (SELECT * REPLACE (ST_GeomFromWKB(geometry) AS geometry)
+                                  FROM read_parquet({sql_literal(mixed)}))
+                TO {sql_literal(tmp)} (FORMAT parquet, COMPRESSION zstd,
+                                       ROW_GROUP_SIZE {BLOCK_ROWS * len(parts)}, GEOPARQUET_VERSION 'V2')""")
+        finally:
+            con.execute("SET preserve_insertion_order = false")
+        mixed.unlink()
+        # gpio writes the covering metadata that names the bbox column.
+        subprocess.run(["gpio", "add", "bbox-metadata", str(tmp)], check=True, capture_output=True)
+        tmp.replace(dest)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
     con.execute("DROP VIEW stg")
     con.execute("DROP TABLE loc")
 
@@ -383,6 +403,34 @@ def interleave(parts: list[Path], dest: Path, size: int) -> None:
                 writer.write_table(pa.Table.from_batches(b.to_batches(), schema))
     finally:
         writer.close()
+
+
+# Part sizes S3 clients commonly use for multipart uploads, in MiB.
+_PART_MIB = (8, 16, 5, 10, 15, 32, 50, 64, 100, 128, 256, 512)
+
+
+def etag_matches(path: Path, etag: str) -> bool:
+    """True when the file's bytes give the S3 ETag: the MD5 of a single-part
+    object, or the MD5 of the part MD5s of a multipart one ("<hex>-<parts>").
+    The part size is not recorded, so the usual sizes are tried; one that
+    reproduces a 128-bit digest identifies the bytes."""
+    etag = etag.strip('"')
+    size = path.stat().st_size
+    if "-" not in etag:
+        return md5_file(path) == etag
+    digest, _, count = etag.partition("-")
+    parts = int(count)
+    for mib in _PART_MIB:
+        part = mib * 1024 * 1024
+        if not (part * (parts - 1) < size <= part * parts):
+            continue
+        outer = hashlib.md5()  # noqa: S324 - matches the S3 ETag
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(part), b""):
+                outer.update(hashlib.md5(chunk).digest())  # noqa: S324
+        if outer.hexdigest() == digest:
+            return True
+    return False
 
 
 def row_hash(con, path: Path) -> str:

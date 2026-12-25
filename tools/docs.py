@@ -247,7 +247,7 @@ def sector_agents(sector: str, facts: dict, state: dict) -> str:
         "",
         f"Each source has one row per time step for each of {GAS_LIST}. `co2e_100yr` and `co2e_20yr` already "
         "include the three single gases. Always filter `gas` before `sum(emissions_quantity)`; summing every row "
-        "counts each tonne three times over.",
+        "adds tonnes of different gases to tonnes of CO2-equivalent and counts every tonne of CO2 three times.",
         "",
         "<!-- claim: SELECT source_id, start_time, count(*) FROM read_parquet('"
         + https(f"{sector}/{sub}/{sub}.parquet")
@@ -293,7 +293,7 @@ def sector_agents(sector: str, facts: dict, state: dict) -> str:
     lines += [
         "- `other1` to `other10` are text; cast them after you check `other<n>_def` for the subsector.",
         "- `emissions_quantity` can be negative (net removals) and NULL (not yet estimated). The style breaks "
-        "and the biggest-emitter queries skip both.",
+        "skip both; the biggest-emitter queries sort NULLs last but do not drop negative totals.",
         "- The sources file sums `summary_year` only. For other years, aggregate the subsector files.",
         "- A new Climate TRACE release can revise every past month. Compare releases by `version` on the "
         "collection, not by date.",
@@ -402,14 +402,18 @@ def city_agents(state: dict) -> str:
         + "') GROUP BY 1 HAVING count(*) > 1 LIMIT 5 -->",
         "- There is no country column: Climate TRACE's is GADM data. Derive one with a spatial join if you need it.",
         "",
-        "Which sector files point at urban areas, and how many sources each holds:",
+        "Which sectors and subsectors point at urban areas, and how many sources each holds, across every "
+        "sector's sources file:",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs;",
-        "SELECT subsector, count(*) AS sources",
-        f"FROM read_parquet('{https('buildings/buildings-sources.parquet')}')",
+        "SELECT regexp_extract(filename, '([a-z-]+)-sources\\.parquet$', 1) AS sector, subsector, "
+        "count(*) AS sources",
+        "FROM read_parquet([",
+        ",\n".join(f"  '{https(f'{sec}/{sec}-sources.parquet')}'" for sec in ct.SECTORS),
+        "], filename = true, union_by_name = true)",
         "WHERE geometry_ref LIKE 'ghs-fua%'",
-        "GROUP BY 1 ORDER BY 1;",
+        "GROUP BY ALL ORDER BY 1, 2;",
         "```",
         "",
     ])

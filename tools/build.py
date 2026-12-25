@@ -66,15 +66,34 @@ def head(url: str) -> dict:
         }
 
 
+def verified(path: Path, expect: dict) -> bool:
+    """True when the file is the upstream object HEAD described: same size,
+    and bytes that reproduce its ETag."""
+    return (path.exists() and path.stat().st_size == expect["size"]
+            and ct.etag_matches(path, expect["etag"]))
+
+
+def check_raw(path: Path, expect: dict) -> None:
+    """A file from --raw must be the current upstream object."""
+    if not verified(path, expect):
+        raise RuntimeError(f"{path}: not the upstream object (size or ETag {expect['etag']} differs); "
+                           "download it again or drop --raw")
+
+
 def fetch(url: str, dest: Path, expect: dict) -> None:
-    """Download url to dest unless a file of the expected size is there."""
-    if dest.exists() and dest.stat().st_size == expect["size"]:
+    """Download url to dest, unless the cached copy already reproduces the
+    upstream ETag (a size match alone is not enough: a package republished
+    in place can keep its size)."""
+    if verified(dest, expect):
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(dest.name + ".part")
-    subprocess.run(["curl", "-fsSL", "-A", USER_AGENT, "--retry", "5", "--retry-delay", "10", "-o", str(tmp), url], check=True)
-    if tmp.stat().st_size != expect["size"]:
-        raise RuntimeError(f"{url}: got {tmp.stat().st_size} bytes, HEAD said {expect['size']}")
+    subprocess.run(["curl", "-fsSL", "-A", USER_AGENT, "--retry", "5", "--retry-delay", "10", "-o", str(tmp), url],
+                   check=True)
+    if not verified(tmp, expect):
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"{url}: the download does not match the HEAD (size {expect['size']}, "
+                           f"ETag {expect['etag']}); the object may have changed mid-run")
     tmp.replace(dest)
 
 
@@ -170,6 +189,12 @@ def subsector_facts(con, path: Path) -> dict:
     }
 
 
+# The descriptive columns of the sources file, in order, from each source's
+# latest time step.
+LATEST_FIELDS = ["subsector", "source_name", "source_type", "geometry_ref", "capacity", "capacity_units",
+                 "ne_adm0_a3", "ne_country"]
+
+
 def summary_year(con, files: list[Path]) -> int:
     """The latest calendar year in which the co2e_100yr rows cover all twelve
     months, across every subsector file given."""
@@ -183,37 +208,58 @@ def summary_year(con, files: list[Path]) -> int:
     return int(row[0])
 
 
-def build_sources(con, sector: str, files: list[Path], year: int) -> dict:
-    """One row per source with its totals for `year`, as GeoParquet."""
+def build_sources(con, sector: str, files: list[Path], year: int, workdir: Path) -> dict:
+    """One row per source with its totals for `year`, as GeoParquet.
+
+    Aggregated one subsector file at a time (a source belongs to one
+    subsector; the row check below fails otherwise), because mode() and
+    count(DISTINCT) cannot spill and the agriculture sector at once does
+    not fit a runner's memory."""
     lst = "[" + ", ".join(ct.sql_literal(f) for f in files) + "]"
     gas_cols = ",\n".join(
         f"sum(emissions_quantity) FILTER (WHERE gas = '{g}' AND year(start_time) = {year}) AS {g}"
         for g in ct.GASES)
+    parts = []
+    for i, f in enumerate(files):
+        part = workdir / f"sources.{i}.parquet"
+        con.execute(f"""COPY (
+            WITH t AS (
+              -- The descriptive fields all come from one row, the source's latest
+              -- co2e_100yr time step, NULLs included (arg_max_null), so a NULL
+              -- in the latest month is not back-filled from an older one.
+              SELECT source_id,
+                     arg_max_null({{'subsector': subsector, 'source_name': source_name, 'source_type': source_type,
+                                   'geometry_ref': geometry_ref, 'capacity': capacity,
+                                   'capacity_units': capacity_units, 'ne_adm0_a3': ne_adm0_a3,
+                                   'ne_country': ne_country, 'geometry': ST_AsWKB(geometry)}}, start_time)
+                       FILTER (WHERE gas = 'co2e_100yr') AS latest,
+                     {year} AS summary_year,
+                     {gas_cols},
+                     mode(confidence_emissions_quantity ORDER BY confidence_emissions_quantity)
+                       FILTER (WHERE gas = 'co2e_100yr' AND year(start_time) = {year}) AS confidence_co2e_100yr,
+                     count(DISTINCT month(start_time))
+                       FILTER (WHERE gas = 'co2e_100yr' AND year(start_time) = {year}) AS months_reported
+              FROM read_parquet({ct.sql_literal(f)})
+              GROUP BY source_id)
+            SELECT source_id,
+                   {', '.join(f'latest.{c} AS {c}' for c in LATEST_FIELDS)},
+                   * EXCLUDE (source_id, latest),
+                   latest.geometry AS geometry
+            FROM t)
+            TO {ct.sql_literal(part)} (FORMAT parquet, COMPRESSION zstd)""")
+        parts.append(part)
+    plist = "[" + ", ".join(ct.sql_literal(p) for p in parts) + "]"
     dest = CATALOG / sector / f"{sector}-sources.parquet"
     tmp = dest.with_name(dest.name + ".tmp")
     con.execute(f"""COPY (
-        WITH t AS (
-          SELECT source_id,
-                 arg_max(subsector, start_time) AS subsector,
-                 arg_max(source_name, start_time) AS source_name,
-                 arg_max(source_type, start_time) AS source_type,
-                 arg_max(geometry_ref, start_time) AS geometry_ref,
-                 arg_max(capacity, start_time) FILTER (WHERE gas = 'co2e_100yr') AS capacity,
-                 arg_max(capacity_units, start_time) FILTER (WHERE gas = 'co2e_100yr') AS capacity_units,
-                 arg_max(ne_adm0_a3, start_time) AS ne_adm0_a3,
-                 arg_max(ne_country, start_time) AS ne_country,
-                 {year} AS summary_year,
-                 {gas_cols},
-                 mode(confidence_emissions_quantity)
-                   FILTER (WHERE gas = 'co2e_100yr' AND year(start_time) = {year}) AS confidence_co2e_100yr,
-                 count(DISTINCT month(start_time))
-                   FILTER (WHERE gas = 'co2e_100yr' AND year(start_time) = {year}) AS months_reported,
-                 arg_max(geometry, start_time) AS geometry
-          FROM read_parquet({lst})
-          GROUP BY source_id)
-        SELECT *, {ct.BBOX} FROM t
-        ORDER BY ST_Hilbert(geometry, {ct.WORLD}), source_id)
+        SELECT * REPLACE (ST_GeomFromWKB(geometry) AS geometry),
+               {{'xmin': ST_XMin(ST_GeomFromWKB(geometry)), 'ymin': ST_YMin(ST_GeomFromWKB(geometry)),
+                 'xmax': ST_XMax(ST_GeomFromWKB(geometry)), 'ymax': ST_YMax(ST_GeomFromWKB(geometry))}} AS bbox
+        FROM read_parquet({plist})
+        ORDER BY ST_Hilbert(ST_GeomFromWKB(geometry), {ct.WORLD}), source_id)
         TO {ct.sql_literal(tmp)} (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 50000, GEOPARQUET_VERSION 'V2')""")
+    for part in parts:
+        part.unlink()
     subprocess.run(["gpio", "add", "bbox-metadata", str(tmp)], check=True, capture_output=True)
     tmp.replace(dest)
     p = ct.sql_literal(dest)
@@ -297,8 +343,7 @@ def package_zips(sector: str, version: str, raw: Path | None, heads: dict) -> di
     for gas in ct.GASES:
         if raw is not None:
             path = raw / "sector_packages" / gas / f"{ct.SECTORS[sector]}.zip"
-            if path.stat().st_size != heads[gas]["size"]:
-                raise RuntimeError(f"{path}: size differs from the upstream object")
+            check_raw(path, heads[gas])
         else:
             path = CACHE / "packages" / version / gas / f"{ct.SECTORS[sector]}.zip"
             fetch(ct.package_url(version, gas, sector), path, heads[gas])
@@ -329,7 +374,7 @@ def finish_sector(sector: str, heads: dict, zips: dict[str, Path], subs: list[st
         con = connect(workdir, memory, threads)
         files = [CATALOG / sector / s / f"{s}.parquet" for s in subs]
         year = summary_year(con, files)
-        sources = build_sources(con, sector, files, year)
+        sources = build_sources(con, sector, files, year, workdir)
         tiles = build_tiles(con, sector)
         con.close()
     finally:
@@ -355,8 +400,7 @@ def build_cities(version: str, raw: Path | None, memory: str, threads: int) -> d
     up = head(url)
     if raw is not None:
         zpath = raw / "reference" / "geometries.gpkg.zip"
-        if zpath.stat().st_size != up["size"]:
-            raise RuntimeError(f"{zpath}: size differs from the upstream object")
+        check_raw(zpath, up)
     else:
         zpath = CACHE / "packages" / version / "geometries.gpkg.zip"
         fetch(url, zpath, up)
@@ -448,20 +492,30 @@ def stamp(state: dict) -> None:
 
 
 def refacts(state: dict, sectors: list[str], args) -> None:
-    """Recompute subsector_facts for files already built, keeping their
-    hashes, sizes and checksums (the bytes did not change)."""
+    """Recompute what derives from subsector files already built: their
+    facts (keeping hash, size and checksum: the bytes did not change), and
+    the sector's sources file and tiles. No package is read."""
     (CACHE / "work").mkdir(parents=True, exist_ok=True)
     workdir = Path(tempfile.mkdtemp(prefix="refacts.", dir=CACHE / "work"))
     try:
         con = connect(workdir, args.memory, args.threads)
         for sector in sectors:
-            for sub, old in state["collections"][sector]["subsectors"].items():
+            facts = state["collections"][sector]
+            for sub, old in facts["subsectors"].items():
                 dest = CATALOG / sector / sub / f"{sub}.parquet"
-                if dest.stat().st_size != old["size"]:
+                if dest.stat().st_size != old["size"] or ct.sha256_file(dest) != old["checksum"]:
                     raise RuntimeError(f"{dest}: not the file the state records")
-                new = subsector_facts(con, dest)
-                old.update(new)
+                old.update(subsector_facts(con, dest))
                 log(f"  refacts {sector}/{sub}")
+            files = [CATALOG / sector / s / f"{s}.parquet" for s in sorted(facts["subsectors"])]
+            year = summary_year(con, files)
+            sources = build_sources(con, sector, files, year, workdir)
+            changed = sources["hash"] != facts["sources"]["hash"] or year != facts["summary_year"]
+            # The rewritten file's own facts (checksum included) replace the old ones either way.
+            facts.update(summary_year=year, sources=sources)
+            if changed:
+                facts.update(tiles=build_tiles(con, sector), built=now())
+                log(f"{sector}: sources rows changed, tiles rebuilt")
         con.close()
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
@@ -485,7 +539,8 @@ def main(argv=None) -> int:
                     help="write this run's facts to a fragment file instead of state/release.json "
                          "(the sync builds sectors on separate runners and merges the fragments)")
     ap.add_argument("--refacts", action="store_true",
-                    help="recompute the facts of existing subsector files without converting anything")
+                    help="recompute the facts, sources files and tiles from the subsector files already built, "
+                         "without reading any package")
     ap.add_argument("--no-cities", action="store_true", help="skip the city-boundaries collection")
     ap.add_argument("--jobs", type=int, default=2, help="subsectors built at once")
     ap.add_argument("--memory", default="5GB", help="DuckDB memory limit per worker")
@@ -499,6 +554,7 @@ def main(argv=None) -> int:
     unknown = set(sectors) - set(ct.SECTORS)
     if unknown:
         ap.error(f"unknown sectors: {sorted(unknown)}")
+    final = None
     if args.state_out:
         state = {"collections": {}}
         out = args.state_out
@@ -507,10 +563,16 @@ def main(argv=None) -> int:
         out = STATE
         if state.get("version") not in (None, args.version):
             missing = set(ct.SECTORS) - set(sectors)
-            if missing or args.no_cities:
+            if missing or args.no_cities or args.refacts:
                 ap.error(f"state records {state['version']}; a new release must rebuild every sector and the "
                          f"cities (missing: {sorted(missing)})")
-            state["collections"] = {}
+            # A release transition starts from an empty state, written to a
+            # separate file until every sector, the documents and the cities
+            # are built, so a failure part way never leaves the canonical
+            # state mixing two releases.
+            state = {"collections": {}}
+            out = STATE.with_name("release.partial.json")
+            final = STATE
     state["version"] = args.version
     if args.refacts:
         refacts(state, sectors, args)
@@ -538,6 +600,8 @@ def main(argv=None) -> int:
         state["cities"] = build_cities(args.version, args.raw, args.memory, args.threads)
         stamp(state)
         save_state(state, out)
+    if final is not None:
+        out.replace(final)
     return 0
 
 

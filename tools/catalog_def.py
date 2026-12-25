@@ -109,6 +109,15 @@ COMMON_EXTENSIONS = [
 # (about_the_data_<v>.pdf, "Detailed terms of use and licensing information").
 # Each is open for redistribution with attribution; the collection lists the
 # terms as extra license links.
+# The subsectors whose source-level estimates Climate TRACE reproduces from
+# the third-party data in THIRD_PARTY (per the data guide); their items
+# carry those licences too.
+THIRD_PARTY_SUBSECTORS = {
+    "agriculture": ["cropland-fires"],
+    "manufacturing": ["other-manufacturing"],
+    "waste": ["solid-waste-disposal"],
+}
+
 THIRD_PARTY = {
     "agriculture": [
         ("EDGAR Community GHG Database (European Commission JRC), CC BY 4.0: source-level cropland fires",

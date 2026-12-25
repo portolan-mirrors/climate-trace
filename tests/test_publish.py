@@ -27,6 +27,7 @@ from publish import (  # noqa: E402
     aws_session,
     collect_uploads,
     content_type_for,
+    is_transient,
     is_unchanged,
     missing_targets,
     split_s3_uri,
@@ -75,6 +76,10 @@ with tempfile.TemporaryDirectory() as tmp:
     write(root / "catalog/_assets/.gitkeep", "")
     write(root / "catalog/.portolan/state.json")
 
+    # Unfinished build outputs are never uploaded.
+    write(root / "catalog/roads/roads.parquet.tmp")
+    write(root / "catalog/roads/roads.parquet.mixed")
+
     config = {
         "write_prefix": "s3://a-bucket/a/prefix",
         "public_base": "https://data.example.org/a/prefix",
@@ -101,6 +106,40 @@ with tempfile.TemporaryDirectory() as tmp:
         == {k.removeprefix("a/prefix/") for k in expected},
         "keys are wrong when write_prefix names no prefix",
     )
+
+    # A symlink under the published directory is refused outright, even one
+    # pointing at a file outside it.
+    write(root / "secret.txt")
+    (root / "catalog/roads/link.txt").symlink_to(root / "secret.txt")
+    try:
+        collect_uploads(config, root)
+        check(False, "a symlink under catalog/ was accepted")
+    except SystemExit as exc:
+        check("symlink" in str(exc), f"symlink refusal names the cause, got {exc}")
+
+# --- retries look through wrapped botocore errors ------------------------
+class _ClientError(Exception):
+    def __init__(self, status):
+        self.response = {"ResponseMetadata": {"HTTPStatusCode": status}}
+
+
+class S3UploadFailedError(Exception):
+    pass
+
+
+def _wrapped(status):
+    try:
+        try:
+            raise _ClientError(status)
+        except _ClientError as inner:
+            raise S3UploadFailedError("upload failed") from inner
+    except S3UploadFailedError as outer:
+        return outer
+
+
+check(is_transient(_ClientError(524)), "a direct 524 is retried")
+check(is_transient(_wrapped(524)), "a 524 wrapped in S3UploadFailedError is retried")
+check(not is_transient(_wrapped(403)), "a wrapped 403 is not retried")
 
 # --- split_s3_uri ------------------------------------------------------
 check(split_s3_uri("s3://b/a/c") == ("b", "a/c"), "plain uri")
