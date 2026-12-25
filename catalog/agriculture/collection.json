@@ -454,6 +454,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./agriculture.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Agriculture sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 137170734,
+      "file:checksum": "1220eb58817430dee02e32bd9ec087aa46a4c86d9710de1709db64ff4cbc0d11726b",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

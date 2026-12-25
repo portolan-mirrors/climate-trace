@@ -6,6 +6,8 @@ For each sector collection:
   disk is registered;
 - each style reads the collection's PMTiles through its rel:pmtiles link
   and a layer that link names;
+- the same PMTiles is a visual asset with its size and checksum, because a
+  data browser draws assets, not links;
 - the step breaks of each gas style are the breaks the build measured
   (state/release.json), ascending and positive;
 - every match value of the confidence and subsector styles holds sources
@@ -59,6 +61,12 @@ def check_collection(coll_dir: Path) -> None:
         errors.append(f"{name}: {len(pmtiles)} pmtiles links")
         return
     tiles_href, tile_layers = pmtiles[0]["href"], pmtiles[0]["pmtiles:layers"]
+    # A data browser draws assets, not links: the tiles need a visual asset too.
+    visual = [a for a in assets.values() if a.get("type") == "application/vnd.pmtiles"]
+    if [a["href"] for a in visual] != [tiles_href] or "visual" not in visual[0].get("roles", []):
+        errors.append(f"{name}: no visual PMTiles asset at {tiles_href}")
+    elif not {"file:size", "file:checksum"} <= visual[0].keys():
+        errors.append(f"{name}: the PMTiles asset has no file:size or file:checksum")
     facts = state["collections"].get(name)
     for key, asset in styles.items():
         style = json.loads((coll_dir / asset["href"]).read_text())

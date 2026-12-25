@@ -456,6 +456,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./forestry-and-land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Forestry and land use sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 64612221,
+      "file:checksum": "12206bb75cfa16683260ae0ac950e5cc4bf1e20406be0c30afbdce8514970e15dae0",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

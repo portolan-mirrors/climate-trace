@@ -267,6 +267,26 @@ def thumbnail_asset(directory: Path, title: str) -> dict:
     return {"thumbnail": asset}
 
 
+def tiles_link_and_asset(stem: str, title: str, tiles: dict) -> tuple[dict, dict]:
+    """The rel:pmtiles link (PORTO-FMT-011) and the matching visual asset.
+
+    Both name the same file. The asset is what a data browser draws, because
+    browsers read assets, not links; its size and checksum are the published
+    file's, from the state the build recorded.
+    """
+    href = f"./{stem}.pmtiles"
+    link = {"rel": "pmtiles", "href": href, "type": "application/vnd.pmtiles", "title": title,
+            "pmtiles:layers": [tiles["layer"]]}
+    asset = {"pmtiles": {
+        "href": href, "type": "application/vnd.pmtiles", "roles": ["visual"], "title": title,
+        "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet "
+                       "for every column.",
+        "file:size": tiles["size"], "file:checksum": tiles["checksum"],
+        "pmtiles:layers": [tiles["layer"]],
+    }}
+    return link, asset
+
+
 def common_links(rel_json: str, title: str) -> list[dict]:
     return [
         {"rel": "root", "href": "../catalog.json", "type": JSON_T, "title": cd.CATALOG["title"]},
@@ -293,6 +313,8 @@ def make_collection(sector: str, facts: dict, state: dict, items: list[dict], mi
         "iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; "
         "ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md)."
     )
+    tiles_link, tiles_asset = tiles_link_and_asset(
+        sector, f"{name} sources with a location, with their {year} totals (vector tiles)", facts["tiles"])
     assets = {
         "items": {
             "href": "./items.parquet", "type": PARQUET, "roles": ["collection-mirror"],
@@ -302,6 +324,7 @@ def make_collection(sector: str, facts: dict, state: dict, items: list[dict], mi
             "file:size": mirror.stat().st_size, "file:checksum": sha256_file(mirror),
         },
         "sources": sources_asset(sector, facts),
+        **tiles_asset,
         **thumbnail_asset(CATALOG / sector, sector_title(sector)),
         **style_assets(CATALOG / sector, specs),
         **source_assets(sector, facts, state),
@@ -311,9 +334,7 @@ def make_collection(sector: str, facts: dict, state: dict, items: list[dict], mi
         *common_links(f"{sector}/collection.json", sector_title(sector)),
         *lic_links,
         *cd.UPSTREAM_LINKS,
-        {"rel": "pmtiles", "href": f"./{sector}.pmtiles", "type": "application/vnd.pmtiles",
-         "title": f"{name} sources with a location, with their {year} totals (vector tiles)",
-         "pmtiles:layers": [facts["tiles"]["layer"]]},
+        tiles_link,
         *[{"rel": "item", "href": f"./{it['id']}/{it['id']}.json", "type": GEOJSON,
            "title": it["properties"]["title"]} for it in items],
     ]
@@ -353,6 +374,7 @@ def make_city_collection(state: dict, specs: list[dict]) -> dict:
     version = state["version"]
     directory = CATALOG / "city-boundaries"
     pkg = facts["package"]
+    tiles_link, tiles_asset = tiles_link_and_asset("city-boundaries", "City boundaries (vector tiles)", facts["tiles"])
     assets = {
         "data": {
             "href": "./city-boundaries.parquet", "type": PARQUET, "roles": ["data"],
@@ -360,6 +382,7 @@ def make_city_collection(state: dict, specs: list[dict]) -> dict:
             "description": "GeoParquet 2.0, zstd, one MultiPolygon per functional urban area.",
             "file:size": facts["size"], "file:checksum": facts["checksum"], "table:row_count": facts["rows"],
         },
+        **tiles_asset,
         **thumbnail_asset(directory, cd.CITY["title"]),
         **style_assets(directory, specs),
         "source": {
@@ -377,8 +400,7 @@ def make_city_collection(state: dict, specs: list[dict]) -> dict:
         {"rel": "license", "href": cd.GHSL_FUA, "type": "text/html",
          "title": "GHSL Functional Urban Areas (EC JRC), CC BY 4.0"},
         *cd.UPSTREAM_LINKS,
-        {"rel": "pmtiles", "href": "./city-boundaries.pmtiles", "type": "application/vnd.pmtiles",
-         "title": "City boundaries (vector tiles)", "pmtiles:layers": [facts["tiles"]["layer"]]},
+        tiles_link,
     ]
     return {
         "type": "Collection",

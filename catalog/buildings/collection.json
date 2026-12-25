@@ -447,6 +447,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./buildings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Buildings sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 56978949,
+      "file:checksum": "12204756c53fb0e6c54d5c8eeedc44f2dd67daf07e02db27c0946dec094b0ea4d796",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

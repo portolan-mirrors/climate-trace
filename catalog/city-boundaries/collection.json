@@ -114,6 +114,20 @@
       "file:checksum": "12200f6b1d35d9a94efd46b7249d6f729df2143a3e8792204a9d000e0fd6b37b8bef",
       "table:row_count": 9031
     },
+    "pmtiles": {
+      "href": "./city-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "City boundaries (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 9919904,
+      "file:checksum": "122048b327b393a3e36af03c1188b75827a2842d961fdfc84f7abf64b2562858f043",
+      "pmtiles:layers": [
+        "cities"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

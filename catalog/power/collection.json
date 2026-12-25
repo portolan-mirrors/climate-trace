@@ -446,6 +446,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./power.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Power sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 9020615,
+      "file:checksum": "12204c13b8143bb22ee52721632ba2531fdfe4bd80b28564c0a62f1220e77d47d0b9",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

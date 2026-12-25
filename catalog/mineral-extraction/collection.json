@@ -448,6 +448,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./mineral-extraction.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Mineral extraction sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 1473588,
+      "file:checksum": "1220a7940345ffa34cd0d4294f908eeb758fd890252fc9d616acc5b6234335b236fd",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

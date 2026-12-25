@@ -450,6 +450,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./transportation.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Transportation sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 55432399,
+      "file:checksum": "1220ced2178d8a2c8377ed24ecb3663fac23cabeda948611d59518793130e929e3cf",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

@@ -449,6 +449,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./fossil-fuel-operations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Fossil fuel operations sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 6820314,
+      "file:checksum": "122071d378591a7807424586705191f9ee2c275681b2197a9b427d0b1b15f806dc33",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

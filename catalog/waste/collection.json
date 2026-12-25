@@ -448,6 +448,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./waste.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Waste sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 51506956,
+      "file:checksum": "1220703c2c198470e04f3c09bbd36a9ab57596d79173bde884191ddbdcaf94f7ecff",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

@@ -458,6 +458,20 @@
         }
       ]
     },
+    "pmtiles": {
+      "href": "./manufacturing.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Manufacturing sources with a location, with their 2025 totals (vector tiles)",
+      "description": "Vector tiles for the styles below; the default style draws them. Query the GeoParquet for every column.",
+      "file:size": 19147974,
+      "file:checksum": "1220bf7b0eb621becf096a4ec33158e5e13ca6ad79fccae21a419bbe8056388e4284",
+      "pmtiles:layers": [
+        "sources"
+      ]
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",
