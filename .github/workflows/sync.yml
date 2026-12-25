@@ -232,6 +232,10 @@ jobs:
       # Server-side copies within the bucket, so no data leaves AWS. The
       # 64 MiB multipart threshold matches tools/publish.py, so a copied
       # object has the ETag an upload would have had.
+      # Before any live path changes: the whole new catalog must resolve
+      # against the live bucket with this run's staged files laid over it.
+      - name: Preflight the catalog with the staged data
+        run: python3 tools/publish.py --preflight-only --overlay-staged "${{ github.run_id }}"
       - name: Promote the staged data files
         env:
           STAGE: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
@@ -242,6 +246,13 @@ jobs:
           echo "promoting:"; cat promote.txt
           while read -r path; do
             [ -n "$path" ] || continue
+            # A re-run after a partial clean-up: the object was promoted
+            # already. The strict preflight below checks the live copy
+            # against the recorded size and checksum either way.
+            if ! aws s3 ls "$STAGE/$path" > /dev/null; then
+              echo "already promoted: $path"
+              continue
+            fi
             aws s3 cp --only-show-errors "$STAGE/$path" "$DATA_PREFIX/$path"
           done < promote.txt
       # One strict preflight over all the metadata before any of it goes up,
@@ -257,16 +268,17 @@ jobs:
             sleep 60
           done
           exit 1
-      # Only once the metadata is up: until then a re-run of this job can
-      # promote again from the same staged files.
-      - name: Remove the staged copies
-        env:
-          STAGE: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
-        run: aws s3 rm --only-show-errors --recursive "$STAGE/"
       - name: Run the documented queries against the bucket
         env:
           QUERY_REMOTE: "1"
         run: python3 tests/test_queries.py
+      # Last, so any earlier failure leaves the staged files for a re-run of
+      # this job. Promotion skips objects already promoted, so a partial
+      # clean-up does not block a re-run either.
+      - name: Remove the staged copies
+        env:
+          STAGE: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
+        run: aws s3 rm --only-show-errors --recursive "$STAGE/"
 
   # Runs whenever the metadata was published, even if the remote query
   # check then failed, so git always matches what readers see.
@@ -330,7 +342,8 @@ jobs:
           Find the first failed step:
           - probe: the upstream listing failed. The next run retries.
           - build (any runner): the live catalog is unchanged; at most this run's _staging/<run id>/ prefix holds files, and the next run's publish ignores them. A failure that names a changed header or an unparseable value means Climate TRACE changed the CSV shape: update tools/ct.py, then dispatch the workflow.
-          - publish, before \"Promote the staged data files\": the live catalog is unchanged. Fix the gate and dispatch again.
-          - publish, at or after \"Promote the staged data files\": the live data may be newer than the live metadata. Re-run the failed publish job from the run page: promotion and publishing are idempotent, and the staged files stay until the metadata is published (\"Remove the staged copies\").
+          - publish, before \"Promote the staged data files\" (the gates or the staged preflight): the live catalog is unchanged. Fix the cause and dispatch again.
+          - publish, at \"Promote the staged data files\" or \"Publish the metadata\": the live data may be newer than the live metadata. Re-run the failed publish job from the run page: promotion skips what it already copied, the strict preflight checks every live file, and publishing is idempotent.
+          - publish, at the documented queries or \"Remove the staged copies\": the catalog is published and consistent. A query failure means a documented query no longer holds: fix the doc. Leftover files under _staging/ can be removed by re-running the job.
           - commit (push rejected because main moved): download the sync-changes artifact, extract it onto main, review, commit and push."
           fi

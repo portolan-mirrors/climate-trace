@@ -568,6 +568,11 @@ def main() -> int:
         help="publish only files whose path under publish_dir matches (repeatable)",
     )
     parser.add_argument(
+        "--overlay-staged", metavar="RUN_ID",
+        help="preflight as if the objects under _staging/RUN_ID/ had been promoted onto their live paths "
+             "(the sync checks a catalog before it promotes anything)",
+    )
+    parser.add_argument(
         "--preflight-only", action="store_true",
         help="run the strict preflight on the selection, as --confirm would, then stop without uploading: "
              "check a whole publish before uploading it in phases",
@@ -622,6 +627,12 @@ def main() -> int:
     # --force only skips the unchanged-bytes check below.
     index = remote_index(bucket, prefix, config)
     remote = {key[strip:]: entry for key, entry in index.items()}
+    if args.overlay_staged:
+        stage = f"_staging/{args.overlay_staged}/"
+        staged = {k[len(stage):]: v for k, v in remote.items() if k.startswith(stage)}
+        if not staged:
+            print(f"warning: nothing under {stage} to overlay", file=sys.stderr)
+        remote.update(staged)
     selected = {u.key[strip:] for u in uploads}
     missing = missing_targets(ROOT / config["publish_dir"], config["public_base"],
                               strict=args.confirm or args.preflight_only, remote=remote, selected=selected)
