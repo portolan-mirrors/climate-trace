@@ -505,6 +505,16 @@ def refacts(state: dict, sectors: list[str], args) -> None:
     """Recompute what derives from subsector files already built: their
     facts (keeping hash, size and checksum: the bytes did not change), and
     the sector's sources file and tiles. No package is read."""
+    cities = state.get("cities") if not args.no_cities else None
+    if cities:
+        # The city files are not rebuilt; only their upload identities are
+        # recorded, after checking they are the files the state names. First,
+        # so a missing city file fails before any sector output is replaced.
+        for facts, path in ((cities, CATALOG / "city-boundaries" / "city-boundaries.parquet"),
+                            (cities["tiles"], CATALOG / "city-boundaries" / "city-boundaries.pmtiles")):
+            if not path.exists() or ct.sha256_file(path) != facts["checksum"]:
+                raise RuntimeError(f"{path}: not the file the state records (pass --no-cities to skip it)")
+            facts["etag"] = ct.s3_etag(path)
     (CACHE / "work").mkdir(parents=True, exist_ok=True)
     workdir = Path(tempfile.mkdtemp(prefix="refacts.", dir=CACHE / "work"))
     try:
@@ -527,15 +537,6 @@ def refacts(state: dict, sectors: list[str], args) -> None:
             if changed:
                 facts["built"] = now()
             log(f"{sector}: sources file and tiles rebuilt" + (" (rows changed)" if changed else ""))
-        cities = state.get("cities")
-        if cities:
-            # The city files are not rebuilt; only their upload identities
-            # are recorded, after checking they are the files the state names.
-            for facts, path in ((cities, CATALOG / "city-boundaries" / "city-boundaries.parquet"),
-                                (cities["tiles"], CATALOG / "city-boundaries" / "city-boundaries.pmtiles")):
-                if ct.sha256_file(path) != facts["checksum"]:
-                    raise RuntimeError(f"{path}: not the file the state records")
-                facts["etag"] = ct.s3_etag(path)
         con.close()
     finally:
         shutil.rmtree(workdir, ignore_errors=True)

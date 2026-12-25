@@ -256,6 +256,11 @@ def bucket_client():
     return publish.s3_client(publish.aws_session(config), config), bucket, prefix
 
 
+def object_key(prefix: str, path: str) -> str:
+    """The bucket key of a path under catalog/, as tools/publish.py builds it."""
+    return f"{prefix}/{path}" if prefix else path
+
+
 def head(client, bucket: str, key: str) -> tuple[int, str] | None:
     """(size, ETag) of an object, None when it does not exist. Any other
     error is raised: an unreadable object is not an absent one."""
@@ -274,14 +279,17 @@ def verify(state: dict, staged_run: str | None = None, conn=None) -> list[str]:
     """Every data file the state records, checked by size and ETag against
     the live bucket, or, with staged_run, against the bucket as it will be
     once that run's staged files are promoted. Returns the mismatches."""
+    expected = expected_objects(state)
+    if not expected:
+        raise SystemExit("the state records no data files; nothing to verify against")
     client, bucket, prefix = conn or bucket_client()
     problems = []
-    for path, want in sorted(expected_objects(state).items()):
+    for path, want in sorted(expected.items()):
         got = None
         if staged_run:
-            got = head(client, bucket, f"{prefix}/_staging/{staged_run}/{path}")
+            got = head(client, bucket, object_key(prefix, f"_staging/{staged_run}/{path}"))
         if got is None:
-            got = head(client, bucket, f"{prefix}/{path}")
+            got = head(client, bucket, object_key(prefix, path))
         if got is None:
             problems.append(f"{path}: not in the bucket")
         elif got != want:
@@ -301,14 +309,14 @@ def promote(state: dict, run: str, paths: list[str], conn=None) -> None:
     for path in paths:
         if path not in want:
             raise SystemExit(f"{path}: staged but not a data file of the merged state")
-        live = f"{prefix}/{path}"
-        staged = f"{prefix}/_staging/{run}/{path}"
-        source = head(client, bucket, staged)
-        if source is None:
-            if head(client, bucket, live) != want[path]:
-                raise SystemExit(f"{path}: no staged copy, and the live object is not the recorded one")
+        live = object_key(prefix, path)
+        staged = object_key(prefix, f"_staging/{run}/{path}")
+        if head(client, bucket, live) == want[path]:
             print(f"already promoted: {path}")
             continue
+        source = head(client, bucket, staged)
+        if source is None:
+            raise SystemExit(f"{path}: no staged copy, and the live object is not the recorded one")
         if source != want[path]:
             raise SystemExit(f"{path}: the staged copy is {source}, the state records {want[path]}")
         client.copy({"Bucket": bucket, "Key": staged}, bucket, live, Config=publish.transfer_config())

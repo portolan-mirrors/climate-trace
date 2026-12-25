@@ -232,11 +232,14 @@ jobs:
       # Server-side copies within the bucket, so no data leaves AWS. The
       # 64 MiB multipart threshold matches tools/publish.py, so a copied
       # object has the ETag an upload would have had.
-      # Before any live path changes: every data file the merged state
-      # records must be in the bucket with its recorded size and ETag, with
-      # this run's staged files laid over the live ones.
-      - name: Check the data with the staged files
-        run: python3 tools/sync.py verify --staged "${{ github.run_id }}"
+      # Before any live path changes, with this run's staged files laid over
+      # the live ones: every data file the merged state records must be in
+      # the bucket with its recorded size and ETag, and the whole catalog
+      # must pass the publish preflight.
+      - name: Check the catalog with the staged files
+        run: |
+          python3 tools/sync.py verify --staged "${{ github.run_id }}"
+          python3 tools/publish.py --preflight-only --overlay-staged "${{ github.run_id }}"
       # Server-side copies within the bucket, so no data leaves AWS, with
       # the 64 MiB parts tools/publish.py uploads with, so the copy has the
       # ETag the state records. Each copy is checked; a path whose staged

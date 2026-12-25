@@ -205,6 +205,16 @@ if ClientError is not None:
     except SystemExit:
         pass
 
+    # A bare-bucket write_prefix has no leading slash in its keys.
+    bare = FakeS3({"city-boundaries/city-boundaries.parquet": (5, "c1"),
+                   "city-boundaries/city-boundaries.pmtiles": (6, "t1")})
+    check(sync.verify(small, conn=(bare, "b", "")) == [], "verify built keys wrong for a bare bucket")
+    try:
+        sync.verify({"collections": {}}, conn=(bare, "b", ""))
+        errors.append("verify passed a state with no data files")
+    except SystemExit:
+        pass
+
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)
