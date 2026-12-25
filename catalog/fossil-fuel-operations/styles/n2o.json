@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Sources by 2025 Nitrous oxide (N2O) emissions",
   "metadata": {
-    "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.2 t, 1 t, 5 t, 20 t (the 50th to 99.5th percentiles of this sector's sources). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
+    "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.2 t, 1 t, 5 t, 20 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
   },
   "sources": {
     "climatetrace": {

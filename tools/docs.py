@@ -100,10 +100,12 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
     lines += [
         "",
         f"The collection also has [`{sector}-sources.parquet`]({https(f'{sector}/{sector}-sources.parquet')}): "
-        f"one point per source of every subsector, with its total of each gas over {year}. That is the latest "
+        f"one row per source of every subsector, with its total of each gas over {year}. That is the latest "
         "calendar year in which this sector's co2e_100yr rows cover all twelve months, recorded as "
         f"`climatetrace:summary_year`. The vector tiles [`{sector}.pmtiles`]({https(f'{sector}/{sector}.pmtiles')}) "
-        "are drawn from it (layer `sources`).",
+        "are drawn from it (layer `sources`). A source Climate TRACE publishes without coordinates has a NULL "
+        "`geometry` and is in neither the tiles nor a bounding-box query; count them with "
+        "`SELECT count(*) FILTER (WHERE geometry IS NULL) FROM read_parquet('...-sources.parquet')`.",
         "",
         "## Units, gases and confidence",
         "",
@@ -167,11 +169,13 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
         "LIMIT 10;",
         "```",
         "",
-        f"Yearly totals by gas for {sub}, for the sources in the United States:",
+        f"Yearly totals by gas for {sub}, for the sources in the United States, with the number of months each "
+        "year covers (the last year of a release is partial):",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs;",
-        "SELECT year(start_time) AS year, gas, round(sum(emissions_quantity)) AS tonnes",
+        "SELECT year(start_time) AS year, gas, count(DISTINCT month(start_time)) AS months,",
+        "       round(sum(emissions_quantity)) AS tonnes",
         f"FROM read_parquet('{https(f'{sector}/{sub}/{sub}.parquet')}')",
         "WHERE ne_adm0_a3 = 'USA'",
         "GROUP BY ALL",
@@ -365,7 +369,7 @@ def city_readme(state: dict) -> str:
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;",
-        "SELECT c.name, round(s.co2e_100yr) AS t_co2e_100yr, ST_Area_Spheroid(c.geometry) / 1e6 AS km2",
+        "SELECT c.name, round(s.co2e_100yr) AS t_co2e_100yr, ST_Area_Spheroid(c.geometry) / 1e6 AS km2, c.geometry",
         f"FROM read_parquet('{https('transportation/transportation-sources.parquet')}') s",
         f"JOIN read_parquet('{https('city-boundaries/city-boundaries.parquet')}') c USING (geometry_ref)",
         "WHERE s.subsector = 'road-transportation'",

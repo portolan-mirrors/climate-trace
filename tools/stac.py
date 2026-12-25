@@ -224,9 +224,10 @@ def sources_asset(sector: str, facts: dict) -> dict:
         "type": PARQUET,
         "roles": ["data"],
         "title": f"{cd.SECTOR_TEXT[sector][0]} sources with their {year} totals (GeoParquet)",
-        "description": (f"One point per source of every subsector in this collection, with its {year} total of "
-                        "each gas, its subsector, name, type, capacity and Natural Earth country. Built by this "
-                        "mirror from the subsector files; the vector tiles are drawn from it."),
+        "description": (f"One row per source of every subsector in this collection, with its {year} total of "
+                        "each gas, its subsector, name, type, capacity, Natural Earth country and point (NULL "
+                        "for a source published without coordinates). Built by this mirror from the subsector "
+                        "files; the vector tiles are drawn from its located rows."),
         "file:size": src["size"],
         "file:checksum": src["checksum"],
         "table:row_count": src["rows"],
@@ -287,8 +288,8 @@ def make_collection(sector: str, facts: dict, state: dict, items: list[dict], mi
         f"Climate TRACE {name.lower()} sector. {scope} One item per subsector, each with one GeoParquet file of "
         "every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming "
         "potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's "
-        "confidence level for each value. The collection also has one point per source with its totals for "
-        "the latest full year (climatetrace:summary_year), as GeoParquet and vector tiles. Climate TRACE's "
+        "confidence level for each value. The collection also has one row per source with its totals for "
+        "the latest full year (climatetrace:summary_year), as GeoParquet, and vector tiles of the located ones. Climate TRACE's "
         "iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; "
         "ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md)."
     )
@@ -311,7 +312,7 @@ def make_collection(sector: str, facts: dict, state: dict, items: list[dict], mi
         *lic_links,
         *cd.UPSTREAM_LINKS,
         {"rel": "pmtiles", "href": f"./{sector}.pmtiles", "type": "application/vnd.pmtiles",
-         "title": f"{name} sources, one point per source with its {year} totals (vector tiles)",
+         "title": f"{name} sources with a location, with their {year} totals (vector tiles)",
          "pmtiles:layers": [facts["tiles"]["layer"]]},
         *[{"rel": "item", "href": f"./{it['id']}/{it['id']}.json", "type": GEOJSON,
            "title": it["properties"]["title"]} for it in items],

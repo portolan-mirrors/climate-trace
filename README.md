@@ -19,7 +19,7 @@ Ten collections: one per Climate TRACE sector with emissions sources (power, man
 fossil-fuel-operations, mineral-extraction, transportation, buildings, waste, agriculture,
 forestry-and-land-use), and city-boundaries, the GHSL urban areas that city-level sources refer to. In each
 sector collection, one item per subsector holds one GeoParquet file of every source, month and gas with the
-confidence levels joined on, and a sources file holds one point per source with its totals for the latest
+confidence levels joined on, and a sources file holds one row per source with its totals for the latest
 full year, drawn as vector tiles with one style per gas. The release is recorded as `version` on the catalog
 and every collection.
 

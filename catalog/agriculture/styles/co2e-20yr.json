@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
   "metadata": {
-    "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 t, 1 kt, 5 kt, 20 kt, 200 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
+    "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 t, 1 kt, 5 kt, 20 kt, 200 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
   },
   "sources": {
     "climatetrace": {

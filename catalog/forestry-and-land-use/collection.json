@@ -11,7 +11,7 @@
   ],
   "id": "forestry-and-land-use",
   "title": "Forestry and land use: Climate TRACE emissions by source",
-  "description": "Climate TRACE forestry and land use sector. Forest clearing, degradation and fires, net forest, shrubland, wetland and soil-carbon change, removals and water reservoirs, mostly aggregated by administrative area. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one point per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet and vector tiles. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "description": "Climate TRACE forestry and land use sector. Forest clearing, degradation and fires, net forest, shrubland, wetland and soil-carbon change, removals and water reservoirs, mostly aggregated by administrative area. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one row per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet, and vector tiles of the located ones. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
   "license": "CC-BY-4.0",
   "keywords": [
     "Climate TRACE",
@@ -353,7 +353,7 @@
         "data"
       ],
       "title": "Forestry and land use sources with their 2025 totals (GeoParquet)",
-      "description": "One point per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity and Natural Earth country. Built by this mirror from the subsector files; the vector tiles are drawn from it.",
+      "description": "One row per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity, Natural Earth country and point (NULL for a source published without coordinates). Built by this mirror from the subsector files; the vector tiles are drawn from its located rows.",
       "file:size": 10378362,
       "file:checksum": "1220b74f8ce1f0ab1893a39cb4d6f26a24d1849766a665ee1b435e69ef69320f49b4",
       "table:row_count": 577390,
@@ -475,9 +475,9 @@
         "default"
       ],
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2887,
-      "file:checksum": "1220214450b26a13578ccfd53ca55dc9b7a682d9c76c4ad742387cd50096605ca013"
+      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2981,
+      "file:checksum": "1220c72775f772bdf27ae151ace88179921b0c96b0e5abf8ba2cc8f178a55ed2088e"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -486,9 +486,9 @@
         "style"
       ],
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2879,
-      "file:checksum": "12203e06463500ecb94bce8537f415f41469ec73feacfaaf96205d9fd53c6ee87e57"
+      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2973,
+      "file:checksum": "12209d36012b3a45c8c650c46cec805fcb7edc943bfa8a6dfb758be586877f83b3de"
     },
     "style-co2": {
       "href": "./styles/co2.json",
@@ -497,9 +497,9 @@
         "style"
       ],
       "title": "Sources by 2025 Carbon dioxide (CO2) emissions",
-      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2819,
-      "file:checksum": "12207c6b25d74d70f289a55ecf377c98002c0a212f1708a026a67abbda836a08ef74"
+      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2913,
+      "file:checksum": "12201f3cfbf36652fc078937141b5e52df6ff147dfcfe6771d13ceb7e1cea23eb69e"
     },
     "style-ch4": {
       "href": "./styles/ch4.json",
@@ -508,9 +508,9 @@
         "style"
       ],
       "title": "Sources by 2025 Methane (CH4) emissions",
-      "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 20 t, 100 t, 500 t, 2 kt, 10 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2799,
-      "file:checksum": "12206c911767bbc9016d8ef1730a6bfd96bd0afcd01560816d248946d5111c126d8a"
+      "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 20 t, 100 t, 500 t, 2 kt, 10 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2893,
+      "file:checksum": "12207cae14a18727fd4360a12259b7e8d9bd6a45c948826227cae0fd4f2ed965392e"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",
@@ -695,7 +695,7 @@
       "rel": "pmtiles",
       "href": "./forestry-and-land-use.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Forestry and land use sources, one point per source with its 2025 totals (vector tiles)",
+      "title": "Forestry and land use sources with a location, with their 2025 totals (vector tiles)",
       "pmtiles:layers": [
         "sources"
       ]

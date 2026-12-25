@@ -11,7 +11,7 @@
   ],
   "id": "transportation",
   "title": "Transportation: Climate TRACE emissions by source",
-  "description": "Climate TRACE transportation sector. Domestic and international aviation by airport, domestic and international shipping by port, and road transport aggregated by administrative area and city. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one point per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet and vector tiles. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "description": "Climate TRACE transportation sector. Domestic and international aviation by airport, domestic and international shipping by port, and road transport aggregated by administrative area and city. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one row per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet, and vector tiles of the located ones. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
   "license": "CC-BY-4.0",
   "keywords": [
     "Climate TRACE",
@@ -347,7 +347,7 @@
         "data"
       ],
       "title": "Transportation sources with their 2025 totals (GeoParquet)",
-      "description": "One point per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity and Natural Earth country. Built by this mirror from the subsector files; the vector tiles are drawn from it.",
+      "description": "One row per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity, Natural Earth country and point (NULL for a source published without coordinates). Built by this mirror from the subsector files; the vector tiles are drawn from its located rows.",
       "file:size": 6949523,
       "file:checksum": "122000b1ff9925ea54dc035d97a49204405753962cab289faee4b6e56c43ff82110c",
       "table:row_count": 82092,
@@ -469,9 +469,9 @@
         "default"
       ],
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 20 kt, 50 kt, 200 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2882,
-      "file:checksum": "122083ce6d4164fe9429c00a0c839a951e42ba2fe111e9ddddf9866364dbfdaa49b4"
+      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 20 kt, 50 kt, 200 kt, 500 kt, 2 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2976,
+      "file:checksum": "1220d40989766d281760eef631c05d90580d28ad26cb9fa18b63e754b0e875185321"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -480,9 +480,9 @@
         "style"
       ],
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 20 kt, 50 kt, 200 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2874,
-      "file:checksum": "122086befffb4eb5697ccd72c8f6a15d293ebfe900f9a66b486ec7f8d5339cd55053"
+      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 20 kt, 50 kt, 200 kt, 500 kt, 2 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2968,
+      "file:checksum": "12207d82f039dac46d3b38d234da12585759e214c35c715cb57b7e322c2194a65dcf"
     },
     "style-co2": {
       "href": "./styles/co2.json",
@@ -491,9 +491,9 @@
         "style"
       ],
       "title": "Sources by 2025 Carbon dioxide (CO2) emissions",
-      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 20 kt, 50 kt, 200 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2814,
-      "file:checksum": "1220ce97a93c2464c7367aecbb2acc0936b7bf94545b640e43458deb170129e99b8c"
+      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 20 kt, 50 kt, 200 kt, 500 kt, 2 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2908,
+      "file:checksum": "1220cf3592409b5fd0464e3ebe840fc3bcd8d198534ef73c43798d2f0ef494e58fbb"
     },
     "style-ch4": {
       "href": "./styles/ch4.json",
@@ -502,9 +502,9 @@
         "style"
       ],
       "title": "Sources by 2025 Methane (CH4) emissions",
-      "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 0.5 t, 2 t, 5 t, 20 t, 100 t (the 50th to 99.5th percentiles of this sector's sources). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2780,
-      "file:checksum": "12209416648ed42bbce31e9d4c410938f9df15768d3e68fde1dff27d2f918c728cac"
+      "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 0.5 t, 2 t, 5 t, 20 t, 100 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2874,
+      "file:checksum": "12208542e4c74f6028434882254bce1d47ce2988d65f80d3b4bddc52eeebb6d65787"
     },
     "style-n2o": {
       "href": "./styles/n2o.json",
@@ -513,9 +513,9 @@
         "style"
       ],
       "title": "Sources by 2025 Nitrous oxide (N2O) emissions",
-      "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.5 t, 1 t, 5 t, 10 t, 50 t (the 50th to 99.5th percentiles of this sector's sources). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2784,
-      "file:checksum": "12204f72f38657df1f23d7d0748643c86327742ef1acc68cef2bde5e727a0011314c"
+      "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.5 t, 1 t, 5 t, 10 t, 50 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2878,
+      "file:checksum": "1220c4d44d474f5cb7a4a320690a4aadeef0c3955696ec9ca354da02f38ded52197e"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",
@@ -700,7 +700,7 @@
       "rel": "pmtiles",
       "href": "./transportation.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Transportation sources, one point per source with its 2025 totals (vector tiles)",
+      "title": "Transportation sources with a location, with their 2025 totals (vector tiles)",
       "pmtiles:layers": [
         "sources"
       ]

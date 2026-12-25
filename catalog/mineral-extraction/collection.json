@@ -11,7 +11,7 @@
   ],
   "id": "mineral-extraction",
   "title": "Mineral extraction: Climate TRACE emissions by source",
-  "description": "Climate TRACE mineral extraction sector. Bauxite, copper and iron mines. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one point per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet and vector tiles. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "description": "Climate TRACE mineral extraction sector. Bauxite, copper and iron mines. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one row per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet, and vector tiles of the located ones. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
   "license": "CC-BY-4.0",
   "keywords": [
     "Climate TRACE",
@@ -345,7 +345,7 @@
         "data"
       ],
       "title": "Mineral extraction sources with their 2025 totals (GeoParquet)",
-      "description": "One point per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity and Natural Earth country. Built by this mirror from the subsector files; the vector tiles are drawn from it.",
+      "description": "One row per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity, Natural Earth country and point (NULL for a source published without coordinates). Built by this mirror from the subsector files; the vector tiles are drawn from its located rows.",
       "file:size": 132216,
       "file:checksum": "1220147ecc915de312b1e6c0a88d7e374291b15ea43b7c2426556ac26da6a61cfd08",
       "table:row_count": 1939,
@@ -467,9 +467,9 @@
         "default"
       ],
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 50 kt, 100 kt, 200 kt, 500 kt, 1 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2888,
-      "file:checksum": "1220c1339d973adfcf5735e9fd7e29c4f3e8af92d94e10544ddf46cedcbabf4d1c14"
+      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 50 kt, 100 kt, 200 kt, 500 kt, 1 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2982,
+      "file:checksum": "12205f6519e0259b96a6e29a020a35cb99c41e6e60a50ab0d9b0df86f3e36336cb14"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -478,9 +478,9 @@
         "style"
       ],
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 50 kt, 100 kt, 200 kt, 500 kt, 1 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2880,
-      "file:checksum": "1220bd5b90d731b28c25e17b6cd0690f6028238d31e733311f80201e1f59424f845c"
+      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 50 kt, 100 kt, 200 kt, 500 kt, 1 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2974,
+      "file:checksum": "1220a90a856ab1e63c98b4c982e00c481c0a550ed94108dc59d08be400146770e12b"
     },
     "style-co2": {
       "href": "./styles/co2.json",
@@ -489,9 +489,9 @@
         "style"
       ],
       "title": "Sources by 2025 Carbon dioxide (CO2) emissions",
-      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 50 kt, 100 kt, 200 kt, 500 kt, 1 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2820,
-      "file:checksum": "1220c0a535fc2791e3aa7a76c5a77d127f253e7e21833e08ebd95edc88a84c0c4d7d"
+      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 50 kt, 100 kt, 200 kt, 500 kt, 1 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2914,
+      "file:checksum": "1220ebb90e3156dd8db65531292b9e14d48f94d6b8e0e9baedee4f4f5974b0cc6fb0"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",
@@ -676,7 +676,7 @@
       "rel": "pmtiles",
       "href": "./mineral-extraction.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Mineral extraction sources, one point per source with its 2025 totals (vector tiles)",
+      "title": "Mineral extraction sources with a location, with their 2025 totals (vector tiles)",
       "pmtiles:layers": [
         "sources"
       ]

@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Sources by 2025 Carbon dioxide (CO2) emissions",
   "metadata": {
-    "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
+    "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
   },
   "sources": {
     "climatetrace": {

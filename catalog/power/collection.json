@@ -11,7 +11,7 @@
   ],
   "id": "power",
   "title": "Power: Climate TRACE emissions by source",
-  "description": "Climate TRACE power sector. Electricity generation at individual power plants (coal, gas, oil, biomass and other thermal plants). One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one point per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet and vector tiles. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "description": "Climate TRACE power sector. Electricity generation at individual power plants (coal, gas, oil, biomass and other thermal plants). One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one row per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet, and vector tiles of the located ones. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
   "license": "CC-BY-4.0",
   "keywords": [
     "Climate TRACE",
@@ -343,7 +343,7 @@
         "data"
       ],
       "title": "Power sources with their 2025 totals (GeoParquet)",
-      "description": "One point per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity and Natural Earth country. Built by this mirror from the subsector files; the vector tiles are drawn from it.",
+      "description": "One row per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity, Natural Earth country and point (NULL for a source published without coordinates). Built by this mirror from the subsector files; the vector tiles are drawn from its located rows.",
       "file:size": 592460,
       "file:checksum": "12209b1448bb4d9310d16fb9e26150d94f1a19994324c05a539d1b7a128246d24f5e",
       "table:row_count": 11543,
@@ -465,9 +465,9 @@
         "default"
       ],
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2876,
-      "file:checksum": "1220234a264f181f55cd89b9ac25da3f3a6f0fb2f9bee78d78063ddc144214daad70"
+      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2970,
+      "file:checksum": "12206b88b12c28d6269636a70e7f47e3e08e057db03d31a408185f05c52a2514e854"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -476,9 +476,9 @@
         "style"
       ],
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2868,
-      "file:checksum": "12207ac471560d843064d98b969f220b0b55411b10003725c49c9d4b33a0a5a8b584"
+      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2962,
+      "file:checksum": "122091e8b908be67b7b61bed5000ba6f68689585b331f552d8a59f8671a3b65ae6ab"
     },
     "style-co2": {
       "href": "./styles/co2.json",
@@ -487,9 +487,9 @@
         "style"
       ],
       "title": "Sources by 2025 Carbon dioxide (CO2) emissions",
-      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2808,
-      "file:checksum": "12204bd1eee9c03c3b640cb8649fefddf075ff7974292a02f4c17d3cf3e0fd9f82d0"
+      "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2902,
+      "file:checksum": "1220a49fa3e2385e29d1abf374c8bf30e9a406fda2edce49f78273a38b6ba5e2b073"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",
@@ -663,7 +663,7 @@
       "rel": "pmtiles",
       "href": "./power.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Power sources, one point per source with its 2025 totals (vector tiles)",
+      "title": "Power sources with a location, with their 2025 totals (vector tiles)",
       "pmtiles:layers": [
         "sources"
       ]

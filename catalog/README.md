@@ -32,7 +32,8 @@ Each sector collection has:
 - one item per subsector, with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their
   CO2-equivalents over 100 and 20 years (IPCC AR6), in tonnes, with Climate TRACE's confidence level for each
   value;
-- `<sector>-sources.parquet`, one point per source with its totals for the latest full year;
+- `<sector>-sources.parquet`, one row per source with its totals for the latest full year (NULL geometry where
+  Climate TRACE gives no coordinates);
 - vector tiles of those points, with one style per gas, a confidence style and a subsector style;
 - `items.parquet`, the items as stac-geoparquet.
 

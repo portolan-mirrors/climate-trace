@@ -13,7 +13,7 @@ One item per subsector. Each item has one GeoParquet file with one row per sourc
 | [non-residential-onsite-fuel-usage](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/buildings/non-residential-onsite-fuel-usage/non-residential-onsite-fuel-usage.json) | GADM areas, urban areas | [non-residential-onsite-fuel-usage.parquet](https://data.source.coop/portolan-mirrors/climate-trace/buildings/non-residential-onsite-fuel-usage/non-residential-onsite-fuel-usage.parquet) |
 | [residential-onsite-fuel-usage](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/buildings/residential-onsite-fuel-usage/residential-onsite-fuel-usage.json) | GADM areas, urban areas | [residential-onsite-fuel-usage.parquet](https://data.source.coop/portolan-mirrors/climate-trace/buildings/residential-onsite-fuel-usage/residential-onsite-fuel-usage.parquet) |
 
-The collection also has [`buildings-sources.parquet`](https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings-sources.parquet): one point per source of every subsector, with its total of each gas over 2025. That is the latest calendar year in which this sector's co2e_100yr rows cover all twelve months, recorded as `climatetrace:summary_year`. The vector tiles [`buildings.pmtiles`](https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings.pmtiles) are drawn from it (layer `sources`).
+The collection also has [`buildings-sources.parquet`](https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings-sources.parquet): one row per source of every subsector, with its total of each gas over 2025. That is the latest calendar year in which this sector's co2e_100yr rows cover all twelve months, recorded as `climatetrace:summary_year`. The vector tiles [`buildings.pmtiles`](https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings.pmtiles) are drawn from it (layer `sources`). A source Climate TRACE publishes without coordinates has a NULL `geometry` and is in neither the tiles nor a bounding-box query; count them with `SELECT count(*) FILTER (WHERE geometry IS NULL) FROM read_parquet('...-sources.parquet')`.
 
 ## Units, gases and confidence
 
@@ -51,11 +51,12 @@ ORDER BY co2e_100yr DESC NULLS LAST
 LIMIT 10;
 ```
 
-Yearly totals by gas for residential-onsite-fuel-usage, for the sources in the United States:
+Yearly totals by gas for residential-onsite-fuel-usage, for the sources in the United States, with the number of months each year covers (the last year of a release is partial):
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT year(start_time) AS year, gas, round(sum(emissions_quantity)) AS tonnes
+SELECT year(start_time) AS year, gas, count(DISTINCT month(start_time)) AS months,
+       round(sum(emissions_quantity)) AS tonnes
 FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/residential-onsite-fuel-usage/residential-onsite-fuel-usage.parquet')
 WHERE ne_adm0_a3 = 'USA'
 GROUP BY ALL
@@ -68,11 +69,11 @@ Each style draws the vector tiles as circles. The data browser derives a legend 
 
 | Style | What it shows |
 |---|---|
-| [co2e-100yr](./styles/co2e-100yr.json) (default) | Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 2 kt, 20 kt, 50 kt, 200 kt, 1 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
-| [co2e-20yr](./styles/co2e-20yr.json) | Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 5 kt, 20 kt, 100 kt, 200 kt, 1 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
-| [co2](./styles/co2.json) | Each source coloured by its 2025 total of co2 (t), light to dark at 2 kt, 10 kt, 50 kt, 200 kt, 1 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
-| [ch4](./styles/ch4.json) | Each source coloured by its 2025 total of ch4 (t), light to dark at 5 t, 20 t, 200 t, 500 t, 2 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
-| [n2o](./styles/n2o.json) | Each source coloured by its 2025 total of n2o (t), light to dark at 0.2 t, 2 t, 5 t, 20 t, 50 t (the 50th to 99.5th percentiles of this sector's sources). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
+| [co2e-100yr](./styles/co2e-100yr.json) (default) | Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 2 kt, 20 kt, 50 kt, 200 kt, 1 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
+| [co2e-20yr](./styles/co2e-20yr.json) | Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 5 kt, 20 kt, 100 kt, 200 kt, 1 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
+| [co2](./styles/co2.json) | Each source coloured by its 2025 total of co2 (t), light to dark at 2 kt, 10 kt, 50 kt, 200 kt, 1 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
+| [ch4](./styles/ch4.json) | Each source coloured by its 2025 total of ch4 (t), light to dark at 5 t, 20 t, 200 t, 500 t, 2 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
+| [n2o](./styles/n2o.json) | Each source coloured by its 2025 total of n2o (t), light to dark at 0.2 t, 2 t, 5 t, 20 t, 50 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger. |
 | [confidence](./styles/confidence.json) | Each source coloured by Climate TRACE's confidence in its co2e_100yr emissions (the most frequent level over 2025): low, very low, from green to red. Grey: no level reported. |
 | [subsector](./styles/subsector.json) | Each source coloured by its Climate TRACE subsector: non-residential-onsite-fuel-usage, residential-onsite-fuel-usage. |
 

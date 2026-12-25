@@ -1,7 +1,7 @@
 """The MapLibre styles of each sector collection.
 
 Every style reads the collection's PMTiles (<sector>.pmtiles, layer
-"sources"), one point per source with its totals for the summary year.
+"sources"), one point per located source with its totals for the summary year.
 tools/stac.py calls write_styles and registers the files as assets.
 
 Class breaks come from state/release.json: build.py takes the 50th, 75th,
@@ -38,8 +38,9 @@ CONFIDENCE_COLOURS = {"very high": "#1a9850", "high": "#91cf60", "medium": "#fee
                       "very low": "#d73027"}
 
 # Twelve distinct categorical colours (ColorBrewer Paired), reused in order.
+# Distinct colours for up to 16 subsectors (manufacturing has 13).
 CATEGORICAL = ["#1f78b4", "#33a02c", "#e31a1c", "#ff7f00", "#6a3d9a", "#b15928", "#a6cee3", "#b2df8a",
-               "#fb9a99", "#fdbf6f", "#cab2d6", "#ffff99"]
+               "#fb9a99", "#fdbf6f", "#cab2d6", "#ffff99", "#000000", "#01665e", "#c51b7d", "#8c8c8c"]
 
 
 def fmt(x: float) -> str:
@@ -70,7 +71,9 @@ def gas_style(sector: str, gas: str, breaks: list[float], year: int) -> dict:
         "default": gas == "co2e_100yr",
         "title": f"Sources by {year} {ct.GAS_TITLES[gas]} emissions",
         "description": (f"Each source coloured by its {year} total of {gas} ({unit}), light to dark at "
-                        f"{classes} (the 50th to 99.5th percentiles of this sector's sources). Grey: no {gas} row "
+                        f"{classes} (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive "
+                        "totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no "
+                        f"{gas} row "
                         "that year or a negative total (net removals). Sources over 1 Mt are drawn larger."),
         "color": color,
         "radius": radius(gas),

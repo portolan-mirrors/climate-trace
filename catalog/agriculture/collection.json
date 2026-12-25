@@ -11,7 +11,7 @@
   ],
   "id": "agriculture",
   "title": "Agriculture: Climate TRACE emissions by source",
-  "description": "Climate TRACE agriculture sector. Cattle feedlots and dairies (enteric fermentation and manure management), and pasture, rice, fertilizer, manure, crop-residue and cropland-fire emissions aggregated by administrative area. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one point per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet and vector tiles. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "description": "Climate TRACE agriculture sector. Cattle feedlots and dairies (enteric fermentation and manure management), and pasture, rice, fertilizer, manure, crop-residue and cropland-fire emissions aggregated by administrative area. One item per subsector, each with one GeoParquet file of every source, month and gas: CO2, CH4, N2O and their CO2-equivalents with IPCC AR6 global warming potentials over 100 years (co2e_100yr) and 20 years (co2e_20yr), in tonnes, with Climate TRACE's confidence level for each value. The collection also has one row per source with its totals for the latest full year (climatetrace:summary_year), as GeoParquet, and vector tiles of the located ones. Climate TRACE's iso3_country column, the names of GADM-aggregated sources and the ownership files are not mirrored; ne_adm0_a3 gives a Natural Earth country instead. See [README](README.md) and [AGENTS.md](AGENTS.md).",
   "license": "other",
   "keywords": [
     "Climate TRACE",
@@ -351,7 +351,7 @@
         "data"
       ],
       "title": "Agriculture sources with their 2025 totals (GeoParquet)",
-      "description": "One point per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity and Natural Earth country. Built by this mirror from the subsector files; the vector tiles are drawn from it.",
+      "description": "One row per source of every subsector in this collection, with its 2025 total of each gas, its subsector, name, type, capacity, Natural Earth country and point (NULL for a source published without coordinates). Built by this mirror from the subsector files; the vector tiles are drawn from its located rows.",
       "file:size": 27958471,
       "file:checksum": "1220ae93fa3269a48aae5167f40b40f866fc7c4e35d7e4bbb2efa11774037d4a8998",
       "table:row_count": 970284,
@@ -473,9 +473,9 @@
         "default"
       ],
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 100 t, 200 t, 2 kt, 10 kt, 100 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2870,
-      "file:checksum": "1220f30285aba16b32b2e595e8c6c62cd0aa616d11eabeda0df0a50909fd14c659eb"
+      "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 100 t, 200 t, 2 kt, 10 kt, 100 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2964,
+      "file:checksum": "1220761315fe59acb2d359dfb702e6b7fd0fc5e44ca91c6f7d1359fb633e141e0a83"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -484,9 +484,9 @@
         "style"
       ],
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
-      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 t, 1 kt, 5 kt, 20 kt, 200 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2862,
-      "file:checksum": "1220724cfb8aadeb601554c40ec8f11f8e56a3bc354187609a9a6ec671c02473ea6b"
+      "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 t, 1 kt, 5 kt, 20 kt, 200 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2956,
+      "file:checksum": "12202c1abfe76fb8859b57994bbd8315bae09c7bdb76a56eede92f6d3c5f38afabb4"
     },
     "style-ch4": {
       "href": "./styles/ch4.json",
@@ -495,9 +495,9 @@
         "style"
       ],
       "title": "Sources by 2025 Methane (CH4) emissions",
-      "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 2 t, 10 t, 20 t, 200 t, 2 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2781,
-      "file:checksum": "12207383992a4bcd0f4c4b8e54026c6950c0f527d7010c1c80369dffaeb5a0b80f7d"
+      "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 2 t, 10 t, 20 t, 200 t, 2 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2875,
+      "file:checksum": "122073037ca1040961c334a9430f80efeff25da9ab33a6fabb215e6cf1e63cb48395"
     },
     "style-n2o": {
       "href": "./styles/n2o.json",
@@ -506,9 +506,9 @@
         "style"
       ],
       "title": "Sources by 2025 Nitrous oxide (N2O) emissions",
-      "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.2 t, 0.5 t, 5 t, 20 t, 200 t (the 50th to 99.5th percentiles of this sector's sources). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
-      "file:size": 2785,
-      "file:checksum": "12200d094adc1341f3b9fe475e0baca5a3bb9db3c755613f898adfc73dc82fcd3477"
+      "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.2 t, 0.5 t, 5 t, 20 t, 200 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
+      "file:size": 2879,
+      "file:checksum": "1220b39eddfac98b9670d5855fdc83fe34d785c35accb4872f1e861f46bd834a3597"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",
@@ -705,7 +705,7 @@
       "rel": "pmtiles",
       "href": "./agriculture.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Agriculture sources, one point per source with its 2025 totals (vector tiles)",
+      "title": "Agriculture sources with a location, with their 2025 totals (vector tiles)",
       "pmtiles:layers": [
         "sources"
       ]
