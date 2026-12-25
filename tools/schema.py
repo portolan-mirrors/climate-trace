@@ -66,9 +66,11 @@ EMISSIONS_COLUMNS = [
      "Earth draws some borders differently from GADM, so a few sources near borders fall in another country."),
     ("ne_country", "string", "Added by this mirror: the Natural Earth NAME of that country."),
     ("geometry", "geometry", "Added by this mirror: Point at (lon, lat) from the CSV, WKB, OGC:CRS84. Climate TRACE: "
-     "approximate location; for an aggregated source (county, urban area, ...) the centroid of the area."),
+     "approximate location; for an aggregated source (county, urban area, ...) the centroid of the area. NULL "
+     "when Climate TRACE publishes no coordinates for the source: a bounding-box filter leaves those rows out, "
+     "and a city-aggregated one still joins to city-boundaries by geometry_ref."),
     ("bbox", "struct", "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet "
-     "covering column. Filter on it to skip row groups."),
+     "covering column. Filter on it to skip row groups. NULL where geometry is NULL."),
 ]
 
 GAS_SUMMARY = {
@@ -101,7 +103,8 @@ SOURCES_COLUMNS = [
      "source's co2e_100yr rows in summary_year."),
     ("months_reported", "int64", "Added by this mirror: distinct months with a co2e_100yr row in summary_year. 12 "
      "for a source that reported all year; 0 for one with no row that year."),
-    ("geometry", "geometry", "Point, as in the subsector files (the latest time step's location)."),
+    ("geometry", "geometry", "Point, as in the subsector files (the latest time step's location); NULL for a "
+     "source published without coordinates, which the vector tiles leave out."),
     ("bbox", "struct", "Bounding box of the geometry, the GeoParquet covering column."),
 ]
 

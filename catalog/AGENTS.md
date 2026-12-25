@@ -32,7 +32,14 @@ Read the collection `AGENTS.md` before you query a sector: it names the subsecto
 - Aggregated sources (a district's road traffic, a district's cropland) sit at the centroid of their area.
   Do not treat them as facilities.
 - Negative `emissions_quantity` is a net removal; NULL is "not yet estimated".
-- A release can revise every past month. The release is `version` on each collection.
+- A release can revise every past month. The release is `version` on each collection; compare releases by it,
+  not by date.
+- Geometry is a point, OGC:CRS84: the source's location, or for an aggregated source the centroid of its area.
+  Some sources have no coordinates (NULL `geometry` and `bbox`): a bounding-box filter and the tiles leave
+  them out.
+- `other1` to `other10` are text whose meaning changes by subsector. Each collection's AGENTS.md lists what the
+  data schema says they hold; cast after checking.
+- The sources files total `summary_year` only. For other years, aggregate the subsector files.
 
 ## Joins
 

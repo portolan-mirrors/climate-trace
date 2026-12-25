@@ -1,20 +1,15 @@
 # Agriculture (Climate TRACE v5.10.0): agent guide
 
-Every claim here is quoted from Climate TRACE's data guide (the `about-the-data` asset) or measured from the data with the query beside it. Read the [README](./README.md) for the column table and the licence notes.
+Claims here are quoted from Climate TRACE's data guide and data schema (the `about-the-data` and `data-schema` assets) or checked by the query beside them. The traps every sector shares (filter on `gas`, no `iso3_country`, negative and NULL values) are in the [catalog AGENTS.md](../AGENTS.md).
 
 ## Files
 
-- Subsector files, one per item: `https://data.source.coop/portolan-mirrors/climate-trace/agriculture/<subsector>/<subsector>.parquet`, subsectors `crop-residues`, `cropland-fires`, `enteric-fermentation-cattle-operation`, `enteric-fermentation-cattle-pasture`, `manure-applied-to-soils`, `manure-left-on-pasture-cattle`, `manure-management-cattle-operation`, `rice-cultivation`, `synthetic-fertilizer-application`. All share one schema (`table:columns` on the collection), so a list of them reads as one table.
-- `https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet`: one row per `source_id`, with totals for `summary_year` (2025 in this release).
-- `items.parquet`: the items as stac-geoparquet, with each file's href, size and row count.
-- S3 (no credentials): `s3://us-west-2.opendata.source.coop/portolan-mirrors/climate-trace/agriculture/...` with `SET s3_region = 'us-west-2'` and `SET s3_url_style = 'path'` in DuckDB.
-
-## The table is long: filter on gas
-
-Each source has one row per time step for each of `co2e_100yr`, `co2e_20yr`, `co2`, `ch4`, `n2o`. `co2e_100yr` and `co2e_20yr` already include the three single gases. Always filter `gas` before `sum(emissions_quantity)`; summing every row adds tonnes of different gases to tonnes of CO2-equivalent and counts every tonne of CO2 three times.
+- `https://data.source.coop/portolan-mirrors/climate-trace/agriculture/<subsector>/<subsector>.parquet` for `crop-residues`, `cropland-fires`, `enteric-fermentation-cattle-operation`, `enteric-fermentation-cattle-pasture`, `manure-applied-to-soils`, `manure-left-on-pasture-cattle`, `manure-management-cattle-operation`, `rice-cultivation`, `synthetic-fertilizer-application`. One schema across them, so a list reads as one table.
+- `https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet`: one row per `source_id`, totals for `summary_year` (2025 here).
+- `https://data.source.coop/portolan-mirrors/climate-trace/agriculture/items.parquet`: the items as stac-geoparquet.
 
 <!-- claim: SELECT source_id, start_time, count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-management-cattle-operation/manure-management-cattle-operation.parquet') GROUP BY ALL HAVING count(*) <> count(DISTINCT gas) LIMIT 5 -->
-The key of a row is `(source_id, start_time, gas)`:
+Rows per gas and the time span of `manure-management-cattle-operation`; the key is `(source_id, start_time, gas)`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -23,33 +18,36 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agric
 GROUP BY gas ORDER BY gas;
 ```
 
-## Joins
+## How each subsector locates its sources
 
-- Subsector file to sources file: `source_id`.
-- Item to file: the item id is the subsector name, and `subsector` holds it in both files.
-- `geometry_ref` = `ghs-fua_<id>` joins to the [city-boundaries](../city-boundaries/AGENTS.md) collection for the urban-area polygon. `gadm_<GID>` names a GADM 4.1 area whose polygon this mirror does not carry (GADM licence); `geometry` holds its centroid.
+- Points of individual sources: `enteric-fermentation-cattle-operation`, `manure-management-cattle-operation`.
+- GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` NULL because the names are GADM's): `crop-residues`, `cropland-fires`, `enteric-fermentation-cattle-pasture`, `manure-applied-to-soils`, `manure-left-on-pasture-cattle`, `rice-cultivation`, `synthetic-fertilizer-application`. This mirror has no GADM polygons (GADM licence).
+<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agriculture/crop-residues/crop-residues.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
+- Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in [city-boundaries](../city-boundaries/AGENTS.md): `crop-residues`, `cropland-fires`, `enteric-fermentation-cattle-pasture`, `manure-applied-to-soils`, `manure-left-on-pasture-cattle`, `rice-cultivation`, `synthetic-fertilizer-application`.
+- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT s.subsector, count(*) AS sources, round(sum(s.co2e_100yr)) AS t_co2e_100yr
-FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet') s
-GROUP BY 1 ORDER BY 3 DESC NULLS LAST;
+SELECT subsector, count(*) AS sources, count(*) FILTER (WHERE geometry IS NULL) AS without_location
+FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet')
+GROUP BY 1 ORDER BY 1;
 ```
 
-## Quirks
+## What the subsector-specific fields mean
 
-- Geometry is a point, OGC:CRS84. For an aggregated source (a district, an urban area) it is the centroid of the area, per the data guide.
-- Country: use `ne_adm0_a3` (Natural Earth, derived by this mirror). Climate TRACE's `iso3_country` is not in these files. A source in the open sea has no country.
-- `source_name` is NULL for every source aggregated to a GADM area (subsectors `crop-residues`, `cropland-fires`, `enteric-fermentation-cattle-pasture`, `manure-applied-to-soils`, `manure-left-on-pasture-cattle`, `rice-cultivation`, `synthetic-fertilizer-application`): the names are GADM's and are not mirrored. Identify those sources by `source_id` or `geometry_ref`.
-<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agriculture/crop-residues/crop-residues.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
-- `other1` to `other10` are text; cast them after you check `other<n>_def` for the subsector.
-- `emissions_quantity` can be negative (net removals) and NULL (not yet estimated). The style breaks skip both; the biggest-emitter queries sort NULLs last but do not drop negative totals.
-- The sources file sums `summary_year` only. For other years, aggregate the subsector files.
-- A new Climate TRACE release can revise every past month. Compare releases by `version` on the collection, not by date.
+`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+
+- `cropland-fires`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `enteric-fermentation-cattle-operation`: `other1` = Estimated start year for when operation was active and generating emissions (Year); `other2` = Total head of cattle estimate approach (floor, ceiling, fill, lnr_model, and reported_capacity); `other3` = Approach to identify the cattle operation (“ct_syn_ai”: Climate TRACE and RAIC lab ai. ”earthindex”:Earth Index model approach); `other4` = Estimated facility size. If blank, no facility size provided (Hectares); `other5` = Capacity factor (0-1); `other6` = Death and loss factor (0-1); `other7` = Original IPCC enteric fermentation emissions factor (kg CH4 head-1 yr-1); `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `enteric-fermentation-cattle-pasture`: `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `manure-left-on-pasture-cattle`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type.
+- `manure-management-cattle-operation`: `other1` = Estimated start year for when operation was active and generating emissions (Year); `other2` = Total head of cattle estimate approach (floor, ceiling, fill, lnr_model, and reported_capacity); `other3` = Approach to identify the cattle operation (“ct_syn_ai”: Climate TRACE and RAIC lab ai. ”earthindex”:Earth Index model approach); `other4` = Annual average N excretion per head of species/category T in the country (kg N animal-1 yr-1); `other5` = EF3: Emission factor for direct N2O emissions from manure management system S in the country (kg N2O-N/kg N in manure management system S); `other6` = Percent of managed manure nitrogen for livestock category T that volatilises as NH3 and NOx in the manure management system (fraction); `other7` = EF4: Emission factor for N2O emissions from atmospheric deposition of nitrogen on soils and water surfaces (kg N2O–N (kg NH3–N + NOX–N volatilised)-1); `other8` = Percent of managed manure nitrogen losses for livestock category T due to runoff and leaching during solid and liquid storage of manure (Fraction); `other9` = EF5: Emission factor for N2O emissions from nitrogen leaching and runoff (kg N2O–N (kg N leaching/runoff) -1); `other10` = Manure management system(s) at operation and the number of systems identified. i.e. “{liquid_slurry:2}” indicates there are two liquid slurry manure management systems at that location (Manure management systems defined: ”liquid_slurry”, which includes “pond” and “unknown”; ”aerobic_treatment”; ”solid_storage”; ”anaerobic_digestor”;).
+- `rice-cultivation`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `synthetic-fertilizer-application`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other4` = Direct Emissions (Tonnes N2O); `other5` = Direct Emissions Factor (t of Direct N2O per kg of N fertilizer); `other7` = Indirect Emissions Factor (t of indirect N2O per kg of N Fertilizer); `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 
 ## Recipes
 
-Monthly co2e_100yr of the ten biggest sources in one subsector, from the sources file and the subsector file:
+Monthly co2e_100yr in 2025 of the ten biggest `manure-management-cattle-operation` sources, joining the sources file to the subsector file on `source_id`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -65,7 +63,7 @@ WHERE e.gas = 'co2e_100yr' AND year(e.start_time) = 2025
 ORDER BY e.source_id, e.start_time;
 ```
 
-Sources inside a bounding box (here Europe), using the bbox covering column so DuckDB skips row groups:
+Located sources inside a bounding box (Europe), so DuckDB skips row groups by the bbox column:
 
 ```sql
 INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;

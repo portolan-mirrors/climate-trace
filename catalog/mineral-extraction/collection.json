@@ -318,12 +318,12 @@
     {
       "name": "geometry",
       "type": "geometry",
-      "description": "Added by this mirror: Point at (lon, lat) from the CSV, WKB, OGC:CRS84. Climate TRACE: approximate location; for an aggregated source (county, urban area, ...) the centroid of the area."
+      "description": "Added by this mirror: Point at (lon, lat) from the CSV, WKB, OGC:CRS84. Climate TRACE: approximate location; for an aggregated source (county, urban area, ...) the centroid of the area. NULL when Climate TRACE publishes no coordinates for the source: a bounding-box filter leaves those rows out, and a city-aggregated one still joins to city-boundaries by geometry_ref."
     },
     {
       "name": "bbox",
       "type": "struct",
-      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups."
+      "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. NULL where geometry is NULL."
     }
   ],
   "assets": {
@@ -335,8 +335,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 28456,
-      "file:checksum": "12204f513785d58260263b4095a1f7b9c8818362e50fb301c0236c2bfe39c72dc77e"
+      "file:size": 28543,
+      "file:checksum": "12209bdec2108b3f774eac70fff073d2f1a3d4217b1a88159d8366c29950deff8d84"
     },
     "sources": {
       "href": "./mineral-extraction-sources.parquet",
@@ -439,7 +439,7 @@
         {
           "name": "geometry",
           "type": "geometry",
-          "description": "Point, as in the subsector files (the latest time step's location)."
+          "description": "Point, as in the subsector files (the latest time step's location); NULL for a source published without coordinates, which the vector tiles leave out."
         },
         {
           "name": "bbox",

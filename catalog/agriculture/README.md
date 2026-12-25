@@ -2,56 +2,63 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/collection.json) · [Source repository](https://github.com/portolan-mirrors/climate-trace) · [Report a problem](https://github.com/portolan-mirrors/climate-trace/issues) · [Hosting repository](https://source.coop/portolan-mirrors/climate-trace)
 
-The agriculture sector of the [Climate TRACE](https://climatetrace.org) emissions inventory, release v5.10.0. Cattle feedlots and dairies (enteric fermentation and manure management), and pasture, rice, fertilizer, manure, crop-residue and cropland-fire emissions aggregated by administrative area. Climate TRACE models each source's emissions from satellite and other remote sensing, machine learning and public data, and publishes them as CSV sector packages. This collection converts those packages to GeoParquet and vector tiles. Read [AGENTS.md](./AGENTS.md) before you query.
+The agriculture sector of the [Climate TRACE](https://climatetrace.org) emissions inventory, release v5.10.0. Cattle feedlots and dairies (enteric fermentation and manure management), and pasture, rice, fertilizer, manure, crop-residue and cropland-fire emissions aggregated by administrative area. Climate TRACE models each source's emissions from satellite and other remote sensing, machine learning and public data. This collection converts its CSV sector package to GeoParquet and vector tiles. Read [AGENTS.md](./AGENTS.md) before you query.
 
-## What is in it
+## Subsectors
 
-One item per subsector. Each item has one GeoParquet file with one row per source, time step and gas, for every gas below, with the confidence levels joined on. The row counts are in `table:row_count` on each item and on the collection.
+One item per subsector, each with one GeoParquet file of every source, time step and gas, with the confidence levels joined on (row counts in `table:row_count`). What a source, its activity and its capacity are, as Climate TRACE's data schema (the `data-schema` asset) defines them for this release's downloads:
 
-| Subsector | Located as | Data |
-|---|---|---|
-| [crop-residues](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/crop-residues/crop-residues.json) | GADM areas, urban areas | [crop-residues.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/crop-residues/crop-residues.parquet) |
-| [cropland-fires](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/cropland-fires/cropland-fires.json) | GADM areas, urban areas | [cropland-fires.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/cropland-fires/cropland-fires.parquet) |
-| [enteric-fermentation-cattle-operation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-operation/enteric-fermentation-cattle-operation.json) | individual sources | [enteric-fermentation-cattle-operation.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-operation/enteric-fermentation-cattle-operation.parquet) |
-| [enteric-fermentation-cattle-pasture](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-pasture/enteric-fermentation-cattle-pasture.json) | GADM areas, urban areas | [enteric-fermentation-cattle-pasture.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-pasture/enteric-fermentation-cattle-pasture.parquet) |
-| [manure-applied-to-soils](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-applied-to-soils/manure-applied-to-soils.json) | GADM areas, urban areas | [manure-applied-to-soils.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-applied-to-soils/manure-applied-to-soils.parquet) |
-| [manure-left-on-pasture-cattle](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-left-on-pasture-cattle/manure-left-on-pasture-cattle.json) | GADM areas, urban areas | [manure-left-on-pasture-cattle.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-left-on-pasture-cattle/manure-left-on-pasture-cattle.parquet) |
-| [manure-management-cattle-operation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-management-cattle-operation/manure-management-cattle-operation.json) | individual sources | [manure-management-cattle-operation.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-management-cattle-operation/manure-management-cattle-operation.parquet) |
-| [rice-cultivation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/rice-cultivation/rice-cultivation.json) | GADM areas, urban areas | [rice-cultivation.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/rice-cultivation/rice-cultivation.parquet) |
-| [synthetic-fertilizer-application](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/synthetic-fertilizer-application/synthetic-fertilizer-application.json) | GADM areas, urban areas | [synthetic-fertilizer-application.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/synthetic-fertilizer-application/synthetic-fertilizer-application.parquet) |
+| Subsector | A source is | Located as | Activity | Capacity | Data |
+|---|---|---|---|---|---|
+| [crop-residues](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/crop-residues/crop-residues.json) | GADM or GHS-FUA (`crop-residues-gadm-0-1-2`) | GADM areas, urban areas | Crop residue on soil (Tonnes of N) | Total harvested area in the specific area (A) (hectares) | [crop-residues.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/crop-residues/crop-residues.parquet) |
+| [cropland-fires](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/cropland-fires/cropland-fires.json) | GADM or GHS-FUA (`cropland-fires-gadm-0-1-2`) | GADM areas, urban areas | Cropland area burned (area [ha]) | Cropland area in the specific area (A) (hectares) | [cropland-fires.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/cropland-fires/cropland-fires.parquet) |
+| [enteric-fermentation-cattle-operation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-operation/enteric-fermentation-cattle-operation.json) | internal_identifier (`confined-animal-facility`) | individual sources | Total actual number of animals (animal head(s)) | Total potential number of animals (animal head(s)) | [enteric-fermentation-cattle-operation.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-operation/enteric-fermentation-cattle-operation.parquet) |
+| [enteric-fermentation-cattle-pasture](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-pasture/enteric-fermentation-cattle-pasture.json) | internal_identifier (`pasture-land-gadm-0-1-2`) | GADM areas, urban areas | Estimated number of pasture-supported cattle assigned to each grid cell (animal head(s)) | Relative pasture support available within each grid cell. (unitless) | [enteric-fermentation-cattle-pasture.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/enteric-fermentation-cattle-pasture/enteric-fermentation-cattle-pasture.parquet) |
+| [manure-applied-to-soils](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-applied-to-soils/manure-applied-to-soils.json) | GADM or GHS-FUA (`manure-applied-to-soils-gadm-0-1-2`, `manure-applied-to-soils-grid-9km-by-9km`) | GADM areas, urban areas | Total nitrogen applied in the area (Tonnes of N) | Total harvested area in the specific area (A) (hectares) | [manure-applied-to-soils.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-applied-to-soils/manure-applied-to-soils.parquet) |
+| [manure-left-on-pasture-cattle](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-left-on-pasture-cattle/manure-left-on-pasture-cattle.json) | GADM or GHS-FUA (`pasture-land-gadm-0-1-2`) | GADM areas, urban areas | Estimated number of pasture-supported cattle assigned to each grid cell (animal head(s)) | Relative pasture support available within each grid cell. (unitless) | [manure-left-on-pasture-cattle.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-left-on-pasture-cattle/manure-left-on-pasture-cattle.parquet) |
+| [manure-management-cattle-operation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-management-cattle-operation/manure-management-cattle-operation.json) | N/A (`confined-animal-facility`) | individual sources | Total actual number of animals (animal head(s)) | Total potential number of animals (animal head(s)) | [manure-management-cattle-operation.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/manure-management-cattle-operation/manure-management-cattle-operation.parquet) |
+| [rice-cultivation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/rice-cultivation/rice-cultivation.json) | GADM or GHS-FUA (`rice-paddies-area`) | GADM areas, urban areas | Effective Harvested Area (area [ha]) | Rice field area in the specific area (A) (hectares) | [rice-cultivation.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/rice-cultivation/rice-cultivation.parquet) |
+| [synthetic-fertilizer-application](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/agriculture/synthetic-fertilizer-application/synthetic-fertilizer-application.json) | GADM or GHS-FUA (`fertilizer-application-cropland-gadm-0-1-2`) | GADM areas, urban areas | Total nitrogen applied in the area (kg of N) | Total harvested area in the specific area (A) (hectares) | [synthetic-fertilizer-application.parquet](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/synthetic-fertilizer-application/synthetic-fertilizer-application.parquet) |
 
-The collection also has [`agriculture-sources.parquet`](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet): one row per source of every subsector, with its total of each gas over 2025. That is the latest calendar year in which this sector's co2e_100yr rows cover all twelve months, recorded as `climatetrace:summary_year`. The vector tiles [`agriculture.pmtiles`](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture.pmtiles) are drawn from it (layer `sources`). A source Climate TRACE publishes without coordinates has a NULL `geometry` and is in neither the tiles nor a bounding-box query; count them with `SELECT count(*) FILTER (WHERE geometry IS NULL) FROM read_parquet('...-sources.parquet')`.
+[`agriculture-sources.parquet`](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet) has one row per source of every subsector with its total of each gas over 2025, the latest calendar year in which this sector's co2e_100yr rows cover all twelve months (`climatetrace:summary_year`). The vector tiles [`agriculture.pmtiles`](https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture.pmtiles) (layer `sources`) draw its rows that have a location. Sources without coordinates, by subsector:
 
-## Units, gases and confidence
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT subsector, count(*) AS sources, count(*) FILTER (WHERE geometry IS NULL) AS without_location
+FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/agriculture/agriculture-sources.parquet')
+GROUP BY 1 ORDER BY 1;
+```
 
-- `emissions_quantity` is in metric tonnes of the gas named in `gas`: `co2e_100yr`, `co2e_20yr`, `co2`, `ch4`, `n2o`.
-- `co2e_100yr` and `co2e_20yr` combine CO2, CH4 and N2O as CO2-equivalents with the IPCC Sixth Assessment Report (AR6) global warming potentials over 100 and 20 years. Their unit is tonnes of CO2-equivalent. Do not add them to the single-gas rows: that counts the same emissions twice.
-- Each source has one row per time step per gas. Most subsectors report months; `temporal_granularity` says which, and `start_time` and `end_time` bound the step (UTC).
-- A zero means the gas is not emitted; NULL means Climate TRACE has no estimate yet. A negative value is a net removal (for example forest regrowth).
-- `confidence_*` columns are Climate TRACE's qualitative confidence in each value: very high, high, medium, low or very low. They come from the `_confidence` CSV of each subsector, joined on `source_id`, `start_time` and `gas`. `confidence_emissions_quantity` grades `emissions_quantity`.
-- Climate TRACE publishes no numeric uncertainty (no error bars or ranges) in these files. No subsector of this sector has an other field about uncertainty.
-- `activity`, `capacity` and `emissions_factor` carry their own unit columns. `emissions_factor` differs by gas.
-- `other1` to `other10` hold extra fields whose meaning changes by subsector; `other1_def` to `other10_def` name them, and `climatetrace:other_fields` on each item lists the names.
+## Fields that differ by subsector
 
-## Licence and what was removed
+The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, `activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. From the data schema:
 
-Climate TRACE data is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with exceptions listed in the [terms](https://climatetrace.org/terms) and in the data guide (`about-the-data` asset). This mirror applies them as follows:
+- **crop-residues**: `emissions_factor`: Tonnes of [gas] per Tonnes of Crop residue; `capacity_factor`: Average crop residue on the ground (Tonnes per ha); time step: month.
+- **cropland-fires**: `emissions_factor`: t of [gas] per ha burned; `capacity_factor`: Fraction cropland burned (unitless); `other1`: Id: level 1 GADM; `other2`: Id: level 2 GADM; `other3`: Aggregation_type; `other8`: FUA_Area (square_km); `other9`: FUA_population_2015; time step: month.
+- **enteric-fermentation-cattle-operation**: `source_type`: dairy or beef cattle; `emissions_factor`: t of [gas] per animal head(s); `capacity_factor`: Facility utilization (unitless); `other1`: Estimated start year for when operation was active and generating emissions (Year); `other2`: Total head of cattle estimate approach (floor, ceiling, fill, lnr_model, and reported_capacity); `other3`: Approach to identify the cattle operation (“ct_syn_ai”: Climate TRACE and RAIC lab ai. ”earthindex”:Earth Index model approach); `other4`: Estimated facility size. If blank, no facility size provided (Hectares); `other5`: Capacity factor (0-1); `other6`: Death and loss factor (0-1); `other7`: Original IPCC enteric fermentation emissions factor (kg CH4 head-1 yr-1); `other8`: FUA_Area (square_km); `other9`: FUA_population_2015; time step: month.
+- **enteric-fermentation-cattle-pasture**: `emissions_factor`: t of [gas] per animal head(s); `capacity_factor`: Spatial cattle presence within each grid cell (animal heads(s)); `other8`: FUA_Area (square_km); `other9`: FUA_population_2015; time step: month.
+- **manure-applied-to-soils**: `emissions_factor`: t of [gas] per kg of N; `capacity_factor`: Average Nitrogen fertilizer rate (kg of N per ha); time step: month.
+- **manure-left-on-pasture-cattle**: `emissions_factor`: t of [gas] per animal head(s); `capacity_factor`: Spatial cattle presence within each grid cell (animal heads(s)); `other1`: Id: level 1 GADM; `other2`: Id: level 2 GADM; `other3`: Aggregation_type; time step: month.
+- **manure-management-cattle-operation**: `source_type`: dairy or beef cattle; `emissions_factor`: t of [gas] per animal head(s); `capacity_factor`: Facility utilization (unitless); `other1`: Estimated start year for when operation was active and generating emissions (Year); `other2`: Total head of cattle estimate approach (floor, ceiling, fill, lnr_model, and reported_capacity); `other3`: Approach to identify the cattle operation (“ct_syn_ai”: Climate TRACE and RAIC lab ai. ”earthindex”:Earth Index model approach); `other4`: Annual average N excretion per head of species/category T in the country (kg N animal-1 yr-1); `other5`: EF3: Emission factor for direct N2O emissions from manure management system S in the country (kg N2O-N/kg N in manure management system S); `other6`: Percent of managed manure nitrogen for livestock category T that volatilises as NH3 and NOx in the manure management system (fraction); `other7`: EF4: Emission factor for N2O emissions from atmospheric deposition of nitrogen on soils and water surfaces (kg N2O–N (kg NH3–N + NOX–N volatilised)-1); `other8`: Percent of managed manure nitrogen losses for livestock category T due to runoff and leaching during solid and liquid storage of manure (Fraction); `other9`: EF5: Emission factor for N2O emissions from nitrogen leaching and runoff (kg N2O–N (kg N leaching/runoff) -1); `other10`: Manure management system(s) at operation and the number of systems identified. i.e. “{liquid_slurry:2}” indicates there are two liquid slurry manure management systems at that location (Manure management systems defined: ”liquid_slurry”, which includes “pond” and “unknown”; ”aerobic_treatment”; ”solid_storage”; ”anaerobic_digestor”;); time step: month.
+- **rice-cultivation**: `emissions_factor`: t of [gas] per harvested ha; `capacity_factor`: Average harvest intensity for given area (unitless); `other1`: Id: level 1 GADM; `other2`: Id: level 2 GADM; `other3`: Aggregation_type; `other8`: FUA_Area (square_km); `other9`: FUA_population_2015; time step: month.
+- **synthetic-fertilizer-application**: `emissions_factor`: t of [gas] per kg of N; `capacity_factor`: Average Nitrogen fertilizer rate (kg of N per ha); `other1`: Id: level 1 GADM; `other2`: Id: level 2 GADM; `other3`: Aggregation_type; `other4`: Direct Emissions (Tonnes N2O); `other5`: Direct Emissions Factor (t of Direct N2O per kg of N fertilizer); `other7`: Indirect Emissions Factor (t of indirect N2O per kg of N Fertilizer); `other8`: FUA_Area (square_km); `other9`: FUA_population_2015; time step: month.
 
-- `iso3_country` is dropped. Climate TRACE takes its country codes, names and boundaries from GADM 4.1, and the [GADM licence](https://gadm.org/license.html) does not allow redistribution. `ne_adm0_a3` and `ne_country` give the [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) country (public domain) of each source point instead.
-- `source_name` is NULL for sources aggregated to a GADM area (`geometry_ref` starting with `gadm_`), because those names are GADM region names. `geometry_ref` itself is kept: it is the join key to Climate TRACE's own geometries download.
-- The `_ownership` CSV files are not mirrored. They hold Global Energy Monitor ownership data, which the terms exclude from CC BY 4.0.
-- The `_country_emissions` CSV files are not mirrored. They are keyed by the GADM country code, and several are reproduced from EDGAR, FAOSTAT or CEDS.
-- Climate TRACE reproduces some source-level estimates in this sector directly from third parties, whose own terms allow redistribution with attribution. The collection `license` is therefore `other`, with a license link for each:
-  - [EDGAR Community GHG Database (European Commission JRC), CC BY 4.0: source-level cropland fires](https://edgar.jrc.ec.europa.eu/)
-  - [CEDS (PNNL), CC BY 4.0](https://www.pnnl.gov/projects/ceds)
+Units, gases, the confidence levels and what Climate TRACE says about uncertainty are the same for every sector: see the [catalog README](../README.md#units-confidence-and-uncertainty). No subsector of this sector has an other field about uncertainty.
 
-Attribute Climate TRACE when you use the data, and say that this copy was converted:
+## Licence
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) under the Climate TRACE [terms](https://climatetrace.org/terms), with the fields every sector drops for licence reasons listed in the [catalog README](../README.md#licence-and-what-was-removed). In this sector that includes the GADM region names of `crop-residues`, `cropland-fires`, `enteric-fermentation-cattle-pasture`, `manure-applied-to-soils`, `manure-left-on-pasture-cattle`, `rice-cultivation`, `synthetic-fertilizer-application`, whose `source_name` is NULL.
+
+Climate TRACE reproduces some source-level estimates in this sector from third parties, whose own terms allow redistribution with attribution, so the collection `license` is `other` with a link for each:
+
+- [EDGAR Community GHG Database (European Commission JRC), CC BY 4.0: source-level cropland fires](https://edgar.jrc.ec.europa.eu/)
+- [CEDS (PNNL), CC BY 4.0](https://www.pnnl.gov/projects/ceds)
 
 > Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org [Date Accessed]. Converted to GeoParquet by Portolan Mirrors (https://source.coop/portolan-mirrors/climate-trace).
 
 ## Quick start
 
-The ten biggest emitters of 2025 in this sector, from the sources file (DuckDB):
+The ten biggest emitters of 2025 in this sector (DuckDB):
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -61,7 +68,7 @@ ORDER BY co2e_100yr DESC NULLS LAST
 LIMIT 10;
 ```
 
-Yearly totals by gas for manure-management-cattle-operation, for the sources in the United States, with the number of months each year covers (the last year of a release is partial):
+Yearly totals by gas for manure-management-cattle-operation in the United States, with the months each year covers (a release's last year may be partial; fewer than 12 months means incomplete coverage):
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -75,7 +82,7 @@ ORDER BY year, gas;
 
 ## Styles
 
-Each style draws the vector tiles as circles. The data browser derives a legend only from fill layers, so these styles show no legend; the classes are in each style's description.
+Circles over the vector tiles; the browser shows no legend for circle layers, so the classes are in each description.
 
 | Style | What it shows |
 |---|---|
@@ -86,86 +93,6 @@ Each style draws the vector tiles as circles. The data browser derives a legend 
 | [confidence](./styles/confidence.json) | Each source coloured by Climate TRACE's confidence in its co2e_100yr emissions (the most frequent level over 2025): high, medium, low, very low, from green to red. Grey: no level reported. |
 | [subsector](./styles/subsector.json) | Each source coloured by its Climate TRACE subsector: crop-residues, cropland-fires, enteric-fermentation-cattle-operation, enteric-fermentation-cattle-pasture, manure-applied-to-soils, manure-left-on-pasture-cattle, manure-management-cattle-operation, rice-cultivation, synthetic-fertilizer-application. |
 
-## Columns of the subsector files
-
-| Column | Type | Meaning |
-|---|---|---|
-| `source_id` | int64 | The internal Climate TRACE identifier for each individual source of emissions. Every distinct emissions source is defined by a unique combination of facility name, country, source type, and subsector. |
-| `source_type` | string | Description of the emission source classification. |
-| `source_name` | string | Name of the entity or source that produced the emissions. Where exact names were not available, Climate TRACE has created descriptive names based on source location. NULL in this mirror where geometry_ref starts with gadm_: those names are GADM region names, which GADM's licence does not let us redistribute. |
-| `subsector` | string | The more granular sector name for the emissions being measured (i.e. rice-cultivation, copper-mining, etc.) |
-| `start_time` | timestamp | The time using Coordinated Universal Time (UTC) of emissions, either as an instance of start time of observation. |
-| `end_time` | timestamp | The time using Coordinated Universal Time (UTC) of emissions, either as an instance of end time of observation. |
-| `geometry_ref` | string | Corresponds to the reference id in the global geopackage at climatetrace.org/data. This id allows matching an aggregated emission source with its boundary geometry. gadm_* ids name GADM 4.1 areas, ghs-fua_* ids name GHSL functional urban areas (see the city-boundaries collection). |
-| `gas` | string | The gas this row reports: co2e_100yr or co2e_20yr (CO2, CH4 and N2O combined as CO2-equivalents with IPCC AR6 global warming potentials over 100 or 20 years), co2, ch4 or n2o. Each source has one row per time step per gas. Filter on it before you sum emissions_quantity. |
-| `emissions_quantity` | double | Quantity of gas emitted in metric tonnes. If reported quantity is zero, it means that gas is not emitted. If reported quantity is empty/null/N-A, data is not yet available. For co2e_* rows the unit is tonnes of CO2-equivalent. |
-| `temporal_granularity` | string | Resolution of the data available (month or year). |
-| `activity` | double | Activity of the entity producing the emissions, not including units. Activity data are not available for some subsectors due to licensing restrictions. |
-| `activity_units` | string | Units of reported "activity". |
-| `emissions_factor` | double | Emissions factor of reported activity. Emissions factors vary by sector, subsector, and source type. Differs by gas. |
-| `emissions_factor_units` | string | Units of reported "emissions factor" field, for example "t of CO2e_100yr per MWh". |
-| `capacity` | double | Capacity of the entity producing emissions, not including units. Because 'capacity' has different definitions in different sectors, see capacity_units. |
-| `capacity_units` | string | Units of reported "capacity" field. |
-| `capacity_factor` | double | Corresponds to the ratio of the actual source output (activity) to the source capacity. When data not available, this is not relevant for the subsector. |
-| `other1` | string | Additional data field available for the subsector; other1_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other1_def` | string | Definition of reported data of the other1 field. |
-| `other2` | string | Additional data field available for the subsector; other2_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other2_def` | string | Definition of reported data of the other2 field. |
-| `other3` | string | Additional data field available for the subsector; other3_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other3_def` | string | Definition of reported data of the other3 field. |
-| `other4` | string | Additional data field available for the subsector; other4_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other4_def` | string | Definition of reported data of the other4 field. |
-| `other5` | string | Additional data field available for the subsector; other5_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other5_def` | string | Definition of reported data of the other5 field. |
-| `other6` | string | Additional data field available for the subsector; other6_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other6_def` | string | Definition of reported data of the other6 field. |
-| `other7` | string | Additional data field available for the subsector; other7_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other7_def` | string | Definition of reported data of the other7 field. |
-| `other8` | string | Additional data field available for the subsector; other8_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other8_def` | string | Definition of reported data of the other8 field. |
-| `other9` | string | Additional data field available for the subsector; other9_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other9_def` | string | Definition of reported data of the other9 field. |
-| `other10` | string | Additional data field available for the subsector; other10_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector. |
-| `other10_def` | string | Definition of reported data of the other10 field. |
-| `created_date` | timestamp | Date emissions source was added to the Climate TRACE database. |
-| `modified_date` | timestamp | Last date on which any updates were made to the dataset for the specific source. |
-| `confidence_source_type` | string | Confidence in the source_type classification. Qualitative confidence level: "very high", "high", "medium", "low" or "very low". From &lt;subsector&gt;_emissions_sources_confidence.csv, joined on source_id, start_time and gas. |
-| `confidence_capacity` | string | Confidence in capacity. Qualitative confidence level: "very high", "high", "medium", "low" or "very low". From &lt;subsector&gt;_emissions_sources_confidence.csv, joined on source_id, start_time and gas. |
-| `confidence_capacity_factor` | string | Confidence in capacity_factor. Qualitative confidence level: "very high", "high", "medium", "low" or "very low". From &lt;subsector&gt;_emissions_sources_confidence.csv, joined on source_id, start_time and gas. |
-| `confidence_activity` | string | Confidence in activity. Qualitative confidence level: "very high", "high", "medium", "low" or "very low". From &lt;subsector&gt;_emissions_sources_confidence.csv, joined on source_id, start_time and gas. |
-| `confidence_emissions_factor` | string | Confidence in this gas's emissions_factor. Qualitative confidence level: "very high", "high", "medium", "low" or "very low". From &lt;subsector&gt;_emissions_sources_confidence.csv, joined on source_id, start_time and gas. |
-| `confidence_emissions_quantity` | string | Confidence in this gas's emissions_quantity. Qualitative confidence level: "very high", "high", "medium", "low" or "very low". From &lt;subsector&gt;_emissions_sources_confidence.csv, joined on source_id, start_time and gas. |
-| `ne_adm0_a3` | string | Added by this mirror: the Natural Earth 1:10m admin-0 code (ADM0_A3, mostly ISO 3166-1 alpha-3) of the country polygon that holds the source point, or of the nearest one within 0.25 degrees. NULL further out at sea. Replaces Climate TRACE's iso3_country, which is GADM data. Natural Earth draws some borders differently from GADM, so a few sources near borders fall in another country. |
-| `ne_country` | string | Added by this mirror: the Natural Earth NAME of that country. |
-| `geometry` | geometry | Added by this mirror: Point at (lon, lat) from the CSV, WKB, OGC:CRS84. Climate TRACE: approximate location; for an aggregated source (county, urban area, ...) the centroid of the area. |
-| `bbox` | struct | Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups. |
-
-## Columns of agriculture-sources.parquet
-
-| Column | Type | Meaning |
-|---|---|---|
-| `source_id` | int64 | Climate TRACE source id; joins to source_id in the subsector files. |
-| `subsector` | string | Subsector of the source; the item id of its subsector file. |
-| `source_name` | string | As in the subsector files (NULL for GADM-aggregated sources). From the latest time step. |
-| `source_type` | string | As in the subsector files. From the latest time step. |
-| `geometry_ref` | string | As in the subsector files. |
-| `capacity` | double | capacity of the latest co2e_100yr time step. |
-| `capacity_units` | string | Units of capacity. |
-| `ne_adm0_a3` | string | Natural Earth country code, as in the subsector files. |
-| `ne_country` | string | Natural Earth country name, as in the subsector files. |
-| `summary_year` | int32 | The calendar year the totals below cover: the latest year in which the sector's co2e_100yr rows cover all twelve months. Recorded per collection as climatetrace:summary_year. |
-| `co2e_100yr` | double | Added by this mirror: total CO2-equivalent, 100-year GWP (IPCC AR6) emitted in summary_year, in tonnes of CO2-equivalent: the sum of emissions_quantity over that year's rows of this gas. NULL when the source reported no row of this gas in that year. |
-| `co2e_20yr` | double | Added by this mirror: total CO2-equivalent, 20-year GWP (IPCC AR6) emitted in summary_year, in tonnes of CO2-equivalent: the sum of emissions_quantity over that year's rows of this gas. NULL when the source reported no row of this gas in that year. |
-| `co2` | double | Added by this mirror: total carbon dioxide emitted in summary_year, in tonnes: the sum of emissions_quantity over that year's rows of this gas. NULL when the source reported no row of this gas in that year. |
-| `ch4` | double | Added by this mirror: total methane emitted in summary_year, in tonnes: the sum of emissions_quantity over that year's rows of this gas. NULL when the source reported no row of this gas in that year. |
-| `n2o` | double | Added by this mirror: total nitrous oxide emitted in summary_year, in tonnes: the sum of emissions_quantity over that year's rows of this gas. NULL when the source reported no row of this gas in that year. |
-| `confidence_co2e_100yr` | string | Added by this mirror: the most frequent confidence_emissions_quantity of the source's co2e_100yr rows in summary_year. |
-| `months_reported` | int64 | Added by this mirror: distinct months with a co2e_100yr row in summary_year. 12 for a source that reported all year; 0 for one with no row that year. |
-| `geometry` | geometry | Point, as in the subsector files (the latest time step's location). |
-| `bbox` | struct | Bounding box of the geometry, the GeoParquet covering column. |
-
 ## Provenance
 
-Converted from the Climate TRACE v5.10.0 sector packages `agriculture.zip`, one per gas, at `https://downloads.climatetrace.org/v5.10.0/sector_packages/<gas>/agriculture.zip` (the `source-*` assets, with size and checksum). For each subsector, the emissions-sources CSV of each gas is joined to its confidence CSV, the five gases are stacked, the excluded fields are dropped, a point geometry is built from `lon` and `lat`, the Natural Earth country is attached, and the rows are ordered along a Hilbert curve, then by `source_id` and `start_time`. Each row group holds one stretch of the curve as one block per gas, so a bounding-box filter skips the row groups elsewhere. No value is changed. The build is [`tools/build.py`](https://github.com/portolan-mirrors/climate-trace/blob/main/tools/build.py); [README](https://github.com/portolan-mirrors/climate-trace#how-this-mirror-stays-current) explains the weekly sync.
-
-Climate TRACE's methodology documents per subsector are in [methodology-documents](https://github.com/climatetracecoalition/methodology-documents). Earlier releases are archived by Climate TRACE on [Zenodo](https://zenodo.org/records/19952746).
+Converted from `agriculture.zip` of release v5.10.0, one package per gas at `https://downloads.climatetrace.org/v5.10.0/sector_packages/<gas>/agriculture.zip` (the `source-*` assets, with size and checksum). No value is changed; the conversion is described in the [catalog README](../README.md#provenance) and done by [`tools/build.py`](https://github.com/portolan-mirrors/climate-trace/blob/main/tools/build.py). Methodology per subsector: [Climate TRACE methodology documents](https://github.com/climatetracecoalition/methodology-documents).

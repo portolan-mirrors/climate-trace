@@ -3468,6 +3468,2247 @@
   },
   "data-schema": {
    "etag": "3208f510f9563623dff10656c6546c14",
+   "fields": {
+    "aluminum": {
+     "assets": [
+      "aluminum-plant"
+     ],
+     "fields": {
+      "activity": "Alumina or Aluminum production",
+      "activity_units": "t of alumina or aluminum",
+      "capacity": "Refinery or Smelter plant monthly capacity",
+      "capacity_factor": "capacity factor",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of alumina or aluminum",
+      "emissions_factor": "t of [gas] per t of alumina or aluminum (direct only)",
+      "source_name": "Aluminum Smelter Plant Name or Country-gadm2",
+      "source_type": "Refinery. smelting or integrated"
+     },
+     "other": [
+      [
+       "other1",
+       "total emissions factor. Aluminium: anode Consumption emissions + anode Production Emissions + Electrolysis Electricity Emissions. Alumina: Refining direct emissions + electricity use emissions",
+       "t of CO2 per t of aluminum/alumina"
+      ],
+      [
+       "other2",
+       "total emissions",
+       "t of CO2"
+      ],
+      [
+       "other3",
+       "electricity_use_factor",
+       "MWh per t of aluminum/alumina"
+      ],
+      [
+       "other4",
+       "electricity_use",
+       "MWh"
+      ],
+      [
+       "other5",
+       "grid_emissions_intensity",
+       "t of CO2 per MWH"
+      ],
+      [
+       "other6",
+       "Percentage of emissions from smelting",
+       "percentage"
+      ],
+      [
+       "other7",
+       "Percent of emissions from fuel combustion",
+       "percentage"
+      ],
+      [
+       "other8",
+       "field_not_included",
+       "N/A"
+      ],
+      [
+       "other9",
+       "field_not_included",
+       "N/A"
+      ],
+      [
+       "other10",
+       "field_not_included",
+       "N/A"
+      ]
+     ]
+    },
+    "bauxite-mining": {
+     "assets": [
+      "bauxite-mine"
+     ],
+     "fields": {
+      "activity": "Bauxite ore extracted",
+      "activity_units": "t of bauxite ore",
+      "capacity": "Metal resource contained in the mine",
+      "capacity_factor": "Bauxite ore extraction rate",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Tonnes",
+      "emissions_factor": "t of [gas] per t of bauxite ore",
+      "source_name": "Mine Name",
+      "source_type": "mine type"
+     },
+     "other": [
+      [
+       "other1",
+       "Mine type (open pit, underground or both)",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Mine status",
+       "Suspended', 'Closed', or 'Operating'"
+      ],
+      [
+       "other3",
+       "Other minerals mined at this asset",
+       "Mineral type"
+      ]
+     ]
+    },
+    "biological-treatment-of-solid-waste-and-biogenic": {
+     "assets": [
+      "biological-treatment-of-solid-waste-and-biogenic-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Solid waste treated",
+      "activity_units": "t of waste",
+      "capacity": "Total population served",
+      "capacity_factor": "Waste produced per capita",
+      "capacity_factor_units": "t of waste per person",
+      "capacity_units": "population served or population equivalent",
+      "emissions_factor": "t of CO2 per t of waste"
+     },
+     "other": []
+    },
+    "cement": {
+     "assets": [
+      "cement-plant"
+     ],
+     "fields": {
+      "activity": "Cement production",
+      "activity_units": "t of cement",
+      "capacity": "Cement plant monthly capacity",
+      "capacity_factor": "capacity factor",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of cement",
+      "emissions_factor": "t of [gas] per t of cement (direct only)",
+      "source_name": "Cement Plant Name",
+      "source_type": "Cement manufacturing method"
+     },
+     "other": [
+      [
+       "other1",
+       "Direct and Indirect emissions factor: calcination, fuel use and electricity use",
+       "t of CO2 per t of Clinker"
+      ],
+      [
+       "other2",
+       "Direct and Indirect emissions: calcination, fuel use and electricity use",
+       "t of CO2"
+      ],
+      [
+       "other3",
+       "Fuel emissions factor",
+       "t of CO2 per t Cement"
+      ],
+      [
+       "other4",
+       "electricity_use_factor",
+       "MWh per t of cement"
+      ],
+      [
+       "other5",
+       "electricity_use",
+       "MWh"
+      ],
+      [
+       "other6",
+       "grid_emissions_intensity",
+       "t CO2 per MWH"
+      ],
+      [
+       "other7",
+       "cement_type",
+       "\u2018OPC\u2019, \u2018OPC grey\u2019, \u2018OPC white\u2019, \u2018blended\u2019, \u2018blended grey\u2019, \u2018blended white\u2019, \u2018blast furnace slag\u2019"
+      ],
+      [
+       "other8",
+       "ers_technology",
+       "\u2018alternative_fuel\u2019, \u2018ccs_ccus\u2019, \u2018clay_calcination\u2019 or any combination of the above"
+      ],
+      [
+       "other9",
+       "clinker_to_cement_ratio",
+       "Unitless"
+      ],
+      [
+       "other10",
+       "model_methodology",
+       "e.g satellite_monitored or extrapolation or disaggregation"
+      ]
+     ]
+    },
+    "chemicals": {
+     "assets": [
+      "chemicals-plant",
+      "chemicals-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Chemical production",
+      "activity_units": "t of chemical",
+      "capacity": "Chemical plant monthly capacity",
+      "capacity_factor": "capacity factor",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of chemical",
+      "emissions_factor": "t of [gas] per t of chemical (direct only)",
+      "source_name": "Country-gadm2_chemical",
+      "source_type": "Chemical manufactured (ammonia, methanol or soda ash)"
+     },
+     "other": [
+      [
+       "other1",
+       "model_methodology",
+       "e.g satellite_monitored or extrapolation or disaggregation"
+      ]
+     ]
+    },
+    "coal-mining": {
+     "assets": [
+      "coal-mine"
+     ],
+     "fields": {
+      "activity": "Coal extracted",
+      "activity_units": "t of coal",
+      "capacity": "Coal mine capacity",
+      "capacity_factor": "t Coal Extracted / t Coal Extraction Capacity",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of coal per year",
+      "emissions_factor": "t of [gas] per t of coal extracted",
+      "source_name": "Coal Mine Name",
+      "source_type": "Coal mine classification"
+     },
+     "other": [
+      [
+       "other1",
+       "Coal Type",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Coal Grade",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Total Reserves (Proven and Probable)",
+       "Million tonnes"
+      ],
+      [
+       "other4",
+       "Total Resource (Inferred, Indicated, Measured)",
+       "Million Tonnes"
+      ],
+      [
+       "other5",
+       "Primary Consumer, Destination",
+       "N/A"
+      ],
+      [
+       "other6",
+       "Coal Plant, Steel Plant, Terminal",
+       "N/A"
+      ],
+      [
+       "other7",
+       "Mine Depth",
+       "m"
+      ],
+      [
+       "other8",
+       "Mine Size",
+       "km^2"
+      ],
+      [
+       "other9",
+       "field_not_included",
+       "N/A"
+      ],
+      [
+       "other10",
+       "field_not_included",
+       "N/A"
+      ]
+     ]
+    },
+    "copper-mining": {
+     "assets": [
+      "copper-mine"
+     ],
+     "fields": {
+      "activity": "Copper ore extracted",
+      "activity_units": "t of copper ore",
+      "capacity": "Metal resource contained in the mine",
+      "capacity_factor": "Copper ore extraction rate",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Tonnes",
+      "emissions_factor": "t of [gas] per t of copper ore",
+      "source_name": "Mine Name",
+      "source_type": "mine type"
+     },
+     "other": [
+      [
+       "other1",
+       "Mine type (open pit, underground or both)",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Mine status",
+       "Suspended', 'Closed', or 'Operating'"
+      ],
+      [
+       "other3",
+       "Other minerals mined at this asset",
+       "Mineral type"
+      ]
+     ]
+    },
+    "crop-residues": {
+     "assets": [
+      "crop-residues-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Crop residue on soil",
+      "activity_units": "Tonnes of N",
+      "capacity": "Total harvested area in the specific area (A)",
+      "capacity_factor": "Average crop residue on the ground",
+      "capacity_factor_units": "Tonnes per ha",
+      "capacity_units": "hectares",
+      "emissions_factor": "Tonnes of [gas] per Tonnes of Crop residue",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": []
+    },
+    "cropland-fires": {
+     "assets": [
+      "cropland-fires-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Cropland area burned",
+      "activity_units": "area [ha]",
+      "capacity": "Cropland area in the specific area (A)",
+      "capacity_factor": "Fraction cropland burned",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "hectares",
+      "emissions_factor": "t of [gas] per ha burned",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "domestic-aviation": {
+     "assets": [
+      "domestic-airport"
+     ],
+     "fields": {
+      "activity": "Total fuel consumed",
+      "activity_units": "t of fuel",
+      "capacity": "Number of flights",
+      "capacity_factor": "Fuel burnt per flight",
+      "capacity_factor_units": "t of fuel per flight",
+      "capacity_units": "flights",
+      "emissions_factor": "t of CO2 per t of fuel",
+      "source_name": "Airport Name"
+     },
+     "other": [
+      [
+       "other1",
+       "lto_CO2_tonnes",
+       "t of CO2"
+      ],
+      [
+       "other2",
+       "lto_NOx_tonnes",
+       "t of NO2"
+      ]
+     ]
+    },
+    "domestic-shipping": {
+     "assets": [
+      "domestic-port"
+     ],
+     "fields": {
+      "activity": "Total nautical miles recorded for the trips to or from this port",
+      "activity_units": "Nautical miles (nmi)",
+      "capacity": "Total number of voyages and stays recorded for the port",
+      "capacity_factor": "Ratio of (Total nautical miles recorded for the trips that happened on port / Total number of voyages and stays recorded for the port)",
+      "capacity_factor_units": "Nautical miles (nmi) per voyages and stays",
+      "capacity_units": "voyages and stays",
+      "emissions_factor": "t of CO2 per Nautical Miles (nmi)",
+      "source_name": "Port Name"
+     },
+     "other": [
+      [
+       "other1",
+       "economic_zone",
+       "N/A"
+      ]
+     ]
+    },
+    "domestic-wastewater-treatment-and-discharge": {
+     "assets": [
+      "domestic-wastewater-treatment-plant"
+     ],
+     "fields": {
+      "activity": "Total population served",
+      "activity_units": "population served or population equivalent",
+      "capacity": "Total population served",
+      "capacity_factor": "1",
+      "capacity_factor_units": "Unitless",
+      "capacity_units": "population served or population equivalent",
+      "emissions_factor": "N/A",
+      "source_name": "Wastewater Plant Name",
+      "source_type": "Centralized WWTP type"
+     },
+     "other": [
+      [
+       "other1",
+       "dillution_factor",
+       "unitless"
+      ],
+      [
+       "other2",
+       "population_served",
+       "population served"
+      ],
+      [
+       "other3",
+       "population_equivalent",
+       "population_equiavlent"
+      ]
+     ]
+    },
+    "electricity-generation": {
+     "assets": [
+      "power-plant"
+     ],
+     "fields": {
+      "activity": "Electricity generated",
+      "activity_units": "MWh",
+      "capacity": "PP_max_capacity-MW",
+      "capacity_factor": "utilization",
+      "capacity_factor_units": "MWh per MW",
+      "capacity_units": "MW",
+      "emissions_factor": "t of [gas] per MWh",
+      "source_name": "Power Plant Name",
+      "source_type": "Fuel type"
+     },
+     "other": [
+      [
+       "other1",
+       "Uncertainty methodology",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Biomass capacity",
+       "MW"
+      ],
+      [
+       "other3",
+       "Biomass generation",
+       "MWh"
+      ],
+      [
+       "other4",
+       "Biomass emissions",
+       "t of CO2"
+      ],
+      [
+       "other5",
+       "capacity_factor",
+       "MW per MW"
+      ],
+      [
+       "other7",
+       "grid_marginal_operating_emissions_intensity",
+       "t CO2 per MWH"
+      ]
+     ]
+    },
+    "enteric-fermentation-cattle-operation": {
+     "assets": [
+      "confined-animal-facility"
+     ],
+     "fields": {
+      "activity": "Total actual number of animals",
+      "activity_units": "animal head(s)",
+      "capacity": "Total potential number of animals",
+      "capacity_factor": "Facility utilization",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "animal head(s)",
+      "emissions_factor": "t of [gas] per animal head(s)",
+      "source_name": "internal_identifier",
+      "source_type": "dairy or beef cattle"
+     },
+     "other": [
+      [
+       "other1",
+       "Estimated start year for when operation was active and generating emissions",
+       "Year"
+      ],
+      [
+       "other2",
+       "Total head of cattle estimate approach",
+       "floor, ceiling, fill, lnr_model, and reported_capacity"
+      ],
+      [
+       "other3",
+       "Approach to identify the cattle operation",
+       "\u201cct_syn_ai\u201d: Climate TRACE and RAIC lab ai. \u201dearthindex\u201d:Earth Index model approach"
+      ],
+      [
+       "other4",
+       "Estimated facility size. If blank, no facility size provided",
+       "Hectares"
+      ],
+      [
+       "other5",
+       "Capacity factor",
+       "0-1"
+      ],
+      [
+       "other6",
+       "Death and loss factor",
+       "0-1"
+      ],
+      [
+       "other7",
+       "Original IPCC enteric fermentation emissions factor",
+       "kg CH4 head-1 yr-1"
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "enteric-fermentation-cattle-pasture": {
+     "assets": [
+      "pasture-land-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Estimated number of pasture-supported cattle assigned to each grid cell",
+      "activity_units": "animal head(s)",
+      "capacity": "Relative pasture support available within each grid cell.",
+      "capacity_factor": "Spatial cattle presence within each grid cell",
+      "capacity_factor_units": "animal heads(s)",
+      "capacity_units": "unitless",
+      "emissions_factor": "t of [gas] per animal head(s)",
+      "source_name": "internal_identifier"
+     },
+     "other": [
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "enteric-fermentation-other": {
+     "assets": [
+      "enteric-fermentation-other-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total number of animals",
+      "activity_units": "animal head(s)",
+      "capacity": "Total number of animals",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "animal head(s)",
+      "emissions_factor": "t of [gas] per animal head(s)",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "fluorinated-gases": {
+     "assets": [
+      "fluorinated-gases-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "F-gases produced",
+      "activity_units": "Tonnes",
+      "capacity": "Production of F-gases",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Tonnes",
+      "emissions_factor": "t of CO2 per t of F-gas produced",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "food-beverage-tobacco": {
+     "assets": [
+      "food-beverage-tobacco-plant"
+     ],
+     "fields": {
+      "activity": "Output",
+      "activity_units": "USD",
+      "capacity": "Output",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "USD",
+      "emissions_factor": "t of [gas] per USD",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "forest-land-clearing": {
+     "assets": [
+      "cleared-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock deforested",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in forested areas per ha",
+      "capacity_factor": "deforested area",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "forest-land-degradation": {
+     "assets": [
+      "degraded-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock degraded",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in forested areas per ha",
+      "capacity_factor": "degraded area",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "forest-land-fires": {
+     "assets": [
+      "forest-fire-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock burned",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in forested areas per ha",
+      "capacity_factor": "burned area",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "glass": {
+     "assets": [
+      "glass-plant"
+     ],
+     "fields": {
+      "activity": "Glass production",
+      "activity_units": "t of glass",
+      "capacity": "Glass output",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "USD",
+      "emissions_factor": "t of [gas] per USD",
+      "source_name": "Plant Name"
+     },
+     "other": []
+    },
+    "heat-plants": {
+     "assets": [
+      "heat-plants-gadm-0-1-2"
+     ],
+     "fields": {
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "incineration-and-open-burning-of-waste": {
+     "assets": [
+      "incineration-and-open-burning-of-waste-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total solid waste incinerated or open-burned",
+      "activity_units": "t of solid waste",
+      "capacity": "Amount of solid waste incinerated or open-burned",
+      "capacity_factor": "1",
+      "capacity_factor_units": "Unitless",
+      "capacity_units": "T",
+      "emissions_factor": "t of CO2 per t of solid waste",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "industrial-wastewater-treatment-and-discharge": {
+     "assets": [
+      "industrial-wastewater-treatment-plant"
+     ],
+     "fields": {
+      "activity": "Total Product",
+      "activity_units": "Tonnes of Product",
+      "capacity": "Total Product",
+      "capacity_factor": "1",
+      "capacity_factor_units": "Unitless",
+      "capacity_units": "Tonnes of Product",
+      "emissions_factor": "N/A",
+      "source_name": "Wastewater Plant Name",
+      "source_type": "Industry"
+     },
+     "other": [
+      [
+       "other1",
+       "Plant identification method",
+       "\u2018hydrowaste\u2019, \u2018satellite_detected\u2019, \u2018government_reported\u2019, \u2018modeled\u2019"
+      ]
+     ]
+    },
+    "international-aviation": {
+     "assets": [
+      "international-airport"
+     ],
+     "fields": {
+      "activity": "Total fuel consumed",
+      "activity_units": "t of fuel",
+      "capacity": "Number of flights",
+      "capacity_factor": "Fuel burnt per flight",
+      "capacity_factor_units": "t of fuel per flight",
+      "capacity_units": "flights",
+      "emissions_factor": "t of CO2 per t of fuel",
+      "source_name": "Airport Name"
+     },
+     "other": [
+      [
+       "other1",
+       "lto_CO2_tonnes",
+       "t of CO2"
+      ],
+      [
+       "other2",
+       "lto_NOx_tonnes",
+       "t of NO2"
+      ]
+     ]
+    },
+    "international-shipping": {
+     "assets": [
+      "international-port"
+     ],
+     "fields": {
+      "activity": "Total nautical miles recorded for the trips to or from this port",
+      "activity_units": "Nautical miles (nmi)",
+      "capacity": "Total number of voyages and stays recorded for the port",
+      "capacity_factor": "Ratio of (Total nautical miles recorded for the trips that happened on port / Total number of voyages and stays recorded for the port)",
+      "capacity_factor_units": "Nautical miles (nmi) per voyages and stays",
+      "capacity_units": "voyages and stays",
+      "emissions_factor": "t of CO2 per Nautical Miles (nmi)"
+     },
+     "other": [
+      [
+       "other1",
+       "economic_zone",
+       "N/A"
+      ]
+     ]
+    },
+    "iron-and-steel": {
+     "assets": [
+      "iron-and-steel-plant"
+     ],
+     "fields": {
+      "activity": "Steel production",
+      "activity_units": "t of steel",
+      "capacity": "Steel plant monthly capacity",
+      "capacity_factor": "capacity factor",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of steel",
+      "emissions_factor": "t of [gas] per t of steel (direct only)",
+      "source_name": "Steel Plant Name",
+      "source_type": "Steel manufacturing method"
+     },
+     "other": [
+      [
+       "other1",
+       "Direct and Indirect emissions factor: includes electricity use",
+       "t of CO2 per t of steel"
+      ],
+      [
+       "other2",
+       "direct and indirect emissions",
+       "T of CO2"
+      ],
+      [
+       "other3",
+       "electricity_use_factor",
+       "MWh per t of steel"
+      ],
+      [
+       "other4",
+       "electricity_use",
+       "MWh"
+      ],
+      [
+       "other5",
+       "grid_emissions_intensity",
+       "t CO2 per MWH"
+      ],
+      [
+       "other6",
+       "model_methodology",
+       "e.g satellite_monitored or extrapolation or disaggregation"
+      ],
+      [
+       "other7",
+       "percentage_of_scrap_metal_utilized",
+       "fraction"
+      ],
+      [
+       "other8",
+       "Percentage of IPPU emissions",
+       "%"
+      ],
+      [
+       "other9",
+       "field_not_included",
+       "N/A"
+      ],
+      [
+       "other10",
+       "field_not_included",
+       "N/A"
+      ]
+     ]
+    },
+    "iron-mining": {
+     "assets": [
+      "iron-mine"
+     ],
+     "fields": {
+      "activity": "Iron ore extracted",
+      "activity_units": "t of iron ore",
+      "capacity": "Metal resource contained in the mine",
+      "capacity_factor": "Iron ore extraction rate",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Tonnes",
+      "emissions_factor": "t of [gas] per t of iron ore",
+      "source_name": "Mine Name",
+      "source_type": "mine type"
+     },
+     "other": [
+      [
+       "other1",
+       "Mine type (open pit, underground or both)",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Mine status",
+       "Suspended', 'Closed', or 'Operating'"
+      ],
+      [
+       "other3",
+       "Other minerals mined at this asset",
+       "Mineral type"
+      ]
+     ]
+    },
+    "lime": {
+     "assets": [
+      "lime-plant"
+     ],
+     "fields": {
+      "activity": "Lime production",
+      "activity_units": "t of lime",
+      "capacity": "Lime production",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of lime",
+      "emissions_factor": "t of [gas] per t of lime",
+      "source_name": "Plant Name"
+     },
+     "other": []
+    },
+    "manure-applied-to-soils": {
+     "assets": [
+      "manure-applied-to-soils-gadm-0-1-2",
+      "manure-applied-to-soils-grid-9km-by-9km"
+     ],
+     "fields": {
+      "activity": "Total nitrogen applied in the area",
+      "activity_units": "Tonnes of N",
+      "capacity": "Total harvested area in the specific area (A)",
+      "capacity_factor": "Average Nitrogen fertilizer rate",
+      "capacity_factor_units": "kg of N per ha",
+      "capacity_units": "hectares",
+      "emissions_factor": "t of [gas] per kg of N",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": []
+    },
+    "manure-left-on-pasture-cattle": {
+     "assets": [
+      "pasture-land-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Estimated number of pasture-supported cattle assigned to each grid cell",
+      "activity_units": "animal head(s)",
+      "capacity": "Relative pasture support available within each grid cell.",
+      "capacity_factor": "Spatial cattle presence within each grid cell",
+      "capacity_factor_units": "animal heads(s)",
+      "capacity_units": "unitless",
+      "emissions_factor": "t of [gas] per animal head(s)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ]
+     ]
+    },
+    "manure-management-cattle-operation": {
+     "assets": [
+      "confined-animal-facility"
+     ],
+     "fields": {
+      "activity": "Total actual number of animals",
+      "activity_units": "animal head(s)",
+      "capacity": "Total potential number of animals",
+      "capacity_factor": "Facility utilization",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "animal head(s)",
+      "emissions_factor": "t of [gas] per animal head(s)",
+      "source_name": "N/A",
+      "source_type": "dairy or beef cattle"
+     },
+     "other": [
+      [
+       "other1",
+       "Estimated start year for when operation was active and generating emissions",
+       "Year"
+      ],
+      [
+       "other2",
+       "Total head of cattle estimate approach",
+       "floor, ceiling, fill, lnr_model, and reported_capacity"
+      ],
+      [
+       "other3",
+       "Approach to identify the cattle operation",
+       "\u201cct_syn_ai\u201d: Climate TRACE and RAIC lab ai. \u201dearthindex\u201d:Earth Index model approach"
+      ],
+      [
+       "other4",
+       "Annual average N excretion per head of species/category T in the country",
+       "kg N animal-1 yr-1"
+      ],
+      [
+       "other5",
+       "EF3: Emission factor for direct N2O emissions from manure management system S in the country",
+       "kg N2O-N/kg N in manure management system S"
+      ],
+      [
+       "other6",
+       "Percent of managed manure nitrogen for livestock category T that volatilises as NH3 and NOx in the manure management system",
+       "fraction"
+      ],
+      [
+       "other7",
+       "EF4: Emission factor for N2O emissions from atmospheric deposition of nitrogen on soils and water surfaces",
+       "kg N2O\u2013N (kg NH3\u2013N + NOX\u2013N volatilised)-1"
+      ],
+      [
+       "other8",
+       "Percent of managed manure nitrogen losses for livestock category T due to runoff and leaching during solid and liquid storage of manure",
+       "Fraction"
+      ],
+      [
+       "other9",
+       "EF5: Emission factor for N2O emissions from nitrogen leaching and runoff",
+       "kg N2O\u2013N (kg N leaching/runoff) -1"
+      ],
+      [
+       "other10",
+       "Manure management system(s) at operation and the number of systems identified. i.e. \u201c{liquid_slurry:2}\u201d indicates there are two liquid slurry manure management systems at that location",
+       "Manure management systems defined: \u201dliquid_slurry\u201d, which includes \u201cpond\u201d and \u201cunknown\u201d; \u201daerobic_treatment\u201d; \u201dsolid_storage\u201d; \u201danaerobic_digestor\u201d;"
+      ]
+     ]
+    },
+    "manure-management-other": {
+     "assets": [
+      "manure-management-other-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total number of animals",
+      "activity_units": "animal head(s)",
+      "capacity": "Total number of animals",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "animal head(s)",
+      "emissions_factor": "t of [gas] per animal head(s)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": []
+    },
+    "net-forest-land": {
+     "assets": [
+      "net-forest-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock gained/lossed",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in forested areas per ha",
+      "capacity_factor": "area net gain/loss",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "net-shrubgrass": {
+     "assets": [
+      "net-shrubgrass-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock gained/lossed",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in shrubgrass areas per ha",
+      "capacity_factor": "area net gain/loss",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "net-soil-organic-carbon": {
+     "assets": [
+      "net-soil-organic-carbon-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total gain or loss of soil organic carbon in agricultural lands",
+      "activity_units": "tonnes CO2eq / ha",
+      "capacity": "harvest area",
+      "capacity_factor": "Field not included",
+      "capacity_factor_units": "Field not included",
+      "capacity_units": "hectares",
+      "emissions_factor": "Conversion factor 44/12 (constant) is used to convert delta SOC into CO\u2082eq mass and is treated as the carbon-to-CO\u2082 emission factor",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Percentage of the area tilled",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Percentage of the area not tilled",
+       "N/A"
+      ]
+     ]
+    },
+    "net-wetland": {
+     "assets": [
+      "net-wetland-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock gained/lossed",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in wetland areas per ha",
+      "capacity_factor": "area net gain/loss",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "non-broadcasting-vessels": {
+     "assets": [
+      "N/A"
+     ],
+     "fields": {
+      "activity": "Field not included",
+      "activity_units": "Field not included",
+      "capacity": "Field not included",
+      "capacity_factor": "Field not included",
+      "capacity_factor_units": "Field not included",
+      "capacity_units": "Field not included",
+      "emissions_factor": "Field not included",
+      "source_name": "Field not included",
+      "source_type": "Field not included"
+     },
+     "other": []
+    },
+    "non-residential-onsite-fuel-usage": {
+     "assets": [
+      "buildings-fuel-usage-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total energy consumption in area",
+      "activity_units": "MJ",
+      "capacity": "Building area",
+      "capacity_factor": "Average energy intensity in area",
+      "capacity_factor_units": "MJ / m^2",
+      "capacity_units": "m^2",
+      "emissions_factor": "t of [gas] per MJ",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other4",
+       "Biomass_CO2_emission_factor",
+       "Tonnes of CO2 per MJ"
+      ],
+      [
+       "other5",
+       "Biomass_CH4_emission_factor",
+       "Tonnes of CH4 per MJ"
+      ],
+      [
+       "other6",
+       "Biomass_N2O_emission_factor",
+       "Tonnes of N2O per MJ"
+      ],
+      [
+       "other7",
+       "Biomass CO2 emissions",
+       "Tonnes of CO2"
+      ],
+      [
+       "other8",
+       "Biomass CH4 emissions",
+       "Tonnes of CH4"
+      ],
+      [
+       "other9",
+       "Biomass N2O emissions",
+       "Tonnes of N2O"
+      ],
+      [
+       "other10",
+       "FUA_Area",
+       "square_km"
+      ]
+     ]
+    },
+    "oil-and-gas-production": {
+     "assets": [
+      "field"
+     ],
+     "fields": {
+      "activity": "License restricted",
+      "activity_units": "License restricted",
+      "capacity": "License restricted",
+      "capacity_factor": "License restricted",
+      "capacity_factor_units": "N/A",
+      "capacity_units": "N/A",
+      "emissions_factor": "License restricted",
+      "source_name": "Basin Name",
+      "source_type": "Product type"
+     },
+     "other": [
+      [
+       "other1",
+       "basin name",
+       ""
+      ]
+     ]
+    },
+    "oil-and-gas-refining": {
+     "assets": [
+      "refinery"
+     ],
+     "fields": {
+      "activity": "Total barrels processed",
+      "activity_units": "BBL",
+      "capacity": "Maximum refining capacity",
+      "capacity_factor": "Effective days operating",
+      "capacity_factor_units": "days",
+      "capacity_units": "BBL per day",
+      "emissions_factor": "t of [gas] per BBL",
+      "source_name": "Refinery Name",
+      "source_type": "Refinery process type"
+     },
+     "other": []
+    },
+    "oil-and-gas-transport": {
+     "assets": [
+      "field"
+     ],
+     "fields": {
+      "activity": "License restricted",
+      "activity_units": "License restricted",
+      "capacity": "License restricted",
+      "capacity_factor": "License restricted",
+      "capacity_factor_units": "N/A",
+      "capacity_units": "N/A",
+      "emissions_factor": "License restricted",
+      "source_name": "Basin Name",
+      "source_type": "Product type"
+     },
+     "other": [
+      [
+       "other1",
+       "basin polygon",
+       ""
+      ]
+     ]
+    },
+    "other-agricultural-soil-emissions": {
+     "assets": [
+      "other-agricultural-soil-emissions-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Cropland area",
+      "activity_units": "area [ha]",
+      "capacity": "Cropland area in the specific area (A)",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "area [ha]",
+      "emissions_factor": "t of [gas] per ha",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "other-chemicals": {
+     "assets": [
+      "other-chemicals-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "1",
+      "activity_units": "Factories",
+      "capacity": "1",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Factories",
+      "emissions_factor": "t of [gas] per factory",
+      "source_name": "Plant Name",
+      "source_type": "Chemical type"
+     },
+     "other": [
+      [
+       "other1",
+       "Original sector from reporting entity",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Data source",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Original asset ID from data source",
+       "N/A"
+      ]
+     ]
+    },
+    "other-energy-use": {
+     "assets": [
+      "other-energy-use-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Fuel used",
+      "activity_units": "J",
+      "capacity": "Fuel used",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Joules",
+      "emissions_factor": "t of [gas] per J",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "other-fossil-fuel-operations": {
+     "assets": [
+      "N/A"
+     ],
+     "fields": {
+      "activity": "Amount of fuel",
+      "activity_units": "t of fuel",
+      "capacity": "Amount of fuel",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of fuel",
+      "emissions_factor": "t of [gas] per t of fuel",
+      "source_name": "Refinery Name"
+     },
+     "other": []
+    },
+    "other-manufacturing": {
+     "assets": [
+      "other-manufacturing-plant"
+     ],
+     "fields": {
+      "activity": "Number of factories",
+      "activity_units": "factories",
+      "capacity": "Number of factories",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "factories",
+      "emissions_factor": "t of [gas] per factory",
+      "source_name": "Plant Name",
+      "source_type": "Product manufactured"
+     },
+     "other": [
+      [
+       "other1",
+       "Original sector from reporting entity",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Data source",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Original asset ID from data source",
+       "N/A"
+      ]
+     ]
+    },
+    "other-metals": {
+     "assets": [
+      "other-metals-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "1",
+      "activity_units": "Factories",
+      "capacity": "1",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Factories",
+      "emissions_factor": "t of [gas] per factory",
+      "source_name": "Plant Name",
+      "source_type": "metal type"
+     },
+     "other": [
+      [
+       "other1",
+       "Original sector from reporting entity",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Data source",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Original asset ID from data source",
+       "N/A"
+      ]
+     ]
+    },
+    "other-mining-quarrying": {
+     "assets": [
+      "other-mining-quarrying-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Material extracted",
+      "activity_units": "t of material",
+      "capacity": "Material extracted",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of material",
+      "emissions_factor": "t of [gas] per t of material",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "other-onsite-fuel-usage": {
+     "assets": [
+      "other-onsite-fuel-usage-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total energy consumption in area",
+      "activity_units": "N/A",
+      "capacity": "N/A",
+      "capacity_factor": "N/A",
+      "capacity_factor_units": "N/A",
+      "capacity_units": "N/A",
+      "emissions_factor": "N/A",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "other-transport": {
+     "assets": [
+      "other-transport-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Fuel used",
+      "activity_units": "Joules",
+      "capacity": "Fuel used",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Joules",
+      "emissions_factor": "t of CO2 per J"
+     },
+     "other": []
+    },
+    "petrochemical-steam-cracking": {
+     "assets": [
+      "petrochemical-steam-cracking-plant"
+     ],
+     "fields": {
+      "activity": "Total ethylene production",
+      "activity_units": "Tonnes",
+      "capacity": "Maximum ethylene production",
+      "capacity_factor": "Utilization",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of ethylene",
+      "emissions_factor": "t of [gas] per t of ethylene produced",
+      "source_name": "Petrochemical Plant name",
+      "source_type": "Petrochemical plant feedstock"
+     },
+     "other": [
+      [
+       "other1",
+       "co-located petrochemical facility id",
+       "N/A"
+      ]
+     ]
+    },
+    "pulp-and-paper": {
+     "assets": [
+      "pulp-and-paper-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Pulp and paper production",
+      "activity_units": "t of pulp & paper",
+      "capacity": "Pulp and paper plant monthly capacity",
+      "capacity_factor": "capacity factor",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of pulp & paper",
+      "emissions_factor": "t of [gas] per t of Pulp & Paper (direct only)",
+      "source_name": "Country-gadm2",
+      "source_type": "Pulp manufacturing type"
+     },
+     "other": [
+      [
+       "other1",
+       "model_methodology",
+       "e.g satellite_monitored or extrapolation or disaggregation"
+      ]
+     ]
+    },
+    "railways": {
+     "assets": [
+      "railways-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Fuel used",
+      "activity_units": "Joules",
+      "capacity": "Fuel used",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Joules",
+      "emissions_factor": "t of CO2 per J"
+     },
+     "other": []
+    },
+    "removals": {
+     "assets": [
+      "removals-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock regenerated",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density per ha",
+      "capacity_factor": "area regenerated",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "residential-onsite-fuel-usage": {
+     "assets": [
+      "buildings-fuel-usage-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total energy consumption in area",
+      "activity_units": "MJ",
+      "capacity": "Building area",
+      "capacity_factor": "Average energy intensity in area",
+      "capacity_factor_units": "MJ / m^2",
+      "capacity_units": "m^2",
+      "emissions_factor": "t of CO2 per MJ",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other4",
+       "Biomass_CO2_emission_factor",
+       "Tonnes of CO2 per MJ"
+      ],
+      [
+       "other5",
+       "Biomass_CH4_emission_factor",
+       "Tonnes of CH4 per MJ"
+      ],
+      [
+       "other6",
+       "Biomass_N2O_emission_factor",
+       "Tonnes of N2O per MJ"
+      ],
+      [
+       "other7",
+       "Biomass CO2 emissions",
+       "Tonnes of CO2"
+      ],
+      [
+       "other8",
+       "Biomass CH4 emissions",
+       "Tonnes of CH4"
+      ],
+      [
+       "other9",
+       "Biomass N2O emissions",
+       "Tonnes of N2O"
+      ],
+      [
+       "other10",
+       "FUA_Area",
+       "square_km"
+      ]
+     ]
+    },
+    "rice-cultivation": {
+     "assets": [
+      "rice-paddies-area"
+     ],
+     "fields": {
+      "activity": "Effective Harvested Area",
+      "activity_units": "area [ha]",
+      "capacity": "Rice field area in the specific area (A)",
+      "capacity_factor": "Average harvest intensity for given area",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "hectares",
+      "emissions_factor": "t of [gas] per harvested ha",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       "N/A"
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "road-transportation": {
+     "assets": [
+      "roads-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total Vehicle km traveled",
+      "activity_units": "Vehicle*km",
+      "capacity": "Total road length",
+      "capacity_factor": "Average road utilization",
+      "capacity_factor_units": "vehicles in a month",
+      "capacity_units": "km",
+      "emissions_factor": "t of CO2 per (Vehicle * km)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       "N/A"
+      ],
+      [
+       "other4",
+       "PM2.5 from Brakewear",
+       "tonnes"
+      ],
+      [
+       "other5",
+       "PM2.5 from Tirewear",
+       "tonnes"
+      ],
+      [
+       "other6",
+       "PM2.5 from Other",
+       "tonnes"
+      ],
+      [
+       "other7",
+       "total non-GHG HC",
+       "tonnes"
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "rock-quarrying": {
+     "assets": [
+      "rock-quarrying-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Rock extracted",
+      "activity_units": "t of rock",
+      "capacity": "Rock contained in quarry",
+      "capacity_factor": "Rock extraction rate",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Tonnes",
+      "emissions_factor": "t of [gas] per t of rock",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "sand-quarrying": {
+     "assets": [
+      "sand-quarrying-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Sand extracted",
+      "activity_units": "t of sand",
+      "capacity": "Sand contained in quarry",
+      "capacity_factor": "Sand extraction rate",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "Tonnes",
+      "emissions_factor": "t of [gas] per t of sand",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "shrubgrass-fires": {
+     "assets": [
+      "shrubgrass-fires-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock burned",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density in shrubgrass areas per ha",
+      "capacity_factor": "burned area",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t CO2 / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "solid-fuel-transformation": {
+     "assets": [
+      "N/A"
+     ],
+     "fields": {
+      "activity": "Fuel transformed",
+      "activity_units": "t of fuel",
+      "capacity": "Fuel transformed",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "t of fuel",
+      "emissions_factor": "t of [gas] per t of fuel",
+      "source_name": "N/A"
+     },
+     "other": []
+    },
+    "solid-waste-disposal": {
+     "assets": [
+      "waste-disposal-site"
+     ],
+     "fields": {
+      "activity": "estimated_biodegradable_waste_in_place",
+      "activity_units": "Tonnes of waste",
+      "capacity": "Landfill surface area",
+      "capacity_factor": "biodegradable_waste_in_place and area ratio",
+      "capacity_factor_units": "Tonnes per m2 of waste",
+      "capacity_units": "m2",
+      "emissions_factor": "t of CO2 per t of waste",
+      "source_name": "Landfill Name",
+      "source_type": "Type of waste facility"
+     },
+     "other": [
+      [
+       "other1",
+       "Metadata source",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Landfill area source",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Native waste id",
+       "N/A"
+      ],
+      [
+       "other4",
+       "Emissions estimation method",
+       "N/A"
+      ],
+      [
+       "other5",
+       "Last reported year",
+       "N/A"
+      ],
+      [
+       "other6",
+       "Operating status",
+       "N/A"
+      ],
+      [
+       "other7",
+       "Present landfill gas collection system",
+       "N/A"
+      ],
+      [
+       "other8",
+       "Landfill cover type",
+       "N/A"
+      ],
+      [
+       "other9",
+       "Original reported annual incoming waste",
+       "t of waste"
+      ],
+      [
+       "other10",
+       "Original reported waste in place",
+       "t of waste"
+      ]
+     ]
+    },
+    "synthetic-fertilizer-application": {
+     "assets": [
+      "fertilizer-application-cropland-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total nitrogen applied in the area",
+      "activity_units": "kg of N",
+      "capacity": "Total harvested area in the specific area (A)",
+      "capacity_factor": "Average Nitrogen fertilizer rate",
+      "capacity_factor_units": "kg of N per ha",
+      "capacity_units": "hectares",
+      "emissions_factor": "t of [gas] per kg of N",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other4",
+       "Direct Emissions",
+       "Tonnes N2O"
+      ],
+      [
+       "other5",
+       "Direct Emissions Factor",
+       "t of Direct N2O per kg of N fertilizer"
+      ],
+      [
+       "other7",
+       "Indirect Emissions Factor",
+       "t of indirect N2O per kg of N Fertilizer"
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "textiles-leather-apparel": {
+     "assets": [
+      "textiles-leather-apparel-plant"
+     ],
+     "fields": {
+      "activity": "Output",
+      "activity_units": "USD",
+      "capacity": "Output",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "USD",
+      "emissions_factor": "t of [gas] per USD",
+      "source_name": "Facility Name",
+      "source_type": "factory type"
+     },
+     "other": []
+    },
+    "water-reservoirs": {
+     "assets": [
+      "water-reservoirs"
+     ],
+     "fields": {
+      "activity": "Reservoir surface area, adjusted using capacity_factor",
+      "activity_units": "m2",
+      "capacity": "Maximum surface area ever calculated for the reservoir",
+      "capacity_factor": "Fraction of surface area that are relevant to emissions",
+      "capacity_factor_units": "fraction",
+      "capacity_units": "m2",
+      "emissions_factor": "t of [gas] per m2",
+      "source_name": "reservoir_name",
+      "source_type": "reservoir_use"
+     },
+     "other": [
+      [
+       "other1",
+       "IPCC Reservoir Category (either \u2018FLRF\u2019 or \u2018LCFL\u2019)",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Climate Zone",
+       "N/A"
+      ],
+      [
+       "other3",
+       "satellite data quality",
+       "\u2018low\u2019,\u2019medium\u2019,\u2019high\u2019"
+      ],
+      [
+       "other4",
+       "All_reservoir_uses_Hydrolakes",
+       "reservoir_use"
+      ],
+      [
+       "other5",
+       "Commissioning_year",
+       "YYYY"
+      ],
+      [
+       "other6",
+       "Trophic_status",
+       "\u2018oligotrophic\u2019,\u2019eutrophic\u2019,\u2019mesotrophic\u2019"
+      ],
+      [
+       "other7",
+       "ice_covered",
+       "\u2018yes\u2019,\u2019no\u2019"
+      ],
+      [
+       "other8",
+       "decommissioning_year",
+       "YYYY"
+      ]
+     ]
+    },
+    "wetland-fires": {
+     "assets": [
+      "wetland-fires-area-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Total carbon stock burned",
+      "activity_units": "t CO2",
+      "capacity": "Total annual carbon density per ha",
+      "capacity_factor": "area changed",
+      "capacity_factor_units": "ha",
+      "capacity_units": "t C / ha",
+      "emissions_factor": "Emission efficiency factor (unitless)",
+      "source_name": "GADM or GHS-FUA"
+     },
+     "other": [
+      [
+       "other1",
+       "Id: level 1 GADM",
+       "N/A"
+      ],
+      [
+       "other2",
+       "Id: level 2 GADM",
+       "N/A"
+      ],
+      [
+       "other3",
+       "Aggregation_type",
+       ""
+      ],
+      [
+       "other8",
+       "FUA_Area",
+       "square_km"
+      ],
+      [
+       "other9",
+       "FUA_population_2015",
+       "N/A"
+      ]
+     ]
+    },
+    "wood-and-wood-products": {
+     "assets": [
+      "wood-and-wood-products-gadm-0-1-2"
+     ],
+     "fields": {
+      "activity": "Output",
+      "activity_units": "USD",
+      "capacity": "Output",
+      "capacity_factor": "1",
+      "capacity_factor_units": "unitless",
+      "capacity_units": "USD",
+      "emissions_factor": "t of [gas] per USD",
+      "source_name": "N/A"
+     },
+     "other": []
+    }
+   },
    "sha256": "1220eaee3411c2b06866afc3b2a9eead3c957967dbb91efb7f86f97f9bdc2b809e96",
    "size": 193961,
    "url": "https://downloads.climatetrace.org/v5.10.0/about_the_data/detailed_data_schema.csv"

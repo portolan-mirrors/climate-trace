@@ -7,7 +7,8 @@ measured from the data; it points at table:row_count and gives queries.
 Every ```sql block runs in tests/test_queries.py, locally and against the
 bucket.
 
-The root catalog/README.md and catalog/AGENTS.md are hand-written.
+The root catalog/README.md and catalog/AGENTS.md are hand-written, except
+the column tables of the root README, which come from tools/schema.py.
 """
 from __future__ import annotations
 
@@ -66,6 +67,83 @@ def uncertainty_fields(facts: dict) -> list[str]:
     return out
 
 
+def schema_fields(state: dict) -> dict:
+    """Subsector -> what its fields mean, quoted from Climate TRACE's data
+    schema (recorded by tools/build.py with the documents)."""
+    return state.get("documents", {}).get("data-schema", {}).get("fields", {})
+
+
+def with_units(text: str, units: str) -> str:
+    return f"{text} ({units})" if text and units else text or ""
+
+
+def cell(text: str) -> str:
+    return (text or "").replace("|", "/") or "n/a"
+
+
+def subsector_table(sector: str, facts: dict, state: dict) -> list[str]:
+    defs = schema_fields(state)
+    lines = [
+        "| Subsector | A source is | Located as | Activity | Capacity | Data |",
+        "|---|---|---|---|---|---|",
+    ]
+    for s in sorted(facts["subsectors"]):
+        f = facts["subsectors"][s]
+        d = defs.get(s, {})
+        fld = d.get("fields", {})
+        what = fld.get("source_name", "")
+        if d.get("assets"):
+            what = f"{what} (`{'`, `'.join(d['assets'])}`)" if what else f"`{'`, `'.join(d['assets'])}`"
+        lines.append(
+            f"| [{s}]({cd.BROWSER}/{sector}/{s}/{s}.json) | {cell(what)} | {located(f)} | "
+            f"{cell(with_units(fld.get('activity', ''), fld.get('activity_units', '')))} | "
+            f"{cell(with_units(fld.get('capacity', ''), fld.get('capacity_units', '')))} | "
+            f"[{s}.parquet]({https(f'{sector}/{s}/{s}.parquet')}) |")
+    return lines
+
+
+def field_notes(facts: dict, state: dict) -> list[str]:
+    """One bullet per subsector: its source types, emissions factor,
+    capacity factor and other fields, as the data schema names them."""
+    defs = schema_fields(state)
+    out = []
+    for s in sorted(facts["subsectors"]):
+        d = defs.get(s, {})
+        fld = d.get("fields", {})
+        parts = []
+        if fld.get("source_type"):
+            parts.append(f"`source_type`: {fld['source_type']}")
+        if fld.get("emissions_factor"):
+            parts.append(f"`emissions_factor`: {fld['emissions_factor']}")
+        if fld.get("capacity_factor"):
+            parts.append(f"`capacity_factor`: {with_units(fld['capacity_factor'], fld.get('capacity_factor_units', ''))}")
+        parts += [f"`{n}`: {name}" + (f" ({unit})" if unit and unit.upper() != "N/A" else "")
+                  for n, name, unit in others_of(d)]
+        gran = facts["subsectors"][s].get("temporal_granularity")
+        if gran:
+            parts.append(f"time step: {', '.join(gran) if isinstance(gran, list) else gran}")
+        if parts:
+            out.append(f"- **{s}**: " + "; ".join(parts) + ".")
+    return out
+
+
+def others_of(d: dict) -> list[list[str]]:
+    """The other fields the schema names, without its "field_not_included"
+    placeholders."""
+    return [o for o in d.get("other", []) if o[1].lower() != "field_not_included"]
+
+
+def unlocated_query(sector: str) -> list[str]:
+    return [
+        "```sql",
+        "INSTALL httpfs; LOAD httpfs;",
+        "SELECT subsector, count(*) AS sources, count(*) FILTER (WHERE geometry IS NULL) AS without_location",
+        f"FROM read_parquet('{https(f'{sector}/{sector}-sources.parquet')}')",
+        "GROUP BY 1 ORDER BY 1;",
+        "```",
+    ]
+
+
 def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> str:
     version = state["version"]
     year = facts["summary_year"]
@@ -74,6 +152,8 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
     sub = largest_subsector(facts)
     lic_extra = cd.THIRD_PARTY.get(sector, [])
     unc = uncertainty_fields(facts)
+    subs = sorted(facts["subsectors"])
+    gadm_subs = [s for s in subs if facts["subsectors"][s].get("geometry_ref_kinds", {}).get("gadm")]
     lines = [
         f"# {title}",
         "",
@@ -81,85 +161,60 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
         "",
         f"The {name.lower()} sector of the [Climate TRACE]({cd.HOME}) emissions inventory, release {version}. "
         f"{scope} Climate TRACE models each source's emissions from satellite and other remote sensing, "
-        "machine learning and public data, and publishes them as CSV sector packages. This collection converts "
-        "those packages to GeoParquet and vector tiles. Read [AGENTS.md](./AGENTS.md) before you query.",
+        "machine learning and public data. This collection converts its CSV sector package to GeoParquet and "
+        "vector tiles. Read [AGENTS.md](./AGENTS.md) before you query.",
         "",
-        "## What is in it",
+        "## Subsectors",
         "",
-        "One item per subsector. Each item has one GeoParquet file with one row per source, time step and gas, "
-        "for every gas below, with the confidence levels joined on. The row counts are in `table:row_count` on "
-        "each item and on the collection.",
+        "One item per subsector, each with one GeoParquet file of every source, time step and gas, with the "
+        "confidence levels joined on (row counts in `table:row_count`). What a source, its activity and its "
+        "capacity are, as Climate TRACE's data schema (the `data-schema` asset) defines them for this release's "
+        "downloads:",
         "",
-        "| Subsector | Located as | Data |",
-        "|---|---|---|",
-    ]
-    for s in sorted(facts["subsectors"]):
-        f = facts["subsectors"][s]
-        lines.append(f"| [{s}]({cd.BROWSER}/{sector}/{s}/{s}.json) | {located(f)} | "
-                     f"[{s}.parquet]({https(f'{sector}/{s}/{s}.parquet')}) |")
-    lines += [
+        *subsector_table(sector, facts, state),
         "",
-        f"The collection also has [`{sector}-sources.parquet`]({https(f'{sector}/{sector}-sources.parquet')}): "
-        f"one row per source of every subsector, with its total of each gas over {year}. That is the latest "
-        "calendar year in which this sector's co2e_100yr rows cover all twelve months, recorded as "
-        f"`climatetrace:summary_year`. The vector tiles [`{sector}.pmtiles`]({https(f'{sector}/{sector}.pmtiles')}) "
-        "are drawn from it (layer `sources`). A source Climate TRACE publishes without coordinates has a NULL "
-        "`geometry` and is in neither the tiles nor a bounding-box query; count them with "
-        "`SELECT count(*) FILTER (WHERE geometry IS NULL) FROM read_parquet('...-sources.parquet')`.",
+        f"[`{sector}-sources.parquet`]({https(f'{sector}/{sector}-sources.parquet')}) has one row per source of "
+        f"every subsector with its total of each gas over {year}, the latest calendar year in which this "
+        "sector's co2e_100yr rows cover all twelve months (`climatetrace:summary_year`). The vector tiles "
+        f"[`{sector}.pmtiles`]({https(f'{sector}/{sector}.pmtiles')}) (layer `sources`) draw its rows that have "
+        "a location. Sources without coordinates, by subsector:",
         "",
-        "## Units, gases and confidence",
+        *unlocated_query(sector),
         "",
-        f"- `emissions_quantity` is in metric tonnes of the gas named in `gas`: {GAS_LIST}.",
-        "- `co2e_100yr` and `co2e_20yr` combine CO2, CH4 and N2O as CO2-equivalents with the IPCC Sixth "
-        "Assessment Report (AR6) global warming potentials over 100 and 20 years. Their unit is tonnes of "
-        "CO2-equivalent. Do not add them to the single-gas rows: that counts the same emissions twice.",
-        "- Each source has one row per time step per gas. Most subsectors report months; "
-        "`temporal_granularity` says which, and `start_time` and `end_time` bound the step (UTC).",
-        "- A zero means the gas is not emitted; NULL means Climate TRACE has no estimate yet. A negative value is "
-        "a net removal (for example forest regrowth).",
-        "- `confidence_*` columns are Climate TRACE's qualitative confidence in each value: very high, high, "
-        "medium, low or very low. They come from the `_confidence` CSV of each subsector, joined on "
-        "`source_id`, `start_time` and `gas`. `confidence_emissions_quantity` grades `emissions_quantity`.",
-        "- Climate TRACE publishes no numeric uncertainty (no error bars or ranges) in these files. "
-        + (("Where a subsector documents how it treats uncertainty, it does so in an other field: "
-            + "; ".join(unc) + ".") if unc else
-           "No subsector of this sector has an other field about uncertainty."),
-        "- `activity`, `capacity` and `emissions_factor` carry their own unit columns. `emissions_factor` differs "
-        "by gas.",
-        "- `other1` to `other10` hold extra fields whose meaning changes by subsector; `other1_def` to "
-        "`other10_def` name them, and `climatetrace:other_fields` on each item lists the names.",
+        "## Fields that differ by subsector",
         "",
-        "## Licence and what was removed",
+        "The columns are the same in every sector ([column reference](../README.md#columns)); what `source_type`, "
+        "`activity`, `capacity`, `emissions_factor` and `other1` to `other10` hold differs by subsector. From the "
+        "data schema:",
         "",
-        f"Climate TRACE data is under [CC BY 4.0]({cd.CC_BY}), with exceptions listed in the [terms]({cd.TERMS}) "
-        "and in the data guide (`about-the-data` asset). This mirror applies them as follows:",
+        *field_notes(facts, state),
         "",
-        "- `iso3_country` is dropped. Climate TRACE takes its country codes, names and boundaries from GADM 4.1, "
-        f"and the [GADM licence]({cd.GADM_LICENSE}) does not allow redistribution. `ne_adm0_a3` and "
-        f"`ne_country` give the [Natural Earth]({cd.NATURAL_EARTH}) country (public domain) of each source point "
-        "instead.",
-        "- `source_name` is NULL for sources aggregated to a GADM area (`geometry_ref` starting with `gadm_`), "
-        "because those names are GADM region names. `geometry_ref` itself is kept: it is the join key to "
-        "Climate TRACE's own geometries download.",
-        "- The `_ownership` CSV files are not mirrored. They hold Global Energy Monitor ownership data, which the "
-        "terms exclude from CC BY 4.0.",
-        "- The `_country_emissions` CSV files are not mirrored. They are keyed by the GADM country code, and "
-        "several are reproduced from EDGAR, FAOSTAT or CEDS.",
+        "Units, gases, the confidence levels and what Climate TRACE says about uncertainty are the same for every "
+        "sector: see the [catalog README](../README.md#units-confidence-and-uncertainty). "
+        + (("In this sector, uncertainty appears in an other field: " + "; ".join(unc) + ".")
+           if unc else "No subsector of this sector has an other field about uncertainty."),
+        "",
+        "## Licence",
+        "",
+        f"[CC BY 4.0]({cd.CC_BY}) under the Climate TRACE [terms]({cd.TERMS}), with the fields every sector "
+        "drops for licence reasons listed in the [catalog README](../README.md#licence-and-what-was-removed)."
+        + (f" In this sector that includes the GADM region names of {', '.join(f'`{s}`' for s in gadm_subs)}, "
+           "whose `source_name` is NULL." if gadm_subs else ""),
     ]
     if lic_extra:
-        lines.append("- Climate TRACE reproduces some source-level estimates in this sector directly from "
-                     "third parties, whose own terms allow redistribution with attribution. The collection "
-                     "`license` is therefore `other`, with a license link for each:")
-        lines += [f"  - [{t}]({h})" for t, h in lic_extra]
+        lines.append("")
+        lines.append("Climate TRACE reproduces some source-level estimates in this sector from third parties, "
+                     "whose own terms allow redistribution with attribution, so the collection `license` is "
+                     "`other` with a link for each:")
+        lines.append("")
+        lines += [f"- [{t}]({h})" for t, h in lic_extra]
     lines += [
-        "",
-        "Attribute Climate TRACE when you use the data, and say that this copy was converted:",
         "",
         f"> {cd.citation(version)}. Converted to GeoParquet by Portolan Mirrors ({cd.HOSTING}).",
         "",
         "## Quick start",
         "",
-        f"The ten biggest emitters of {year} in this sector, from the sources file (DuckDB):",
+        f"The ten biggest emitters of {year} in this sector (DuckDB):",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs;",
@@ -169,8 +224,8 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
         "LIMIT 10;",
         "```",
         "",
-        f"Yearly totals by gas for {sub}, for the sources in the United States, with the number of months each "
-        "year covers (the last year of a release is partial):",
+        f"Yearly totals by gas for {sub} in the United States, with the months each year covers (a release's "
+        "last year may be partial; fewer than 12 months means incomplete coverage):",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs;",
@@ -184,8 +239,8 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
         "",
         "## Styles",
         "",
-        "Each style draws the vector tiles as circles. The data browser derives a legend only from fill layers, "
-        "so these styles show no legend; the classes are in each style's description.",
+        "Circles over the vector tiles; the browser shows no legend for circle layers, so the classes are in "
+        "each description.",
         "",
         "| Style | What it shows |",
         "|---|---|",
@@ -195,28 +250,13 @@ def sector_readme(sector: str, facts: dict, state: dict, specs: list[dict]) -> s
                      f" | {spec['description']} |")
     lines += [
         "",
-        "## Columns of the subsector files",
-        "",
-        table(schema.EMISSIONS_COLUMNS),
-        "",
-        f"## Columns of {sector}-sources.parquet",
-        "",
-        table(schema.SOURCES_COLUMNS),
-        "",
         "## Provenance",
         "",
-        f"Converted from the Climate TRACE {version} sector packages `{ct.SECTORS[sector]}.zip`, one per gas, at "
+        f"Converted from `{ct.SECTORS[sector]}.zip` of release {version}, one package per gas at "
         f"`{ct.BASE_URL}/{version}/sector_packages/<gas>/{ct.SECTORS[sector]}.zip` (the `source-*` assets, with "
-        "size and checksum). For each subsector, the emissions-sources CSV of each gas is joined to its "
-        "confidence CSV, the five gases are stacked, the excluded fields are dropped, a point geometry is built "
-        "from `lon` and `lat`, the Natural Earth country is attached, and the rows are ordered along a Hilbert "
-        "curve, then by `source_id` and `start_time`. Each row group holds one stretch of the curve as one block "
-        "per gas, so a bounding-box filter skips the row groups elsewhere. No value is changed. The build is "
-        f"[`tools/build.py`]({cd.REPO}/blob/main/tools/build.py); "
-        f"[README]({cd.REPO}#how-this-mirror-stays-current) explains the weekly sync.",
-        "",
-        f"Climate TRACE's methodology documents per subsector are in [methodology-documents]({cd.METHODOLOGY}). "
-        f"Earlier releases are archived by Climate TRACE on [Zenodo]({cd.ZENODO}).",
+        "size and checksum). No value is changed; the conversion is described in the "
+        f"[catalog README](../README.md#provenance) and done by [`tools/build.py`]({cd.REPO}/blob/main/tools/build.py). "
+        f"Methodology per subsector: [Climate TRACE methodology documents]({cd.METHODOLOGY}).",
         "",
     ]
     return "\n".join(lines)
@@ -228,35 +268,30 @@ def sector_agents(sector: str, facts: dict, state: dict) -> str:
     name = cd.SECTOR_TEXT[sector][0]
     sub = largest_subsector(facts)
     subs = sorted(facts["subsectors"])
-    gadm_subs = [s for s in subs if facts["subsectors"][s].get("geometry_ref_kinds", {}).get("gadm")]
+    kinds = {s: facts["subsectors"][s].get("geometry_ref_kinds", {}) for s in subs}
+    gadm_subs = [s for s in subs if kinds[s].get("gadm")]
+    city_subs = [s for s in subs if kinds[s].get("ghs-fua")]
+    point_subs = [s for s in subs if kinds[s].get("none") or kinds[s].get("other")]
+    defs = schema_fields(state)
     lines = [
         f"# {name} (Climate TRACE {version}): agent guide",
         "",
-        "Every claim here is quoted from Climate TRACE's data guide (the `about-the-data` asset) or measured from "
-        "the data with the query beside it. Read the [README](./README.md) for the column table and the licence "
-        "notes.",
+        "Claims here are quoted from Climate TRACE's data guide and data schema (the `about-the-data` and "
+        "`data-schema` assets) or checked by the query beside them. The traps every sector shares (filter on "
+        "`gas`, no `iso3_country`, negative and NULL values) are in the [catalog AGENTS.md](../AGENTS.md).",
         "",
         "## Files",
         "",
-        f"- Subsector files, one per item: `{cd.PUBLIC_BASE}/{sector}/<subsector>/<subsector>.parquet`, "
-        f"subsectors {', '.join(f'`{s}`' for s in subs)}. All share one schema (`table:columns` on the "
-        "collection), so a list of them reads as one table.",
-        f"- `{cd.PUBLIC_BASE}/{sector}/{sector}-sources.parquet`: one row per `source_id`, with totals for "
-        f"`summary_year` ({year} in this release).",
-        "- `items.parquet`: the items as stac-geoparquet, with each file's href, size and row count.",
-        f"- S3 (no credentials): `{cd.S3_BASE}/{sector}/...` with `SET s3_region = 'us-west-2'` and "
-        "`SET s3_url_style = 'path'` in DuckDB.",
-        "",
-        "## The table is long: filter on gas",
-        "",
-        f"Each source has one row per time step for each of {GAS_LIST}. `co2e_100yr` and `co2e_20yr` already "
-        "include the three single gases. Always filter `gas` before `sum(emissions_quantity)`; summing every row "
-        "adds tonnes of different gases to tonnes of CO2-equivalent and counts every tonne of CO2 three times.",
+        f"- `{cd.PUBLIC_BASE}/{sector}/<subsector>/<subsector>.parquet` for "
+        f"{', '.join(f'`{s}`' for s in subs)}. One schema across them, so a list reads as one table.",
+        f"- `{cd.PUBLIC_BASE}/{sector}/{sector}-sources.parquet`: one row per `source_id`, totals for "
+        f"`summary_year` ({year} here).",
+        f"- `{cd.PUBLIC_BASE}/{sector}/items.parquet`: the items as stac-geoparquet.",
         "",
         "<!-- claim: SELECT source_id, start_time, count(*) FROM read_parquet('"
         + https(f"{sector}/{sub}/{sub}.parquet")
         + "') GROUP BY ALL HAVING count(*) <> count(DISTINCT gas) LIMIT 5 -->",
-        "The key of a row is `(source_id, start_time, gas)`:",
+        f"Rows per gas and the time span of `{sub}`; the key is `(source_id, start_time, gas)`:",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs;",
@@ -265,47 +300,48 @@ def sector_agents(sector: str, facts: dict, state: dict) -> str:
         "GROUP BY gas ORDER BY gas;",
         "```",
         "",
-        "## Joins",
+        "## How each subsector locates its sources",
         "",
-        "- Subsector file to sources file: `source_id`.",
-        "- Item to file: the item id is the subsector name, and `subsector` holds it in both files.",
-        "- `geometry_ref` = `ghs-fua_<id>` joins to the [city-boundaries](../city-boundaries/AGENTS.md) "
-        "collection for the urban-area polygon. `gadm_<GID>` names a GADM 4.1 area whose polygon this mirror "
-        "does not carry (GADM licence); `geometry` holds its centroid.",
-        "",
-        "```sql",
-        "INSTALL httpfs; LOAD httpfs;",
-        "SELECT s.subsector, count(*) AS sources, round(sum(s.co2e_100yr)) AS t_co2e_100yr",
-        f"FROM read_parquet('{https(f'{sector}/{sector}-sources.parquet')}') s",
-        "GROUP BY 1 ORDER BY 3 DESC NULLS LAST;",
-        "```",
-        "",
-        "## Quirks",
-        "",
-        "- Geometry is a point, OGC:CRS84. For an aggregated source (a district, an urban area) it is the "
-        "centroid of the area, per the data guide.",
-        "- Country: use `ne_adm0_a3` (Natural Earth, derived by this mirror). Climate TRACE's `iso3_country` is "
-        "not in these files. A source in the open sea has no country.",
     ]
+    if point_subs:
+        lines.append(f"- Points of individual sources: {', '.join(f'`{s}`' for s in point_subs)}.")
     if gadm_subs:
-        lines.append(f"- `source_name` is NULL for every source aggregated to a GADM area (subsectors "
-                     f"{', '.join(f'`{s}`' for s in gadm_subs)}): the names are GADM's and are not mirrored. "
-                     "Identify those sources by `source_id` or `geometry_ref`.")
+        lines.append(f"- GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` "
+                     f"NULL because the names are GADM's): {', '.join(f'`{s}`' for s in gadm_subs)}. This mirror "
+                     "has no GADM polygons (GADM licence).")
         lines.append("<!-- claim: SELECT source_id FROM read_parquet('"
                      + https(f"{sector}/{gadm_subs[0]}/{gadm_subs[0]}.parquet")
                      + "') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->")
+    if city_subs:
+        lines.append(f"- Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in "
+                     f"[city-boundaries](../city-boundaries/AGENTS.md): {', '.join(f'`{s}`' for s in city_subs)}.")
     lines += [
-        "- `other1` to `other10` are text; cast them after you check `other<n>_def` for the subsector.",
-        "- `emissions_quantity` can be negative (net removals) and NULL (not yet estimated). The style breaks "
-        "skip both; the biggest-emitter queries sort NULLs last but do not drop negative totals.",
-        "- The sources file sums `summary_year` only. For other years, aggregate the subsector files.",
-        "- A new Climate TRACE release can revise every past month. Compare releases by `version` on the "
-        "collection, not by date.",
+        "- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any "
+        "bounding-box filter. Count them before a spatial analysis:",
+        "",
+        *unlocated_query(sector),
+        "",
+        "## What the subsector-specific fields mean",
+        "",
+        "`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:",
+        "",
+    ]
+    for s in subs:
+        others = others_of(defs.get(s, {}))
+        if others:
+            lines.append(f"- `{s}`: " + "; ".join(
+                f"`{n}` = {nm}" + (f" ({u})" if u and u.upper() != "N/A" else "") for n, nm, u in others) + ".")
+    unc = uncertainty_fields(facts)
+    if unc:
+        lines.append("")
+        lines.append("Uncertainty: Climate TRACE publishes no numeric uncertainty; in this sector it names an "
+                     "uncertainty field: " + "; ".join(unc) + ".")
+    lines += [
         "",
         "## Recipes",
         "",
-        "Monthly co2e_100yr of the ten biggest sources in one subsector, from the sources file and the subsector "
-        "file:",
+        f"Monthly co2e_100yr in {year} of the ten biggest `{sub}` sources, joining the sources file to the "
+        "subsector file on `source_id`:",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs;",
@@ -321,7 +357,7 @@ def sector_agents(sector: str, facts: dict, state: dict) -> str:
         "ORDER BY e.source_id, e.start_time;",
         "```",
         "",
-        "Sources inside a bounding box (here Europe), using the bbox covering column so DuckDB skips row groups:",
+        "Located sources inside a bounding box (Europe), so DuckDB skips row groups by the bbox column:",
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;",
@@ -423,7 +459,36 @@ def city_agents(state: dict) -> str:
     ])
 
 
+COLUMNS_BEGIN, COLUMNS_END = "<!-- columns:begin -->", "<!-- columns:end -->"
+
+
+def root_columns() -> str:
+    return "\n".join([
+        COLUMNS_BEGIN,
+        "",
+        "### Subsector files",
+        "",
+        table(schema.EMISSIONS_COLUMNS),
+        "",
+        "### Sources files (`<sector>-sources.parquet`)",
+        "",
+        table(schema.SOURCES_COLUMNS),
+        "",
+        COLUMNS_END,
+    ])
+
+
+def write_root_columns(catalog: Path) -> None:
+    """The column tables of the otherwise hand-written root README, between
+    its markers, from tools/schema.py."""
+    path = catalog / "README.md"
+    text = path.read_text()
+    a, b = text.index(COLUMNS_BEGIN), text.index(COLUMNS_END) + len(COLUMNS_END)
+    write_text(path, text[:a] + root_columns() + text[b:])
+
+
 def write_docs(catalog: Path, state: dict, specs_by_sector: dict[str, list[dict]]) -> None:
+    write_root_columns(catalog)
     for sector, specs in specs_by_sector.items():
         facts = state["collections"][sector]
         write_text(catalog / sector / "README.md", sector_readme(sector, facts, state, specs))

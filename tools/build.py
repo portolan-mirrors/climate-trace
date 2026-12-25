@@ -477,6 +477,39 @@ def fetch_documents(version: str) -> dict:
         dest = CACHE / "docs" / version / rel.rsplit("/", 1)[1]
         fetch(url, dest, up)
         out[key] = {"url": url, "size": up["size"], "sha256": ct.sha256_file(dest), "etag": up["etag"]}
+        if key == "data-schema":
+            out[key]["fields"] = field_definitions(dest)
+    return out
+
+
+# The per-subsector columns of detailed_data_schema.csv that say what a
+# subsector's fields mean. The docs quote them.
+FIELD_KEYS = ["source_name", "source_type", "activity", "activity_units", "emissions_factor", "capacity",
+              "capacity_units", "capacity_factor", "capacity_factor_units"]
+
+
+def field_definitions(path: Path) -> dict:
+    """Subsector -> what its fields mean, from Climate TRACE's data schema,
+    for the asset definitions published as website downloads (the ones
+    the sector packages hold). other<n> is the field's name in the schema
+    and other<n>_def its unit or code list."""
+    import csv
+
+    out = {}
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            if row.get("Data available through", "").strip() != "Website downloads":
+                continue
+            sub = row["subsector"].strip()
+            entry = out.setdefault(sub, {"assets": [], "fields": {}, "other": []})
+            entry["assets"] += row["2026_asset-definition"].split()
+            if entry["fields"]:
+                continue  # a second asset definition of the subsector: same fields
+            entry["fields"] = {k: " ".join(row[k].split()) for k in FIELD_KEYS if row.get(k, "").strip()}
+            for n in range(1, 11):
+                name = " ".join(row.get(f"other{n}", "").split())
+                if name:
+                    entry["other"].append([f"other{n}", name, " ".join(row.get(f"other{n}_def", "").split())])
     return out
 
 

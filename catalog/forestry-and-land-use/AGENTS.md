@@ -1,20 +1,15 @@
 # Forestry and land use (Climate TRACE v5.10.0): agent guide
 
-Every claim here is quoted from Climate TRACE's data guide (the `about-the-data` asset) or measured from the data with the query beside it. Read the [README](./README.md) for the column table and the licence notes.
+Claims here are quoted from Climate TRACE's data guide and data schema (the `about-the-data` and `data-schema` assets) or checked by the query beside them. The traps every sector shares (filter on `gas`, no `iso3_country`, negative and NULL values) are in the [catalog AGENTS.md](../AGENTS.md).
 
 ## Files
 
-- Subsector files, one per item: `https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/<subsector>/<subsector>.parquet`, subsectors `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `water-reservoirs`, `wetland-fires`. All share one schema (`table:columns` on the collection), so a list of them reads as one table.
-- `https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forestry-and-land-use-sources.parquet`: one row per `source_id`, with totals for `summary_year` (2025 in this release).
-- `items.parquet`: the items as stac-geoparquet, with each file's href, size and row count.
-- S3 (no credentials): `s3://us-west-2.opendata.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/...` with `SET s3_region = 'us-west-2'` and `SET s3_url_style = 'path'` in DuckDB.
-
-## The table is long: filter on gas
-
-Each source has one row per time step for each of `co2e_100yr`, `co2e_20yr`, `co2`, `ch4`, `n2o`. `co2e_100yr` and `co2e_20yr` already include the three single gases. Always filter `gas` before `sum(emissions_quantity)`; summing every row adds tonnes of different gases to tonnes of CO2-equivalent and counts every tonne of CO2 three times.
+- `https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/<subsector>/<subsector>.parquet` for `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `water-reservoirs`, `wetland-fires`. One schema across them, so a list reads as one table.
+- `https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forestry-and-land-use-sources.parquet`: one row per `source_id`, totals for `summary_year` (2025 here).
+- `https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/items.parquet`: the items as stac-geoparquet.
 
 <!-- claim: SELECT source_id, start_time, count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/water-reservoirs/water-reservoirs.parquet') GROUP BY ALL HAVING count(*) <> count(DISTINCT gas) LIMIT 5 -->
-The key of a row is `(source_id, start_time, gas)`:
+Rows per gas and the time span of `water-reservoirs`; the key is `(source_id, start_time, gas)`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -23,33 +18,40 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/fores
 GROUP BY gas ORDER BY gas;
 ```
 
-## Joins
+## How each subsector locates its sources
 
-- Subsector file to sources file: `source_id`.
-- Item to file: the item id is the subsector name, and `subsector` holds it in both files.
-- `geometry_ref` = `ghs-fua_<id>` joins to the [city-boundaries](../city-boundaries/AGENTS.md) collection for the urban-area polygon. `gadm_<GID>` names a GADM 4.1 area whose polygon this mirror does not carry (GADM licence); `geometry` holds its centroid.
+- Points of individual sources: `water-reservoirs`.
+- GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` NULL because the names are GADM's): `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `wetland-fires`. This mirror has no GADM polygons (GADM licence).
+<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forest-land-clearing/forest-land-clearing.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
+- Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in [city-boundaries](../city-boundaries/AGENTS.md): `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `wetland-fires`.
+- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT s.subsector, count(*) AS sources, round(sum(s.co2e_100yr)) AS t_co2e_100yr
-FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forestry-and-land-use-sources.parquet') s
-GROUP BY 1 ORDER BY 3 DESC NULLS LAST;
+SELECT subsector, count(*) AS sources, count(*) FILTER (WHERE geometry IS NULL) AS without_location
+FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forestry-and-land-use-sources.parquet')
+GROUP BY 1 ORDER BY 1;
 ```
 
-## Quirks
+## What the subsector-specific fields mean
 
-- Geometry is a point, OGC:CRS84. For an aggregated source (a district, an urban area) it is the centroid of the area, per the data guide.
-- Country: use `ne_adm0_a3` (Natural Earth, derived by this mirror). Climate TRACE's `iso3_country` is not in these files. A source in the open sea has no country.
-- `source_name` is NULL for every source aggregated to a GADM area (subsectors `forest-land-clearing`, `forest-land-degradation`, `forest-land-fires`, `net-forest-land`, `net-shrubgrass`, `net-soil-organic-carbon`, `net-wetland`, `removals`, `shrubgrass-fires`, `wetland-fires`): the names are GADM's and are not mirrored. Identify those sources by `source_id` or `geometry_ref`.
-<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/forestry-and-land-use/forest-land-clearing/forest-land-clearing.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
-- `other1` to `other10` are text; cast them after you check `other<n>_def` for the subsector.
-- `emissions_quantity` can be negative (net removals) and NULL (not yet estimated). The style breaks skip both; the biggest-emitter queries sort NULLs last but do not drop negative totals.
-- The sources file sums `summary_year` only. For other years, aggregate the subsector files.
-- A new Climate TRACE release can revise every past month. Compare releases by `version` on the collection, not by date.
+`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+
+- `forest-land-clearing`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `forest-land-degradation`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `forest-land-fires`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `net-forest-land`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `net-shrubgrass`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `net-soil-organic-carbon`: `other1` = Percentage of the area tilled; `other2` = Percentage of the area not tilled.
+- `net-wetland`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `removals`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `shrubgrass-fires`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
+- `water-reservoirs`: `other1` = IPCC Reservoir Category (either ‘FLRF’ or ‘LCFL’); `other2` = Climate Zone; `other3` = satellite data quality (‘low’,’medium’,’high’); `other4` = All_reservoir_uses_Hydrolakes (reservoir_use); `other5` = Commissioning_year (YYYY); `other6` = Trophic_status (‘oligotrophic’,’eutrophic’,’mesotrophic’); `other7` = ice_covered (‘yes’,’no’); `other8` = decommissioning_year (YYYY).
+- `wetland-fires`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other8` = FUA_Area (square_km); `other9` = FUA_population_2015.
 
 ## Recipes
 
-Monthly co2e_100yr of the ten biggest sources in one subsector, from the sources file and the subsector file:
+Monthly co2e_100yr in 2025 of the ten biggest `water-reservoirs` sources, joining the sources file to the subsector file on `source_id`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -65,7 +67,7 @@ WHERE e.gas = 'co2e_100yr' AND year(e.start_time) = 2025
 ORDER BY e.source_id, e.start_time;
 ```
 
-Sources inside a bounding box (here Europe), using the bbox covering column so DuckDB skips row groups:
+Located sources inside a bounding box (Europe), so DuckDB skips row groups by the bbox column:
 
 ```sql
 INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;

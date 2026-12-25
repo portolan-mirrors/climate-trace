@@ -1,20 +1,15 @@
 # Buildings (Climate TRACE v5.10.0): agent guide
 
-Every claim here is quoted from Climate TRACE's data guide (the `about-the-data` asset) or measured from the data with the query beside it. Read the [README](./README.md) for the column table and the licence notes.
+Claims here are quoted from Climate TRACE's data guide and data schema (the `about-the-data` and `data-schema` assets) or checked by the query beside them. The traps every sector shares (filter on `gas`, no `iso3_country`, negative and NULL values) are in the [catalog AGENTS.md](../AGENTS.md).
 
 ## Files
 
-- Subsector files, one per item: `https://data.source.coop/portolan-mirrors/climate-trace/buildings/<subsector>/<subsector>.parquet`, subsectors `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`. All share one schema (`table:columns` on the collection), so a list of them reads as one table.
-- `https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings-sources.parquet`: one row per `source_id`, with totals for `summary_year` (2025 in this release).
-- `items.parquet`: the items as stac-geoparquet, with each file's href, size and row count.
-- S3 (no credentials): `s3://us-west-2.opendata.source.coop/portolan-mirrors/climate-trace/buildings/...` with `SET s3_region = 'us-west-2'` and `SET s3_url_style = 'path'` in DuckDB.
-
-## The table is long: filter on gas
-
-Each source has one row per time step for each of `co2e_100yr`, `co2e_20yr`, `co2`, `ch4`, `n2o`. `co2e_100yr` and `co2e_20yr` already include the three single gases. Always filter `gas` before `sum(emissions_quantity)`; summing every row adds tonnes of different gases to tonnes of CO2-equivalent and counts every tonne of CO2 three times.
+- `https://data.source.coop/portolan-mirrors/climate-trace/buildings/<subsector>/<subsector>.parquet` for `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`. One schema across them, so a list reads as one table.
+- `https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings-sources.parquet`: one row per `source_id`, totals for `summary_year` (2025 here).
+- `https://data.source.coop/portolan-mirrors/climate-trace/buildings/items.parquet`: the items as stac-geoparquet.
 
 <!-- claim: SELECT source_id, start_time, count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/residential-onsite-fuel-usage/residential-onsite-fuel-usage.parquet') GROUP BY ALL HAVING count(*) <> count(DISTINCT gas) LIMIT 5 -->
-The key of a row is `(source_id, start_time, gas)`:
+Rows per gas and the time span of `residential-onsite-fuel-usage`; the key is `(source_id, start_time, gas)`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -23,33 +18,30 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/build
 GROUP BY gas ORDER BY gas;
 ```
 
-## Joins
+## How each subsector locates its sources
 
-- Subsector file to sources file: `source_id`.
-- Item to file: the item id is the subsector name, and `subsector` holds it in both files.
-- `geometry_ref` = `ghs-fua_<id>` joins to the [city-boundaries](../city-boundaries/AGENTS.md) collection for the urban-area polygon. `gadm_<GID>` names a GADM 4.1 area whose polygon this mirror does not carry (GADM licence); `geometry` holds its centroid.
+- GADM 4.1 areas (`geometry_ref` = `gadm_<GID>`, `geometry` the centroid, `source_name` NULL because the names are GADM's): `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`. This mirror has no GADM polygons (GADM licence).
+<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/non-residential-onsite-fuel-usage/non-residential-onsite-fuel-usage.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
+- Urban areas (`geometry_ref` = `ghs-fua_<id>`), whose polygons are in [city-boundaries](../city-boundaries/AGENTS.md): `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`.
+- Some sources have no coordinates: NULL `geometry` and `bbox`, absent from the tiles and from any bounding-box filter. Count them before a spatial analysis:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT s.subsector, count(*) AS sources, round(sum(s.co2e_100yr)) AS t_co2e_100yr
-FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings-sources.parquet') s
-GROUP BY 1 ORDER BY 3 DESC NULLS LAST;
+SELECT subsector, count(*) AS sources, count(*) FILTER (WHERE geometry IS NULL) AS without_location
+FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/buildings-sources.parquet')
+GROUP BY 1 ORDER BY 1;
 ```
 
-## Quirks
+## What the subsector-specific fields mean
 
-- Geometry is a point, OGC:CRS84. For an aggregated source (a district, an urban area) it is the centroid of the area, per the data guide.
-- Country: use `ne_adm0_a3` (Natural Earth, derived by this mirror). Climate TRACE's `iso3_country` is not in these files. A source in the open sea has no country.
-- `source_name` is NULL for every source aggregated to a GADM area (subsectors `non-residential-onsite-fuel-usage`, `residential-onsite-fuel-usage`): the names are GADM's and are not mirrored. Identify those sources by `source_id` or `geometry_ref`.
-<!-- claim: SELECT source_id FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/buildings/non-residential-onsite-fuel-usage/non-residential-onsite-fuel-usage.parquet') WHERE geometry_ref LIKE 'gadm%' AND source_name IS NOT NULL LIMIT 5 -->
-- `other1` to `other10` are text; cast them after you check `other<n>_def` for the subsector.
-- `emissions_quantity` can be negative (net removals) and NULL (not yet estimated). The style breaks skip both; the biggest-emitter queries sort NULLs last but do not drop negative totals.
-- The sources file sums `summary_year` only. For other years, aggregate the subsector files.
-- A new Climate TRACE release can revise every past month. Compare releases by `version` on the collection, not by date.
+`other1` to `other10` are text; the data schema names each one per subsector. Cast after checking:
+
+- `non-residential-onsite-fuel-usage`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other4` = Biomass_CO2_emission_factor (Tonnes of CO2 per MJ); `other5` = Biomass_CH4_emission_factor (Tonnes of CH4 per MJ); `other6` = Biomass_N2O_emission_factor (Tonnes of N2O per MJ); `other7` = Biomass CO2 emissions (Tonnes of CO2); `other8` = Biomass CH4 emissions (Tonnes of CH4); `other9` = Biomass N2O emissions (Tonnes of N2O); `other10` = FUA_Area (square_km).
+- `residential-onsite-fuel-usage`: `other1` = Id: level 1 GADM; `other2` = Id: level 2 GADM; `other3` = Aggregation_type; `other4` = Biomass_CO2_emission_factor (Tonnes of CO2 per MJ); `other5` = Biomass_CH4_emission_factor (Tonnes of CH4 per MJ); `other6` = Biomass_N2O_emission_factor (Tonnes of N2O per MJ); `other7` = Biomass CO2 emissions (Tonnes of CO2); `other8` = Biomass CH4 emissions (Tonnes of CH4); `other9` = Biomass N2O emissions (Tonnes of N2O); `other10` = FUA_Area (square_km).
 
 ## Recipes
 
-Monthly co2e_100yr of the ten biggest sources in one subsector, from the sources file and the subsector file:
+Monthly co2e_100yr in 2025 of the ten biggest `residential-onsite-fuel-usage` sources, joining the sources file to the subsector file on `source_id`:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -65,7 +57,7 @@ WHERE e.gas = 'co2e_100yr' AND year(e.start_time) = 2025
 ORDER BY e.source_id, e.start_time;
 ```
 
-Sources inside a bounding box (here Europe), using the bbox covering column so DuckDB skips row groups:
+Located sources inside a bounding box (Europe), so DuckDB skips row groups by the bbox column:
 
 ```sql
 INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;
