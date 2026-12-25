@@ -21,17 +21,20 @@ import ct
 FALLBACK = "#bdbdbd"
 
 # One sequential ramp per sector, so sibling collections do not look alike.
-# Six colours: below the first break, then one per break.
+# Six colours: below the first break, then one per break. Each is the upper
+# six of the ColorBrewer nine-class ramp: the three lightest are near-white,
+# and on the light grey basemap the smallest sources (most of every map)
+# vanished in them.
 RAMPS = {
-    "power": ["#fff5eb", "#fdd0a2", "#fd8d3c", "#e6550d", "#a63603", "#5c1d02"],
-    "manufacturing": ["#f7fcfd", "#bfd3e6", "#8c96c6", "#8c6bb1", "#88419d", "#4d004b"],
-    "fossil-fuel-operations": ["#ffffcc", "#fed976", "#fd8d3c", "#e31a1c", "#bd0026", "#67000d"],
-    "mineral-extraction": ["#f7f4f9", "#d4b9da", "#c994c7", "#df65b0", "#ce1256", "#67001f"],
-    "transportation": ["#f7fbff", "#c6dbef", "#6baed6", "#2171b5", "#08519c", "#08306b"],
-    "buildings": ["#fff7f3", "#fcc5c0", "#f768a1", "#dd3497", "#ae017e", "#49006a"],
-    "waste": ["#ffffe5", "#d9f0a3", "#addd8e", "#41ab5d", "#006837", "#004529"],
-    "agriculture": ["#ffffd4", "#fee391", "#fec44f", "#ec7014", "#cc4c02", "#662506"],
-    "forestry-and-land-use": ["#f7fcf5", "#c7e9c0", "#74c476", "#31a354", "#006d2c", "#00441b"],
+    "power": ["#fdae6b", "#fd8d3c", "#f16913", "#d94801", "#a63603", "#7f2704"],
+    "manufacturing": ["#9ebcda", "#8c96c6", "#8c6bb1", "#88419d", "#810f7c", "#4d004b"],
+    "fossil-fuel-operations": ["#feb24c", "#fd8d3c", "#fc4e2a", "#e31a1c", "#bd0026", "#800026"],
+    "mineral-extraction": ["#c994c7", "#df65b0", "#e7298a", "#ce1256", "#980043", "#67001f"],
+    "transportation": ["#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b"],
+    "buildings": ["#fa9fb5", "#f768a1", "#dd3497", "#ae017e", "#7a0177", "#49006a"],
+    "waste": ["#addd8e", "#78c679", "#41ab5d", "#238443", "#006837", "#004529"],
+    "agriculture": ["#fec44f", "#fe9929", "#ec7014", "#cc4c02", "#993404", "#662506"],
+    "forestry-and-land-use": ["#a1d99b", "#74c476", "#41ab5d", "#238b45", "#006d2c", "#00441b"],
 }
 
 CONFIDENCE_COLOURS = {"very high": "#1a9850", "high": "#91cf60", "medium": "#fee08b", "low": "#fc8d59",

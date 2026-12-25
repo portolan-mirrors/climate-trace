@@ -468,8 +468,8 @@
       ],
       "title": "Power: Climate TRACE emissions by source in the default style",
       "description": "Rendered over a basemap by tools/thumbnail.sh.",
-      "file:size": 411968,
-      "file:checksum": "12207dad4560c15f28faf446f958014b1c8b46b8effd6c4ecfb999a021db66d0e103"
+      "file:size": 411885,
+      "file:checksum": "122040c742edef093051f60934f440a80fd962ab9d725c5d885e60d000f14dbbb7b6"
     },
     "style-co2e-100yr": {
       "href": "./styles/co2e-100yr.json",
@@ -481,7 +481,7 @@
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
       "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2970,
-      "file:checksum": "12206b88b12c28d6269636a70e7f47e3e08e057db03d31a408185f05c52a2514e854"
+      "file:checksum": "1220dea9842b1c691bdcde96ae3458f6e08f25421d1b47a162cdd8dc983b30cb7306"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -492,7 +492,7 @@
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
       "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2962,
-      "file:checksum": "122091e8b908be67b7b61bed5000ba6f68689585b331f552d8a59f8671a3b65ae6ab"
+      "file:checksum": "12200cdd071dbad9a7e5e47cb2caf944c9209bc421cfc6fe2d2fbac2606d8320c9be"
     },
     "style-co2": {
       "href": "./styles/co2.json",
@@ -503,7 +503,7 @@
       "title": "Sources by 2025 Carbon dioxide (CO2) emissions",
       "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 200 kt, 1 Mt, 2 Mt, 5 Mt, 10 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2902,
-      "file:checksum": "1220a49fa3e2385e29d1abf374c8bf30e9a406fda2edce49f78273a38b6ba5e2b073"
+      "file:checksum": "12206e9daf6f951a48f1d84b0663f06a52e6d5da065114d973e663eca2988380cb11"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",

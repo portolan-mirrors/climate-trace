@@ -470,8 +470,8 @@
       ],
       "title": "Waste: Climate TRACE emissions by source in the default style",
       "description": "Rendered over a basemap by tools/thumbnail.sh.",
-      "file:size": 481514,
-      "file:checksum": "1220dadb58b4323b783aa583da29b9403510ab7d6b0e9c3338556fa316f107f98f9b"
+      "file:size": 480398,
+      "file:checksum": "1220d456adee756297f507bd339591524bbcdbc3e87b51b258a459868f7c49a79546"
     },
     "style-co2e-100yr": {
       "href": "./styles/co2e-100yr.json",
@@ -483,7 +483,7 @@
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
       "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 500 t, 2 kt, 10 kt, 20 kt, 100 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2960,
-      "file:checksum": "1220f89c640f84fc76849cfd90b741de6ccb239b7d5219cba4bbb5c3d38c6fafc4f6"
+      "file:checksum": "122028e9d4854549d7b7ac5eddaeabec6385b4a8b8d5961e6fb3f35dc2176697953b"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -494,7 +494,7 @@
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
       "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 500 t, 2 kt, 20 kt, 100 kt, 500 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2954,
-      "file:checksum": "122073d3f2aa608cb3a82519e590e91337dc54cd18c5a0d372935b1092815a18de6b"
+      "file:checksum": "122065496a3ccfe0c2084fe7dc1ec3e3a2b898bf286697bada33decb796b1e5eb967"
     },
     "style-ch4": {
       "href": "./styles/ch4.json",
@@ -505,7 +505,7 @@
       "title": "Sources by 2025 Methane (CH4) emissions",
       "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 2 t, 20 t, 100 t, 1 kt, 5 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2871,
-      "file:checksum": "1220f3c2288ca2fa2e9d2763f09181667ed5c45eb2126c3121a9c10cf0ab5832b9e7"
+      "file:checksum": "12203dfc9b151cbbd954a336c441b30097d4e0ddc88f5e52552e6a3ca1fb3d8adb77"
     },
     "style-n2o": {
       "href": "./styles/n2o.json",
@@ -516,7 +516,7 @@
       "title": "Sources by 2025 Nitrous oxide (N2O) emissions",
       "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 1 t, 2 t, 10 t, 50 t, 200 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2871,
-      "file:checksum": "1220ff72d48c6194fd15b9acd73fefc5354f394b39be336dc54e4811df7805cf9786"
+      "file:checksum": "122071377e56ba140667e60fdf38f63650a68433093584b508d740070da4d6102dab"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",

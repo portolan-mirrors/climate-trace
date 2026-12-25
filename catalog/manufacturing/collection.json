@@ -480,8 +480,8 @@
       ],
       "title": "Manufacturing: Climate TRACE emissions by source in the default style",
       "description": "Rendered over a basemap by tools/thumbnail.sh.",
-      "file:size": 397885,
-      "file:checksum": "1220f3faeba64cac2cdba440f0dc4243ea809e60db2f6a86f78f827e3b98bc40ea07"
+      "file:size": 397586,
+      "file:checksum": "122031f9b4109a44ff0857cbdaa13c27932cf69f85490f485731cf9cceb8d4b58f12"
     },
     "style-co2e-100yr": {
       "href": "./styles/co2e-100yr.json",
@@ -493,7 +493,7 @@
       "title": "Sources by 2025 CO2-equivalent, 100-year GWP (AR6) emissions",
       "description": "Each source coloured by its 2025 total of co2e_100yr (t CO2e), light to dark at 2 kt, 20 kt, 200 kt, 1 Mt, 5 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_100yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2972,
-      "file:checksum": "1220a4a96dce2a05fb7a38ed8e94c6b819cc64fc2e56c199eb2b715d6bdb7dbb0746"
+      "file:checksum": "1220d650f76e8b7e41f714ee5cab94dc02df575ae0cd75d6e0d1b05046616bc7c864"
     },
     "style-co2e-20yr": {
       "href": "./styles/co2e-20yr.json",
@@ -504,7 +504,7 @@
       "title": "Sources by 2025 CO2-equivalent, 20-year GWP (AR6) emissions",
       "description": "Each source coloured by its 2025 total of co2e_20yr (t CO2e), light to dark at 2 kt, 20 kt, 200 kt, 1 Mt, 5 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2e_20yr row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2964,
-      "file:checksum": "12200a7d0eadb50a62e919aa878290b640b4294078622a3831428a0b21fd3d85c8a8"
+      "file:checksum": "122009884febf901feed7cfd3ed180e15d947ccab9ef452c8c001176b73ae78634e4"
     },
     "style-co2": {
       "href": "./styles/co2.json",
@@ -515,7 +515,7 @@
       "title": "Sources by 2025 Carbon dioxide (CO2) emissions",
       "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 2 kt, 20 kt, 200 kt, 1 Mt, 5 Mt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2904,
-      "file:checksum": "12202a8ec30e33d92ce04ef56ad4209a8133985ef9c05318bec64fc2c99a6e5a35a7"
+      "file:checksum": "1220285f05f8b5ea197c786ed3abf19474c50fe618fabdc72f4b0155ba4526db59aa"
     },
     "style-ch4": {
       "href": "./styles/ch4.json",
@@ -526,7 +526,7 @@
       "title": "Sources by 2025 Methane (CH4) emissions",
       "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 0.1 t, 1 t, 2 t, 10 t, 1 kt (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2873,
-      "file:checksum": "122043368c84a23b1d2cd2add7d2a438f45ad647d58f40e0b2836056726862f48c43"
+      "file:checksum": "122043d8a63b7af3d0bf56bb9bc79f621c5d5ad4f38d78e313844dfa23fa54a607df"
     },
     "style-n2o": {
       "href": "./styles/n2o.json",
@@ -537,7 +537,7 @@
       "title": "Sources by 2025 Nitrous oxide (N2O) emissions",
       "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 0.02 t, 0.2 t, 2 t, 10 t (the 50th, 75th, 90th, 97th and 99.5th percentiles of the sector's positive totals, rounded down to 1, 2 or 5 times a power of ten, duplicates dropped). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger.",
       "file:size": 2838,
-      "file:checksum": "1220ea7f5ad1cac78278f6b35f012bfb9962b24e69a39618b9b63ed41f6dece9dcb6"
+      "file:checksum": "1220ebc7b259abe760dfa590c60de1330da33a3c805c37c716a1a193da7645288ac6"
     },
     "style-confidence": {
       "href": "./styles/confidence.json",
