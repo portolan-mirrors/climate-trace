@@ -117,6 +117,17 @@ with tempfile.TemporaryDirectory() as tmp:
     except SystemExit as exc:
         check("symlink" in str(exc), f"symlink refusal names the cause, got {exc}")
 
+    # A symlinked publish_dir is refused too.
+    (root / "catalog/roads/link.txt").unlink()
+    (root / "elsewhere").mkdir()
+    write(root / "elsewhere/private.json")
+    (root / "linked").symlink_to(root / "elsewhere")
+    try:
+        collect_uploads(dict(config, publish_dir="linked"), root)
+        check(False, "a symlinked publish_dir was accepted")
+    except SystemExit as exc:
+        check("symlink" in str(exc), f"publish_dir refusal names the cause, got {exc}")
+
 # --- retries look through wrapped botocore errors ------------------------
 class _ClientError(Exception):
     def __init__(self, status):

@@ -276,7 +276,8 @@ def load_countries(con, cache: Path) -> None:
         # cache empty each download, and the atomic rename keeps one whole copy.
         fd, name = tempfile.mkstemp(prefix=dest.name + ".", suffix=".tmp", dir=cache)
         try:
-            with urllib.request.urlopen(NATURAL_EARTH_URL, timeout=300) as resp, os.fdopen(fd, "wb") as out:
+            # fdopen first, so the descriptor is closed whatever fails next.
+            with os.fdopen(fd, "wb") as out, urllib.request.urlopen(NATURAL_EARTH_URL, timeout=300) as resp:
                 out.write(resp.read())
             os.replace(name, dest)
         except BaseException:

@@ -50,9 +50,11 @@ jobs:
           role-to-assume: arn:aws:iam::939788573396:role/source-coop-portolan-mirrors
           role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
           aws-region: us-west-2
-      # items.parquet first: the collection JSON records its checksum, and
-      # the --tracked preflight checks that the bucket already holds it.
+      # One strict preflight over everything this run publishes, before any
+      # upload. Then items.parquet first: the collection JSON records its
+      # checksum, and the --tracked preflight checks that the bucket holds it.
       - name: Publish items.parquet, then the tracked catalog files
         run: |
+          python3 tools/publish.py --tracked --also '*/items.parquet' --preflight-only
           python3 tools/publish.py --confirm --include '*/items.parquet'
           python3 tools/publish.py --confirm --tracked

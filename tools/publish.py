@@ -186,8 +186,10 @@ def collect_uploads(config: dict[str, str], root: Path = ROOT) -> list[Upload]:
     """
     _, prefix = split_s3_uri(config["write_prefix"])
     base = root / config["publish_dir"]
-    if not base.is_dir():
-        sys.exit(f"publish_dir does not exist: {base}")
+    if base.is_symlink() or not base.is_dir():
+        sys.exit(f"publish_dir is missing, or a symlink (refused): {base}")
+    if not base.resolve().is_relative_to(root.resolve()):
+        sys.exit(f"publish_dir resolves outside the repository: {base}")
     uploads = []
     real_base = base.resolve()
     for path in sorted(base.rglob("*")):
@@ -557,10 +559,22 @@ def main() -> int:
         help="publish only files git tracks (metadata and documentation changes)",
     )
     parser.add_argument(
+        "--also", metavar="GLOB", action="append", default=[],
+        help="with --tracked, also select untracked files whose path under publish_dir matches "
+             "(generated files such as */items.parquet; repeatable)",
+    )
+    parser.add_argument(
         "--include", metavar="GLOB", action="append", default=[],
         help="publish only files whose path under publish_dir matches (repeatable)",
     )
+    parser.add_argument(
+        "--preflight-only", action="store_true",
+        help="run the strict preflight on the selection, as --confirm would, then stop without uploading: "
+             "check a whole publish before uploading it in phases",
+    )
     args = parser.parse_args()
+    if args.also and not args.tracked:
+        parser.error("--also only widens --tracked")
 
     config = load_config()
 
@@ -583,8 +597,11 @@ def main() -> int:
 
         listed = subprocess.run(["git", "ls-files", "-z", "--", config["publish_dir"]],
                                 cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        import fnmatch
+
         tracked = {Path(p) for p in listed.split("\0") if p}
-        uploads = [u for u in uploads if u.local.relative_to(ROOT) in tracked]
+        uploads = [u for u in uploads if u.local.relative_to(ROOT) in tracked
+                   or any(fnmatch.fnmatch(u.key[strip:], g) for g in args.also)]
     if args.include:
         # A phase of a publish: the sync uploads new archived versions first
         # and replaces the current indexes only once those succeeded.
@@ -607,7 +624,7 @@ def main() -> int:
     remote = {key[strip:]: entry for key, entry in index.items()}
     selected = {u.key[strip:] for u in uploads}
     missing = missing_targets(ROOT / config["publish_dir"], config["public_base"],
-                              strict=args.confirm, remote=remote, selected=selected)
+                              strict=args.confirm or args.preflight_only, remote=remote, selected=selected)
     if missing:
         # The GeoParquet, items.parquet and the PMTiles are
         # generated and ignored by git, so a fresh checkout lacks them.
@@ -620,6 +637,10 @@ def main() -> int:
         if len(missing) > 20:
             print(f"  ... and {len(missing) - 20} more", file=sys.stderr)
         return 1
+
+    if args.preflight_only:
+        print(f"preflight passed for {len(uploads)} file(s); nothing uploaded")
+        return 0
 
     changed = [u for u in uploads if args.force or not is_unchanged(u, index)]
 

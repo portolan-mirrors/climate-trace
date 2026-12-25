@@ -260,13 +260,18 @@ def build_sources(con, sector: str, files: list[Path], year: int, workdir: Path)
         TO {ct.sql_literal(tmp)} (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 50000, GEOPARQUET_VERSION 'V2')""")
     for part in parts:
         part.unlink()
+    # Checked before it replaces the current file, so a rejected build
+    # leaves the file the state describes in place.
+    t = ct.sql_literal(tmp)
+    n, locations = con.execute(f"SELECT count(*), count(DISTINCT ST_AsWKB(geometry)) FROM read_parquet({t})").fetchone()
+    expected = con.execute(f"SELECT count(DISTINCT source_id) FROM read_parquet({lst})").fetchone()[0]
+    if n != expected:
+        tmp.unlink()
+        raise RuntimeError(f"{sector}: sources file has {n} rows, the subsectors {expected} sources "
+                           "(a source in two subsectors?)")
     subprocess.run(["gpio", "add", "bbox-metadata", str(tmp)], check=True, capture_output=True)
     tmp.replace(dest)
     p = ct.sql_literal(dest)
-    n, locations = con.execute(f"SELECT count(*), count(DISTINCT ST_AsWKB(geometry)) FROM read_parquet({p})").fetchone()
-    expected = con.execute(f"SELECT count(DISTINCT source_id) FROM read_parquet({lst})").fetchone()[0]
-    if n != expected:
-        raise RuntimeError(f"{sector}: sources file has {n} rows, the subsectors {expected} sources")
     return {
         "rows": n,
         "locations": locations,
@@ -511,11 +516,12 @@ def refacts(state: dict, sectors: list[str], args) -> None:
             year = summary_year(con, files)
             sources = build_sources(con, sector, files, year, workdir)
             changed = sources["hash"] != facts["sources"]["hash"] or year != facts["summary_year"]
-            # The rewritten file's own facts (checksum included) replace the old ones either way.
-            facts.update(summary_year=year, sources=sources)
+            # The rewritten sources file and the rebuilt tiles replace their old facts either way;
+            # the collection's built time moves only when the sources rows changed.
+            facts.update(summary_year=year, sources=sources, tiles=build_tiles(con, sector))
             if changed:
-                facts.update(tiles=build_tiles(con, sector), built=now())
-                log(f"{sector}: sources rows changed, tiles rebuilt")
+                facts["built"] = now()
+            log(f"{sector}: sources file and tiles rebuilt" + (" (rows changed)" if changed else ""))
         con.close()
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
@@ -555,6 +561,8 @@ def main(argv=None) -> int:
     if unknown:
         ap.error(f"unknown sectors: {sorted(unknown)}")
     final = None
+    if args.state_out and args.refacts:
+        ap.error("--refacts rewrites the facts recorded in state/release.json; it cannot write a fragment")
     if args.state_out:
         state = {"collections": {}}
         out = args.state_out

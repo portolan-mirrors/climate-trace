@@ -244,10 +244,12 @@ jobs:
             [ -n "$path" ] || continue
             aws s3 cp --only-show-errors "$STAGE/$path" "$DATA_PREFIX/$path"
           done < promote.txt
-          aws s3 rm --only-show-errors --recursive "$STAGE/"
+      # One strict preflight over all the metadata before any of it goes up,
+      # then items.parquet before the collection JSON that records it.
       - name: Publish the metadata
         id: publish
         run: |
+          python3 tools/publish.py --preflight-only
           for attempt in 1 2 3; do
             python3 tools/publish.py --confirm --include '*/items.parquet' && \
               python3 tools/publish.py --confirm && exit 0
@@ -255,6 +257,12 @@ jobs:
             sleep 60
           done
           exit 1
+      # Only once the metadata is up: until then a re-run of this job can
+      # promote again from the same staged files.
+      - name: Remove the staged copies
+        env:
+          STAGE: ${{ env.DATA_PREFIX }}/_staging/${{ github.run_id }}
+        run: aws s3 rm --only-show-errors --recursive "$STAGE/"
       - name: Run the documented queries against the bucket
         env:
           QUERY_REMOTE: "1"
@@ -323,6 +331,6 @@ jobs:
           - probe: the upstream listing failed. The next run retries.
           - build (any runner): the live catalog is unchanged; at most this run's _staging/<run id>/ prefix holds files, and the next run's publish ignores them. A failure that names a changed header or an unparseable value means Climate TRACE changed the CSV shape: update tools/ct.py, then dispatch the workflow.
           - publish, before \"Promote the staged data files\": the live catalog is unchanged. Fix the gate and dispatch again.
-          - publish, at or after \"Promote the staged data files\": the live data may be newer than the live metadata. Re-run the failed publish job from the run page: promotion and publishing are idempotent and the staged files stay until promotion completes.
+          - publish, at or after \"Promote the staged data files\": the live data may be newer than the live metadata. Re-run the failed publish job from the run page: promotion and publishing are idempotent, and the staged files stay until the metadata is published (\"Remove the staged copies\").
           - commit (push rejected because main moved): download the sync-changes artifact, extract it onto main, review, commit and push."
           fi
