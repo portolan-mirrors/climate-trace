@@ -515,6 +515,13 @@ def refacts(state: dict, sectors: list[str], args) -> None:
             if not path.exists() or ct.sha256_file(path) != facts["checksum"]:
                 raise RuntimeError(f"{path}: not the file the state records (pass --no-cities to skip it)")
             facts["etag"] = ct.s3_etag(path)
+    # Every input of every requested sector is checked before any output is
+    # replaced, so a missing or changed file fails with nothing rewritten.
+    for sector in sectors:
+        for sub, old in state["collections"][sector]["subsectors"].items():
+            dest = CATALOG / sector / sub / f"{sub}.parquet"
+            if not dest.exists() or ct.sha256_file(dest) != old["checksum"]:
+                raise RuntimeError(f"{dest}: not the file the state records")
     (CACHE / "work").mkdir(parents=True, exist_ok=True)
     workdir = Path(tempfile.mkdtemp(prefix="refacts.", dir=CACHE / "work"))
     try:
@@ -523,8 +530,6 @@ def refacts(state: dict, sectors: list[str], args) -> None:
             facts = state["collections"][sector]
             for sub, old in facts["subsectors"].items():
                 dest = CATALOG / sector / sub / f"{sub}.parquet"
-                if dest.stat().st_size != old["size"] or ct.sha256_file(dest) != old["checksum"]:
-                    raise RuntimeError(f"{dest}: not the file the state records")
                 old.update(subsector_facts(con, dest), etag=ct.s3_etag(dest))
                 log(f"  refacts {sector}/{sub}")
             files = [CATALOG / sector / s / f"{s}.parquet" for s in sorted(facts["subsectors"])]

@@ -633,9 +633,9 @@ def main() -> int:
     if args.overlay_staged:
         stage = f"_staging/{args.overlay_staged}/"
         staged = {k[len(stage):]: v for k, v in remote.items() if k.startswith(stage)}
-        if not staged:
-            print(f"refusing: nothing under {stage} to overlay", file=sys.stderr)
-            return 1
+        # Nothing staged (a rebuild whose rows did not change, or a re-run
+        # after clean-up) leaves the live inventory, checked as strictly.
+        print(f"overlaying {len(staged)} staged object(s) from {stage}")
         remote.update(staged)
 
     selected = {u.key[strip:] for u in uploads}
