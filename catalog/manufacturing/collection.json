@@ -345,8 +345,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 35646,
-      "file:checksum": "122094b14ada580db4f02dc37b9b946e21492207f41ff8f2094fe476b6fe33a6a435"
+      "file:size": 35650,
+      "file:checksum": "1220b1f3b387990f0e7b506203ab9cdb396245d7fe986695e32200445d661f5ca958"
     },
     "sources": {
       "href": "./manufacturing-sources.parquet",
@@ -694,7 +694,7 @@
     },
     {
       "rel": "license",
-      "href": "https://ghgdata.epa.gov/ghgp/",
+      "href": "https://ghgdata.epa.gov/ghgp/main.do",
       "type": "text/html",
       "title": "Third-party data: US EPA FLIGHT (US public domain): some other-manufacturing sources"
     },

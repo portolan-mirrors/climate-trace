@@ -39,7 +39,7 @@ Units, gases, the confidence levels and what Climate TRACE says about uncertaint
 
 Climate TRACE reproduces some source-level estimates in this sector from third parties, whose own terms allow redistribution with attribution, so the collection `license` is `other` with a link for each:
 
-- [US EPA FLIGHT and LMOP (US public domain): some solid-waste-disposal sources](https://ghgdata.epa.gov/ghgp/)
+- [US EPA FLIGHT and LMOP (US public domain): some solid-waste-disposal sources](https://ghgdata.epa.gov/ghgp/main.do)
 - [Canada GHGRP facility data, Open Government Licence - Canada: some solid-waste-disposal sources](https://open.canada.ca/en/open-government-licence-canada)
 - [European Pollutant Release and Transfer Register (EEA): some solid-waste-disposal sources](https://www.eea.europa.eu/en/legal-notice)
 

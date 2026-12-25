@@ -370,7 +370,7 @@
     },
     {
       "rel": "license",
-      "href": "https://ghgdata.epa.gov/ghgp/",
+      "href": "https://ghgdata.epa.gov/ghgp/main.do",
       "type": "text/html",
       "title": "Third-party data: US EPA FLIGHT and LMOP (US public domain): some solid-waste-disposal sources"
     },

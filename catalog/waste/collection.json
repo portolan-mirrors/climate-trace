@@ -335,8 +335,8 @@
       ],
       "title": "Every subsector item as stac-geoparquet",
       "description": "One row per subsector item. Rebuilt by tools/stac.py from the item JSON, which stays normative.",
-      "file:size": 32581,
-      "file:checksum": "122057812e81e1f9e03f73a2fcecfbb2cc7d92706fc5a753573d007797fd8d9eb061"
+      "file:size": 32587,
+      "file:checksum": "122072aa86ff686814c9cd53e3a6d835bb5863ae51aedffa70a9907354fd91805df5"
     },
     "sources": {
       "href": "./waste-sources.parquet",
@@ -667,7 +667,7 @@
     },
     {
       "rel": "license",
-      "href": "https://ghgdata.epa.gov/ghgp/",
+      "href": "https://ghgdata.epa.gov/ghgp/main.do",
       "type": "text/html",
       "title": "Third-party data: US EPA FLIGHT and LMOP (US public domain): some solid-waste-disposal sources"
     },

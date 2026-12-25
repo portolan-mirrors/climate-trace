@@ -21,7 +21,7 @@ Road-transport emissions of the ten biggest-emitting urban areas, as polygons:
 
 ```sql
 INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;
-SELECT c.name, round(s.co2e_100yr) AS t_co2e_100yr, ST_Area_Spheroid(c.geometry) / 1e6 AS km2, c.geometry
+SELECT c.name, round(s.co2e_100yr) AS t_co2e_100yr, c.geometry
 FROM read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/transportation/transportation-sources.parquet') s
 JOIN read_parquet('https://data.source.coop/portolan-mirrors/climate-trace/city-boundaries/city-boundaries.parquet') c USING (geometry_ref)
 WHERE s.subsector = 'road-transportation'

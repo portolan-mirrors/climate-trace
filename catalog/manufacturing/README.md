@@ -60,7 +60,7 @@ Units, gases, the confidence levels and what Climate TRACE says about uncertaint
 Climate TRACE reproduces some source-level estimates in this sector from third parties, whose own terms allow redistribution with attribution, so the collection `license` is `other` with a link for each:
 
 - [European Pollutant Release and Transfer Register (EEA): some other-manufacturing sources](https://www.eea.europa.eu/en/legal-notice)
-- [US EPA FLIGHT (US public domain): some other-manufacturing sources](https://ghgdata.epa.gov/ghgp/)
+- [US EPA FLIGHT (US public domain): some other-manufacturing sources](https://ghgdata.epa.gov/ghgp/main.do)
 - [Israel Pollutant Release and Transfer Register: some other-manufacturing sources](https://www.gov.il/en/departments/topics/prtr/govil-landing-page)
 
 > Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org [Date Accessed]. Converted to GeoParquet by Portolan Mirrors (https://source.coop/portolan-mirrors/climate-trace).

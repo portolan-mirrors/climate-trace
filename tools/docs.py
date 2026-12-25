@@ -432,7 +432,7 @@ def city_readme(state: dict) -> str:
         "",
         "```sql",
         "INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;",
-        "SELECT c.name, round(s.co2e_100yr) AS t_co2e_100yr, ST_Area_Spheroid(c.geometry) / 1e6 AS km2, c.geometry",
+        "SELECT c.name, round(s.co2e_100yr) AS t_co2e_100yr, c.geometry",
         f"FROM read_parquet('{https('transportation/transportation-sources.parquet')}') s",
         f"JOIN read_parquet('{https('city-boundaries/city-boundaries.parquet')}') c USING (geometry_ref)",
         "WHERE s.subsector = 'road-transportation'",

@@ -128,13 +128,13 @@ THIRD_PARTY = {
     "manufacturing": [
         ("European Pollutant Release and Transfer Register (EEA): some other-manufacturing sources",
          "https://www.eea.europa.eu/en/legal-notice"),
-        ("US EPA FLIGHT (US public domain): some other-manufacturing sources", "https://ghgdata.epa.gov/ghgp/"),
+        ("US EPA FLIGHT (US public domain): some other-manufacturing sources", "https://ghgdata.epa.gov/ghgp/main.do"),
         ("Israel Pollutant Release and Transfer Register: some other-manufacturing sources",
          "https://www.gov.il/en/departments/topics/prtr/govil-landing-page"),
     ],
     "waste": [
         ("US EPA FLIGHT and LMOP (US public domain): some solid-waste-disposal sources",
-         "https://ghgdata.epa.gov/ghgp/"),
+         "https://ghgdata.epa.gov/ghgp/main.do"),
         ("Canada GHGRP facility data, Open Government Licence - Canada: some solid-waste-disposal sources",
          "https://open.canada.ca/en/open-government-licence-canada"),
         ("European Pollutant Release and Transfer Register (EEA): some solid-waste-disposal sources",
