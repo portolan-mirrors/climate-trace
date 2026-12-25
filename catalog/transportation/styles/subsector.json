@@ -1,0 +1,132 @@
+{
+  "version": 8,
+  "name": "Sources by subsector",
+  "metadata": {
+    "description": "Each source coloured by its Climate TRACE subsector: domestic-aviation, domestic-shipping, international-aviation, international-shipping, road-transportation."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../transportation.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "co2e_100yr"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "subsector"
+          ],
+          "domestic-aviation",
+          "#1f78b4",
+          "domestic-shipping",
+          "#33a02c",
+          "international-aviation",
+          "#e31a1c",
+          "international-shipping",
+          "#ff7f00",
+          "road-transportation",
+          "#6a3d9a",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

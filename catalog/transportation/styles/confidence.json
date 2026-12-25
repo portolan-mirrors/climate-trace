@@ -1,0 +1,128 @@
+{
+  "version": 8,
+  "name": "Sources by confidence in their 2025 CO2e (100-year) estimate",
+  "metadata": {
+    "description": "Each source coloured by Climate TRACE's confidence in its co2e_100yr emissions (the most frequent level over 2025): medium, low, very low, from green to red. Grey: no level reported."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../transportation.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "co2e_100yr"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "confidence_co2e_100yr"
+          ],
+          "medium",
+          "#fee08b",
+          "low",
+          "#fc8d59",
+          "very low",
+          "#d73027",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

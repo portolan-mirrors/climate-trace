@@ -1,0 +1,140 @@
+{
+  "version": 8,
+  "name": "Sources by subsector",
+  "metadata": {
+    "description": "Each source coloured by its Climate TRACE subsector: crop-residues, cropland-fires, enteric-fermentation-cattle-operation, enteric-fermentation-cattle-pasture, manure-applied-to-soils, manure-left-on-pasture-cattle, manure-management-cattle-operation, rice-cultivation, synthetic-fertilizer-application."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../agriculture.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "co2e_100yr"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "subsector"
+          ],
+          "crop-residues",
+          "#1f78b4",
+          "cropland-fires",
+          "#33a02c",
+          "enteric-fermentation-cattle-operation",
+          "#e31a1c",
+          "enteric-fermentation-cattle-pasture",
+          "#ff7f00",
+          "manure-applied-to-soils",
+          "#6a3d9a",
+          "manure-left-on-pasture-cattle",
+          "#b15928",
+          "manure-management-cattle-operation",
+          "#a6cee3",
+          "rice-cultivation",
+          "#b2df8a",
+          "synthetic-fertilizer-application",
+          "#fb9a99",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

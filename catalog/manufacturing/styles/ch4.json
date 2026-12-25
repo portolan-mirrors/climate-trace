@@ -1,0 +1,138 @@
+{
+  "version": 8,
+  "name": "Sources by 2025 Methane (CH4) emissions",
+  "metadata": {
+    "description": "Each source coloured by its 2025 total of ch4 (t), light to dark at 0.1 t, 1 t, 2 t, 10 t, 1 kt (the 50th to 99.5th percentiles of this sector's sources). Grey: no ch4 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../manufacturing.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "ch4"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "ch4"
+            ],
+            -1
+          ],
+          "#bdbdbd",
+          0,
+          "#f7fcfd",
+          0.1,
+          "#bfd3e6",
+          1.0,
+          "#8c96c6",
+          2.0,
+          "#8c6bb1",
+          10.0,
+          "#88419d",
+          1000.0,
+          "#4d004b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "ch4"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "ch4"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "ch4"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

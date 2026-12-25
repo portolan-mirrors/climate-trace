@@ -2,16 +2,97 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "climate-trace",
+  "title": "Climate TRACE emissions inventory: greenhouse-gas emissions by source",
+  "description": "A mirror of the [Climate TRACE](https://climatetrace.org) emissions inventory: modelled monthly emissions of carbon dioxide, methane and nitrous oxide, and their CO2-equivalents over 20 and 100 years, for individual power plants, steel mills, cement plants, mines, oil and gas fields, ports, airports, landfills, cattle operations, and for aggregated sources such as the road traffic or the forest fires of a district. One collection per Climate TRACE sector. Each subsector is one item with one GeoParquet file of every source, month and gas, joined to Climate TRACE's confidence levels. Each collection also has one point per source with its totals for the latest full year, as GeoParquet and vector tiles. Converted from the CSV sector packages on the [Climate TRACE downloads page](https://climatetrace.org/data). CC BY 4.0, except for third-party fields that the [terms](https://climatetrace.org/terms) exclude: this mirror drops Climate TRACE's country codes and GADM region names and the ownership data. Read [AGENTS.md](./AGENTS.md) before you query it.",
+  "keywords": [
+    "greenhouse gas",
+    "emissions",
+    "carbon dioxide",
+    "methane",
+    "nitrous oxide",
+    "CO2e",
+    "climate",
+    "Climate TRACE",
+    "facility emissions",
+    "inventory"
+  ],
+  "updated": "2026-12-25T02:37:20Z",
+  "version": "v5.10.0",
   "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/climate-trace/catalog.json",
+      "type": "application/json"
+    },
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "Climate TRACE emissions inventory: greenhouse-gas emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./power/collection.json",
+      "type": "application/json",
+      "title": "Power: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./manufacturing/collection.json",
+      "type": "application/json",
+      "title": "Manufacturing: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./fossil-fuel-operations/collection.json",
+      "type": "application/json",
+      "title": "Fossil fuel operations: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./mineral-extraction/collection.json",
+      "type": "application/json",
+      "title": "Mineral extraction: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./transportation/collection.json",
+      "type": "application/json",
+      "title": "Transportation: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./buildings/collection.json",
+      "type": "application/json",
+      "title": "Buildings: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./waste/collection.json",
+      "type": "application/json",
+      "title": "Waste: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./agriculture/collection.json",
+      "type": "application/json",
+      "title": "Agriculture: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./forestry-and-land-use/collection.json",
+      "type": "application/json",
+      "title": "Forestry and land use: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "child",
+      "href": "./city-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Climate TRACE city boundaries (GHSL functional urban areas)"
     },
     {
       "rel": "describedby",
@@ -26,14 +107,64 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 (CC BY 4.0)"
+    },
+    {
+      "rel": "license",
+      "href": "https://climatetrace.org/terms",
+      "type": "text/html",
+      "title": "Climate TRACE terms of use, with the third-party data excluded from CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://climatetrace.org/data",
+      "type": "text/html",
+      "title": "Climate TRACE data downloads"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/climatetracecoalition/methodology-documents",
+      "type": "text/html",
+      "title": "Climate TRACE methodology documents and changelog"
+    },
+    {
+      "rel": "related",
+      "href": "https://zenodo.org/records/19952746",
+      "type": "text/html",
+      "title": "Earlier Climate TRACE releases on Zenodo (archived by Climate TRACE)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
-      "title": "Source repository"
+      "href": "https://github.com/portolan-mirrors/climate-trace",
+      "type": "text/html",
+      "title": "Source repository of this catalog"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
-      "title": "Issue tracker"
+      "href": "https://github.com/portolan-mirrors/climate-trace/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/climate-trace",
+      "type": "text/html",
+      "title": "The mirror's page on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Smokestack symbol (catalog icon)"
     }
   ]
 }

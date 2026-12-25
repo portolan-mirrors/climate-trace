@@ -1,0 +1,138 @@
+{
+  "version": 8,
+  "name": "Sources by 2025 Carbon dioxide (CO2) emissions",
+  "metadata": {
+    "description": "Each source coloured by its 2025 total of co2 (t), light to dark at 5 kt, 20 kt, 100 kt, 500 kt, 2 Mt (the 50th to 99.5th percentiles of this sector's sources). Grey: no co2 row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../forestry-and-land-use.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "co2"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "co2"
+            ],
+            -1
+          ],
+          "#bdbdbd",
+          0,
+          "#f7fcf5",
+          5000.0,
+          "#c7e9c0",
+          20000.0,
+          "#74c476",
+          100000.0,
+          "#31a354",
+          500000.0,
+          "#006d2c",
+          2000000.0,
+          "#00441b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

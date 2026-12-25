@@ -1,0 +1,144 @@
+{
+  "version": 8,
+  "name": "Sources by subsector",
+  "metadata": {
+    "description": "Each source coloured by its Climate TRACE subsector: forest-land-clearing, forest-land-degradation, forest-land-fires, net-forest-land, net-shrubgrass, net-soil-organic-carbon, net-wetland, removals, shrubgrass-fires, water-reservoirs, wetland-fires."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../forestry-and-land-use.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "co2e_100yr"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "subsector"
+          ],
+          "forest-land-clearing",
+          "#1f78b4",
+          "forest-land-degradation",
+          "#33a02c",
+          "forest-land-fires",
+          "#e31a1c",
+          "net-forest-land",
+          "#ff7f00",
+          "net-shrubgrass",
+          "#6a3d9a",
+          "net-soil-organic-carbon",
+          "#b15928",
+          "net-wetland",
+          "#a6cee3",
+          "removals",
+          "#b2df8a",
+          "shrubgrass-fires",
+          "#fb9a99",
+          "water-reservoirs",
+          "#fdbf6f",
+          "wetland-fires",
+          "#cab2d6",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

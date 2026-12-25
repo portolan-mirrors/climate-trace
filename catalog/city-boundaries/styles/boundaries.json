@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "City boundaries",
+  "metadata": {
+    "description": "Each functional urban area as a translucent teal polygon with a darker outline."
+  },
+  "sources": {
+    "cities": {
+      "type": "vector",
+      "url": "pmtiles://../city-boundaries.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "GHSL FUA 2019 (EC JRC, CC BY 4.0) via Climate TRACE"
+    }
+  },
+  "layers": [
+    {
+      "id": "fill",
+      "type": "fill",
+      "source": "cities",
+      "source-layer": "cities",
+      "paint": {
+        "fill-color": "#1b9e77",
+        "fill-opacity": 0.35
+      }
+    },
+    {
+      "id": "outline",
+      "type": "line",
+      "source": "cities",
+      "source-layer": "cities",
+      "paint": {
+        "line-color": "#0b5d45",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          10,
+          1.2
+        ]
+      }
+    }
+  ]
+}

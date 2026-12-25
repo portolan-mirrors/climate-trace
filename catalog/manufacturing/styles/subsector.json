@@ -1,0 +1,148 @@
+{
+  "version": 8,
+  "name": "Sources by subsector",
+  "metadata": {
+    "description": "Each source coloured by its Climate TRACE subsector: aluminum, cement, chemicals, food-beverage-tobacco, glass, iron-and-steel, lime, other-chemicals, other-manufacturing, other-metals, petrochemical-steam-cracking, pulp-and-paper, textiles-leather-apparel."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../manufacturing.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "co2e_100yr"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "subsector"
+          ],
+          "aluminum",
+          "#1f78b4",
+          "cement",
+          "#33a02c",
+          "chemicals",
+          "#e31a1c",
+          "food-beverage-tobacco",
+          "#ff7f00",
+          "glass",
+          "#6a3d9a",
+          "iron-and-steel",
+          "#b15928",
+          "lime",
+          "#a6cee3",
+          "other-chemicals",
+          "#b2df8a",
+          "other-manufacturing",
+          "#fb9a99",
+          "other-metals",
+          "#fdbf6f",
+          "petrochemical-steam-cracking",
+          "#cab2d6",
+          "pulp-and-paper",
+          "#ffff99",
+          "textiles-leather-apparel",
+          "#1f78b4",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "co2e_100yr"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "version": 8,
+  "name": "Sources by 2025 Nitrous oxide (N2O) emissions",
+  "metadata": {
+    "description": "Each source coloured by its 2025 total of n2o (t), light to dark at 1 t, 2 t, 10 t, 50 t, 200 t (the 50th to 99.5th percentiles of this sector's sources). Grey: no n2o row that year or a negative total (net removals). Sources over 1 Mt are drawn larger."
+  },
+  "sources": {
+    "climatetrace": {
+      "type": "vector",
+      "url": "pmtiles://../waste.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Climate TRACE (CC BY 4.0); countries: Natural Earth"
+    }
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "type": "circle",
+      "source": "climatetrace",
+      "source-layer": "sources",
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "n2o"
+          ],
+          0
+        ]
+      },
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "n2o"
+            ],
+            -1
+          ],
+          "#bdbdbd",
+          0,
+          "#ffffe5",
+          1.0,
+          "#d9f0a3",
+          2.0,
+          "#addd8e",
+          10.0,
+          "#41ab5d",
+          50.0,
+          "#006837",
+          200.0,
+          "#004529"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "n2o"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            3,
+            1.2
+          ],
+          6,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "n2o"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            6,
+            2.5
+          ],
+          12,
+          [
+            "case",
+            [
+              ">",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "n2o"
+                ],
+                0
+              ],
+              1000000.0
+            ],
+            12,
+            6
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": "#333333",
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0,
+          8,
+          0.4
+        ]
+      }
+    }
+  ]
+}

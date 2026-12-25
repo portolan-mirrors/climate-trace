@@ -457,7 +457,7 @@ def is_transient(exc) -> bool:
 
 def remote_index(
     bucket: str, prefix: str, config: dict[str, str]
-) -> dict[str, tuple[int, str]]:
+) -> dict[str, tuple[int, str]] | None:
     """Size and ETag for every object under the prefix; None when the listing
     failed, so a caller can tell an unreadable bucket from an empty one."""
     try:

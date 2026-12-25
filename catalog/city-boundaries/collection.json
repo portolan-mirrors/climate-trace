@@ -1,0 +1,241 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "id": "city-boundaries",
+  "title": "Climate TRACE city boundaries (GHSL functional urban areas)",
+  "description": "The boundaries of the cities that Climate TRACE aggregates emissions to: the city_aggregation_boundaries layer of Climate TRACE's geometries.gpkg, one MultiPolygon per functional urban area, keyed by geometry_ref (ghs-fua_<id>). Join it to the sector files on geometry_ref to map city-level sources as areas. The boundaries are the [GHSL Functional Urban Areas 2019](https://human-settlement.emergency.copernicus.eu/ghs_fua.php) of the European Commission JRC, CC BY 4.0. Climate TRACE's iso3_country column is dropped, as in the sector collections. The gadm_aggregation_boundaries layer is not mirrored: it is GADM 4.1, whose licence does not allow redistribution. See [README](README.md) and [AGENTS.md](AGENTS.md).",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "urban areas",
+    "city boundaries",
+    "GHSL",
+    "functional urban areas",
+    "Climate TRACE"
+  ],
+  "providers": [
+    {
+      "name": "European Commission, Joint Research Centre (GHSL)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://human-settlement.emergency.copernicus.eu/ghs_fua.php"
+    },
+    {
+      "name": "Climate TRACE coalition",
+      "description": "Produces the Climate TRACE emissions inventory: modelled greenhouse-gas emissions of individual sources from satellite and other remote sensing, AI and public data.",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://climatetrace.org"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the Climate TRACE sector packages (CSV in zip) to GeoParquet and PMTiles, drops the fields the terms exclude from CC BY 4.0, and keeps the copy current.",
+      "roles": [
+        "host",
+        "processor"
+      ],
+      "url": "https://github.com/portolan-mirrors/climate-trace",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -158.2345,
+          -54.8351,
+          178.5518,
+          69.3861
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2019-01-01T00:00:00Z",
+          "2019-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T02:33:13Z",
+  "version": "v5.10.0",
+  "climatetrace:release": "v5.10.0",
+  "sci:citation": "Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org [Date Accessed]",
+  "table:primary_geometry": "geometry",
+  "table:row_count": 9031,
+  "table:columns": [
+    {
+      "name": "geometry_ref",
+      "type": "string",
+      "description": "ghs-fua_<id>: the geometry_ref that city-aggregated sources carry."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name of the functional urban area, as Climate TRACE publishes it."
+    },
+    {
+      "name": "alternate_names",
+      "type": "string",
+      "description": "Local-script name of the area, as Climate TRACE publishes it."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "MultiPolygon boundary of the functional urban area, OGC:CRS84."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Bounding box of the geometry, the GeoParquet covering column."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./city-boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "City boundaries (GeoParquet)",
+      "description": "GeoParquet 2.0, zstd, one MultiPolygon per functional urban area.",
+      "file:size": 3865666,
+      "file:checksum": "12200f6b1d35d9a94efd46b7249d6f729df2143a3e8792204a9d000e0fd6b37b8bef",
+      "table:row_count": 9031
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Climate TRACE city boundaries (GHSL functional urban areas) in the default style",
+      "description": "Rendered over a basemap by tools/thumbnail.sh.",
+      "file:size": 376450,
+      "file:checksum": "12209d9b504f8fcdb11dfdb42c5f3f9f3f872baf0eb90c290c3ba396f354ee46b2e1"
+    },
+    "style-boundaries": {
+      "href": "./styles/boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "City boundaries",
+      "description": "Each functional urban area as a translucent teal polygon with a darker outline.",
+      "file:size": 1002,
+      "file:checksum": "1220c70f69d9fdab6f07b795b429d3b19750f637c7552391b365f6418ad2e899206c"
+    },
+    "source": {
+      "href": "https://downloads.climatetrace.org/v5.10.0/reference/geometries.gpkg.zip",
+      "type": "application/zip",
+      "roles": [
+        "source"
+      ],
+      "title": "Climate TRACE v5.10.0 geometries.gpkg.zip",
+      "description": "The GeoPackage this collection's city_aggregation_boundaries layer was read from. Its other layer, gadm_aggregation_boundaries, is GADM data and is not mirrored.",
+      "file:size": 653773945,
+      "file:checksum": "1220dcd9d8cbf5d57a7161281e7df6ba2caf5cb2f324e3dd85806561b0a0455e07d3"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Climate TRACE emissions inventory: greenhouse-gas emissions by source"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Climate TRACE emissions inventory: greenhouse-gas emissions by source"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/climate-trace/city-boundaries/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/climate-trace",
+      "type": "text/html",
+      "title": "Source repository of this catalog"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/climate-trace/issues",
+      "type": "text/html",
+      "title": "Report a problem with this catalog"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/climate-trace",
+      "type": "text/html",
+      "title": "The mirror's page on Source Cooperative"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0"
+    },
+    {
+      "rel": "license",
+      "href": "https://human-settlement.emergency.copernicus.eu/ghs_fua.php",
+      "type": "text/html",
+      "title": "GHSL Functional Urban Areas (EC JRC), CC BY 4.0"
+    },
+    {
+      "rel": "via",
+      "href": "https://climatetrace.org/data",
+      "type": "text/html",
+      "title": "Climate TRACE data downloads"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/climatetracecoalition/methodology-documents",
+      "type": "text/html",
+      "title": "Climate TRACE methodology documents and changelog"
+    },
+    {
+      "rel": "related",
+      "href": "https://zenodo.org/records/19952746",
+      "type": "text/html",
+      "title": "Earlier Climate TRACE releases on Zenodo (archived by Climate TRACE)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./city-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City boundaries (vector tiles)",
+      "pmtiles:layers": [
+        "cities"
+      ]
+    }
+  ]
+}

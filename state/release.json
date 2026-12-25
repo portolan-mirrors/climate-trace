@@ -1,0 +1,3477 @@
+{
+ "built": "2026-12-25T02:33:13Z",
+ "cities": {
+  "bbox": [
+   -158.2345,
+   -54.8351,
+   178.5518,
+   69.3861
+  ],
+  "built": "2026-12-25T02:33:13Z",
+  "checksum": "12200f6b1d35d9a94efd46b7249d6f729df2143a3e8792204a9d000e0fd6b37b8bef",
+  "etag": "d166873c6a157402cd829a7768e805ed",
+  "hash": "83060463502617717736431:9031",
+  "md5": "d166873c6a157402cd829a7768e805ed",
+  "package": {
+   "etag": "4b7793fced3f631669294bcd760deb26-78",
+   "last_modified": "Thu, 24 Sep 2026 10:44:30 GMT",
+   "sha256": "1220dcd9d8cbf5d57a7161281e7df6ba2caf5cb2f324e3dd85806561b0a0455e07d3",
+   "size": 653773945
+  },
+  "rows": 9031,
+  "size": 3865666,
+  "tiles": {
+   "checksum": "122048b327b393a3e36af03c1188b75827a2842d961fdfc84f7abf64b2562858f043",
+   "etag": "693777ae018f5de50a993c8a126b780c",
+   "layer": "cities",
+   "md5": "693777ae018f5de50a993c8a126b780c",
+   "size": 9919904
+  }
+ },
+ "collections": {
+  "agriculture": {
+   "built": "2026-12-25T02:37:20Z",
+   "packages": {
+    "ch4": {
+     "etag": "d3d95cca73f4de214b8870ee9111c2f6-169",
+     "last_modified": "Thu, 24 Sep 2026 10:44:44 GMT",
+     "sha256": "1220afea805159fa0ed807c49023918a33e34ae199585209ae8857f8be8e31271b99",
+     "size": 1415186381
+    },
+    "co2": {
+     "etag": "7838934c172d2aa6c74f510c1ef2841d-162",
+     "last_modified": "Thu, 24 Sep 2026 10:45:00 GMT",
+     "sha256": "1220dfdf4551ed6bcebf83442070bf8cc464457d9ed50d34cefccc15fada624c5339",
+     "size": 1355224926
+    },
+    "co2e_100yr": {
+     "etag": "26e6f0c6c3112054bcfaf7d262c7c52e-179",
+     "last_modified": "Thu, 24 Sep 2026 10:45:09 GMT",
+     "sha256": "1220b0392580e218823d723330c45bae5e3d4f046233d42353f5a99a2615febed206",
+     "size": 1493729784
+    },
+    "co2e_20yr": {
+     "etag": "942ce2289b121a289b16de5c834e25c0-179",
+     "last_modified": "Thu, 24 Sep 2026 10:45:19 GMT",
+     "sha256": "12206be840effda8f283c8d22430ae0ca6d6ffb56936b3cafdf1fd24511ff3e5f943",
+     "size": 1495778732
+    },
+    "n2o": {
+     "etag": "2cb06dfac3ef994f3d2922f5a1cdec52-173",
+     "last_modified": "Thu, 24 Sep 2026 10:45:31 GMT",
+     "sha256": "122099a5f7f8a9f85bd0dba6e371e9980a9fd1c575f7217f95fc432896c0cd80a348",
+     "size": 1446207759
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      2.0,
+      10.0,
+      20.0,
+      200.0,
+      2000.0
+     ],
+     "co2": [],
+     "co2e_100yr": [
+      100.0,
+      200.0,
+      2000.0,
+      10000.0,
+      100000.0
+     ],
+     "co2e_20yr": [
+      200.0,
+      1000.0,
+      5000.0,
+      20000.0,
+      200000.0
+     ],
+     "n2o": [
+      0.2,
+      0.5,
+      5.0,
+      20.0,
+      200.0
+     ]
+    },
+    "checksum": "1220ae93fa3269a48aae5167f40b40f866fc7c4e35d7e4bbb2efa11774037d4a8998",
+    "confidence_counts": {
+     "high": 18061,
+     "low": 40,
+     "medium": 38989,
+     "very low": 913194
+    },
+    "etag": "67fa1deb6891c4a48911087a1db14ef5",
+    "hash": "8950425395765522642779512:970284",
+    "locations": 333522,
+    "md5": "67fa1deb6891c4a48911087a1db14ef5",
+    "rows": 970284,
+    "size": 27958471,
+    "subsector_counts": {
+     "crop-residues": 57036,
+     "cropland-fires": 57036,
+     "enteric-fermentation-cattle-operation": 285517,
+     "enteric-fermentation-cattle-pasture": 57036,
+     "manure-applied-to-soils": 57036,
+     "manure-left-on-pasture-cattle": 57036,
+     "manure-management-cattle-operation": 285517,
+     "rice-cultivation": 57034,
+     "synthetic-fertilizer-application": 57036
+    }
+   },
+   "subsectors": {
+    "crop-residues": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "122087b6257146727c43e35abf93a0d6541ad69f272027ce5743f51cfb976a304804",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "5326305f472e38436380b8f45236d7d5-3",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173623448804703837520547101:18821880",
+     "md5": "a3d6dadbe991cadb7eaaccd139bdf65f",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 175709436,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "cropland-fires": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "12201078c23f8e1d64f268830516008b1c53648d3641e9432cb3c60122192fa544e7",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "fbf11e2fce73adabeef6f5d196dfaa26-2",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173582298451963173887725601:18821880",
+     "md5": "3bcd426218cb40c9a744acb20eae4733",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 100217205,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "enteric-fermentation-cattle-operation": {
+     "bbox": [
+      -157.7084,
+      -46.4065,
+      176.6965,
+      60.5672
+     ],
+     "checksum": "122086b140623443778bbe3370da116998d689c85b4ade3b328f545528d9a22b8736",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "1d12b134d7467d8249010677cb7794a3",
+     "gas_rows": {
+      "ch4": 18844122,
+      "co2": 18844122,
+      "co2e_100yr": 18844122,
+      "co2e_20yr": 18844122,
+      "n2o": 18844122
+     },
+     "geometry_ref_kinds": {
+      "none": 285517
+     },
+     "hash": "869163614892920123399662133:94220610",
+     "md5": "1d12b134d7467d8249010677cb7794a3",
+     "other_fields": {
+      "other1": [
+       "Estimated start year for when operation was active and generating emissions"
+      ],
+      "other2": [
+       "Total head of cattle estimate approach"
+      ],
+      "other3": [
+       "Approach to identify the cattle operation"
+      ],
+      "other4": [
+       "Estimated facility size. If blank, no facility size provided"
+      ],
+      "other5": [
+       "Capacity factor"
+      ],
+      "other6": [
+       "Death and loss factor"
+      ],
+      "other7": [
+       "Original IPCC enteric fermentation emissions factor"
+      ]
+     },
+     "rows": 94220610,
+     "rows_without_geometry": 0,
+     "size": 65803563,
+     "sources": 285517,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "enteric-fermentation-cattle-pasture": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "12205875a8c15c14f326c68386def2434b88e19d2433c8d2a94835070b238d8108f0",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "da6e6b467b7b68056dc742aa88e5d8fa",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173623372694703673894856482:18821880",
+     "md5": "da6e6b467b7b68056dc742aa88e5d8fa",
+     "other_fields": {
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 32050520,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "manure-applied-to-soils": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "122048b7cc6204a7ad4f0d3328224affc6520b8f7249c4a07c2f96e63f6a0f85abc5",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "d2d8b75ccd61e2ff58c43aacbf208ec4-4",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173556761904083471384666738:18821880",
+     "md5": "46622403b3cc90f4dfc8d5e292019ecb",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 206395760,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "manure-left-on-pasture-cattle": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220c1df5be841d6972a78a5a9d15a45bc6dd19502b4004cd0ffb6a08ff9287471b2",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "06c71603cc6868d8f0e9accea55e97e4",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173569255459521681036109832:18821880",
+     "md5": "06c71603cc6868d8f0e9accea55e97e4",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 36641716,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "manure-management-cattle-operation": {
+     "bbox": [
+      -157.7084,
+      -46.4065,
+      176.6965,
+      60.5672
+     ],
+     "checksum": "1220dce81627c4d5fef2c13bf240e768feb13530a130cbcf57d60603bddd69d1c6e2",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "c5fda7dee1668337954bff9163677289-2",
+     "gas_rows": {
+      "ch4": 18844122,
+      "co2": 18844122,
+      "co2e_100yr": 18844122,
+      "co2e_20yr": 18844122,
+      "n2o": 18844122
+     },
+     "geometry_ref_kinds": {
+      "none": 285517
+     },
+     "hash": "868977417315594658335542670:94220610",
+     "md5": "dc3f2149a3642d997cabd1cefc26bfb3",
+     "other_fields": {
+      "other1": [
+       "Estimated start year for when operation was active and generating emissions"
+      ],
+      "other10": [
+       "Manure management system(s) at operation and the number of systems identified. i.e. \u201c{liquid_slurry:2}\u201d indicates there are two liquid slurry manure management systems at that location"
+      ],
+      "other2": [
+       "Total head of cattle estimate approach"
+      ],
+      "other3": [
+       "Approach to identify the cattle operation"
+      ],
+      "other4": [
+       "Annual average N excretion per head of species/category T in the country"
+      ],
+      "other5": [
+       "EF3: Emission factor for direct N2O emissions from manure management system S in the country"
+      ],
+      "other6": [
+       "Percent of managed manure nitrogen for livestock category T that volatilises as NH3 and NOx in the manure management system"
+      ],
+      "other7": [
+       "EF4: Emission factor for N2O emissions from atmospheric deposition of nitrogen on soils and water surfaces"
+      ],
+      "other8": [
+       "Percent of managed manure nitrogen losses for livestock category T due to runoff and leaching during solid and liquid storage of manure"
+      ],
+      "other9": [
+       "EF5: Emission factor for N2O emissions from nitrogen leaching and runoff"
+      ]
+     },
+     "rows": 94220610,
+     "rows_without_geometry": 0,
+     "size": 83378264,
+     "sources": 285517,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "rice-cultivation": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220ca9110f5d74cfe75f38a0fa3fb7eaa5e25d28f0a09c049ca5baa1ad538b4c7ca",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "7bdcc090cac5f30785f0a04d455da964",
+     "gas_rows": {
+      "ch4": 3764244,
+      "co2": 3764244,
+      "co2e_100yr": 3764244,
+      "co2e_20yr": 3764244,
+      "n2o": 3764244
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48003,
+      "ghs-fua": 9031
+     },
+     "hash": "173595959800176089944732006:18821220",
+     "md5": "7bdcc090cac5f30785f0a04d455da964",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other4": [
+       "Rice yield per year for a given area"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821220,
+     "rows_without_geometry": 2980230,
+     "size": 32419564,
+     "sources": 57034,
+     "sources_without_country": 9191,
+     "sources_without_name": 48003,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "synthetic-fertilizer-application": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220d3f7505282f5dc5535a4d2783cce8b2e1b9d056d8e09daceefdf344765e5974b",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "5522efb03881f3d94e9625e96d97df18-4",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173610389210159803865582313:18821880",
+     "md5": "a5642b3c6040ddb80bbd83cfe4b9f1f7",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other4": [
+       "Direct Emissions         "
+      ],
+      "other5": [
+       "Direct Emissions Factor"
+      ],
+      "other7": [
+       "Indirect Emissions Factor"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 219292248,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "1220eb58817430dee02e32bd9ec087aa46a4c86d9710de1709db64ff4cbc0d11726b",
+    "etag": "5ae5ad10fef6c88f4cbc96186c16d81d-3",
+    "layer": "sources",
+    "md5": "77e5c1d40321f842cf77f725b1ce9089",
+    "size": 137170734
+   }
+  },
+  "buildings": {
+   "built": "2026-12-25T01:36:46Z",
+   "packages": {
+    "ch4": {
+     "etag": "a3189c626b977ea9bbe6c9e36a7897ab-66",
+     "last_modified": "Thu, 24 Sep 2026 10:44:49 GMT",
+     "sha256": "1220205e1f7c47a311ab597cbff5f12064381a5bceb39d0da77cdc6864ede375803b",
+     "size": 551623085
+    },
+    "co2": {
+     "etag": "67e9b37ccc9238dd2f7fd1d713fd8f6f-68",
+     "last_modified": "Thu, 24 Sep 2026 10:45:01 GMT",
+     "sha256": "12204a1bc873c507a52bbdf6a8e6b640aa00ec4bc810fd7e50f045eff0a3a96403bf",
+     "size": 563336717
+    },
+    "co2e_100yr": {
+     "etag": "b62fae486aa44ea687e0446b08dcb2d5-68",
+     "last_modified": "Thu, 24 Sep 2026 10:45:11 GMT",
+     "sha256": "1220922552ec64004200e73b4bcb1405f05d1726178256ca81af1bc7956bfad34bf2",
+     "size": 569231703
+    },
+    "co2e_20yr": {
+     "etag": "805f6416442952796d302af81cb1cd06-68",
+     "last_modified": "Thu, 24 Sep 2026 10:45:20 GMT",
+     "sha256": "1220e07eb0b5f9852ce6017941e32ba879dcf4100999c56c33150d70efd74f2bc678",
+     "size": 567702943
+    },
+    "n2o": {
+     "etag": "32f65057ac2b98f9b0bcb235e67fee66-65",
+     "last_modified": "Thu, 24 Sep 2026 10:45:32 GMT",
+     "sha256": "1220b16be60ea1c4852b3372f8fed25ca9bb31cf604590a85cc14f1259d8cff32e15",
+     "size": 542554698
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      5.0,
+      20.0,
+      200.0,
+      500.0,
+      2000.0
+     ],
+     "co2": [
+      2000.0,
+      10000.0,
+      50000.0,
+      200000.0,
+      1000000.0
+     ],
+     "co2e_100yr": [
+      2000.0,
+      20000.0,
+      50000.0,
+      200000.0,
+      1000000.0
+     ],
+     "co2e_20yr": [
+      5000.0,
+      20000.0,
+      100000.0,
+      200000.0,
+      1000000.0
+     ],
+     "n2o": [
+      0.2,
+      2.0,
+      5.0,
+      20.0,
+      50.0
+     ]
+    },
+    "checksum": "1220805022251fa720ac5979f3de78104b917fe7591d1fa5a127391d250e4f30cc34",
+    "confidence_counts": {
+     "low": 96010,
+     "very low": 18062
+    },
+    "etag": "b30a2d4eff781653afb934032267f88f",
+    "hash": "1052108229669305424371074:114072",
+    "locations": 48005,
+    "md5": "b30a2d4eff781653afb934032267f88f",
+    "rows": 114072,
+    "size": 6909004,
+    "subsector_counts": {
+     "non-residential-onsite-fuel-usage": 57036,
+     "residential-onsite-fuel-usage": 57036
+    }
+   },
+   "subsectors": {
+    "non-residential-onsite-fuel-usage": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220c9c2edaafc505eb3f6bccfe8bb8e7f31abbba4210fd27cb3f939ebbebac4bd28",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "2809128b86733ef7184f924f1e1e48b2-6",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173608744689589196632378109:18821880",
+     "md5": "fd85a7ae5faeac57c5f9f74a0683cc96",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other10": [
+       "FUA_Area"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other4": [
+       "Biomass_CO2_emission_factor"
+      ],
+      "other5": [
+       "Biomass_CH4_emission_factor"
+      ],
+      "other6": [
+       "Biomass_N2O_emission_factor"
+      ],
+      "other7": [
+       "Biomass CO2 emissions"
+      ],
+      "other8": [
+       "Biomass CH4 emissions"
+      ],
+      "other9": [
+       "Biomass N2O emissions"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 352016619,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "residential-onsite-fuel-usage": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "12204a9384d42d665c6e4f3e275564002d3fb578b989c87eecfe4b9a99677b235b1c",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "8d307ded6b38081c34608e338c94eb2f-8",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173583290765871478293799025:18821880",
+     "md5": "e9df4f95f5ed63dd5a17429c6118f682",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other10": [
+       "FUA_Area"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other4": [
+       "Biomass_CO2_emission_factor"
+      ],
+      "other5": [
+       "Biomass_CH4_emission_factor"
+      ],
+      "other6": [
+       "Biomass_N2O_emission_factor"
+      ],
+      "other7": [
+       "Biomass CO2 emissions"
+      ],
+      "other8": [
+       "Biomass CH4 emissions"
+      ],
+      "other9": [
+       "Biomass N2O emissions"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 473411941,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "12204756c53fb0e6c54d5c8eeedc44f2dd67daf07e02db27c0946dec094b0ea4d796",
+    "etag": "1f5fecf93a69e5ed06980b3ff5ee7020",
+    "layer": "sources",
+    "md5": "1f5fecf93a69e5ed06980b3ff5ee7020",
+    "size": 56978949
+   }
+  },
+  "forestry-and-land-use": {
+   "built": "2026-12-25T02:32:33Z",
+   "packages": {
+    "ch4": {
+     "etag": "784334bd8bba3d884283c565a4a15361-62",
+     "last_modified": "Thu, 24 Sep 2026 10:44:48 GMT",
+     "sha256": "122049dd9c37968713c3d26e8b722a5dc6cd04159abce874e1e1bc30fb6679fbc5d3",
+     "size": 518688375
+    },
+    "co2": {
+     "etag": "338e9d87593fe52c6138ad58964b3adc-68",
+     "last_modified": "Thu, 24 Sep 2026 10:45:03 GMT",
+     "sha256": "122097fa0bbdcf5dedad6e6bad7c58cfd789941a609fb75c189ce58a46b1f873194a",
+     "size": 564132562
+    },
+    "co2e_100yr": {
+     "etag": "3ef08407a805dd530264b4c28438f7b8-68",
+     "last_modified": "Thu, 24 Sep 2026 10:45:11 GMT",
+     "sha256": "1220a6f4b8e4ec3f245f969a473c8fd6f71efac652ee3994d394240e6f05c9a7e108",
+     "size": 567145141
+    },
+    "co2e_20yr": {
+     "etag": "51fdc38035ab94a0dddbd1837c0b5fc7-68",
+     "last_modified": "Thu, 24 Sep 2026 10:45:23 GMT",
+     "sha256": "12205394bc3fb042345eb824c020f372548a4c004f033b137d2fbbb7cd13747f6f5a",
+     "size": 567465909
+    },
+    "n2o": {
+     "etag": "66185cd5df9703b34231a02e9047c89b-62",
+     "last_modified": "Thu, 24 Sep 2026 10:45:33 GMT",
+     "sha256": "12201a84c6a41a62dc57c6eecefcc86b09cda53fba12e706a3c044cad497bad3090c",
+     "size": 514948542
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      20.0,
+      100.0,
+      500.0,
+      2000.0,
+      10000.0
+     ],
+     "co2": [
+      5000.0,
+      20000.0,
+      100000.0,
+      500000.0,
+      2000000.0
+     ],
+     "co2e_100yr": [
+      5000.0,
+      20000.0,
+      100000.0,
+      500000.0,
+      2000000.0
+     ],
+     "co2e_20yr": [
+      5000.0,
+      20000.0,
+      100000.0,
+      500000.0,
+      2000000.0
+     ],
+     "n2o": []
+    },
+    "checksum": "1220b74f8ce1f0ab1893a39cb4d6f26a24d1849766a665ee1b435e69ef69320f49b4",
+    "confidence_counts": {
+     "low": 62,
+     "medium": 6992,
+     "very low": 570336
+    },
+    "etag": "cccd83a4ff51b5c84bdbd63830bc405f",
+    "hash": "5321320899371897066526328:577390",
+    "locations": 55039,
+    "md5": "cccd83a4ff51b5c84bdbd63830bc405f",
+    "rows": 577390,
+    "size": 10378362,
+    "subsector_counts": {
+     "forest-land-clearing": 57034,
+     "forest-land-degradation": 57034,
+     "forest-land-fires": 57036,
+     "net-forest-land": 57036,
+     "net-shrubgrass": 57036,
+     "net-soil-organic-carbon": 57036,
+     "net-wetland": 57036,
+     "removals": 57036,
+     "shrubgrass-fires": 57036,
+     "water-reservoirs": 7034,
+     "wetland-fires": 57036
+    }
+   },
+   "subsectors": {
+    "forest-land-clearing": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220a5ca375e8c86eed1bb1382889f69a2fbf436b67a676389a55f29e22123054264",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "2355e392746e22a568cd650978a37746",
+     "gas_rows": {
+      "ch4": 3764244,
+      "co2": 3764244,
+      "co2e_100yr": 3764244,
+      "co2e_20yr": 3764244,
+      "n2o": 3764244
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48003,
+      "ghs-fua": 9031
+     },
+     "hash": "173566076012710412365663435:18821220",
+     "md5": "2355e392746e22a568cd650978a37746",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821220,
+     "rows_without_geometry": 2980230,
+     "size": 30993385,
+     "sources": 57034,
+     "sources_without_country": 9191,
+     "sources_without_name": 48003,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "forest-land-degradation": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "12201bedac9d2a2a28c4ce46c6816734b3a0c2a0dbc5ddcc296fd3ecab4c0a7a4c71",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "bf42aaf1abc60a1df68cb4050163f490",
+     "gas_rows": {
+      "ch4": 3764244,
+      "co2": 3764244,
+      "co2e_100yr": 3764244,
+      "co2e_20yr": 3764244,
+      "n2o": 3764244
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48003,
+      "ghs-fua": 9031
+     },
+     "hash": "173589083602098390332789420:18821220",
+     "md5": "bf42aaf1abc60a1df68cb4050163f490",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821220,
+     "rows_without_geometry": 2980230,
+     "size": 17442111,
+     "sources": 57034,
+     "sources_without_country": 9191,
+     "sources_without_name": 48003,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "forest-land-fires": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "122008e16f60e8cb00392bf8f0bc203c9b7bbd7ffec5b92fcb77591ee00cceae5080",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "8bdfd7e3a75b24ffb8374ca2bba61f1e",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173605048926775116682211717:18821880",
+     "md5": "8bdfd7e3a75b24ffb8374ca2bba61f1e",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 18662807,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "net-forest-land": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "122097ac682e13b0c6dfc61d0282e42b14e807f36fbf90964e359f081ebd3c01d55f",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "e3f6ebfd5e1682931ae7f4da94b3b932",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173622840938024094140044063:18821880",
+     "md5": "e3f6ebfd5e1682931ae7f4da94b3b932",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 19763589,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "net-shrubgrass": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220ab18c4a688c9b1782063f2916e48c9625c60767c67857f22c890261207cde021",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "7ea45bbf3a429cddc20bdf9975109648",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173620948714754424535666393:18821880",
+     "md5": "7ea45bbf3a429cddc20bdf9975109648",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 19871027,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "net-soil-organic-carbon": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "122087cb5453939b7814f556461b029896a16d68eea5fa8ccc1b5baeb9863559e8d6",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "1373121309184907a95a2c5644ff65b7",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173595447709142764643693899:18821880",
+     "md5": "1373121309184907a95a2c5644ff65b7",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 19072269,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "net-wetland": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "122049582128ee080b645ad4c5fc3360ea29012cde3fb5932f3e3b7ae18bfc3001f9",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "23e653919aad2e8483429288cc3ea442",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173622265500222339667081591:18821880",
+     "md5": "23e653919aad2e8483429288cc3ea442",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 18206604,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "removals": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220a4d6147ec100d8b9062929928a72197dcb676472da06d0f8bdfbbc241d6db235",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "0a618476acecde72cd70969f11d3288a",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173631076095794434804219659:18821880",
+     "md5": "0a618476acecde72cd70969f11d3288a",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 20097518,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "shrubgrass-fires": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220c1a1d692d6254c5a625d37c5ca7a5e7303683ea670a50f34ff78f5b17da39461",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "9d3ce7540b6cacbdfe6a26de221c9091",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173581609186048523420533650:18821880",
+     "md5": "9d3ce7540b6cacbdfe6a26de221c9091",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 15755367,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "water-reservoirs": {
+     "bbox": [
+      -153.0267,
+      -45.8796,
+      176.8152,
+      70.3847
+     ],
+     "checksum": "12204cda2ed8530a9bbc3ac6fff50fa9d925f902f97b1fefa5a058719ec098a52f1b",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "b21cc57bdf2e78904d26cbfa8de2f987",
+     "gas_rows": {
+      "ch4": 464244,
+      "co2": 464244,
+      "co2e_100yr": 464244,
+      "co2e_20yr": 464244,
+      "n2o": 464244
+     },
+     "geometry_ref_kinds": {
+      "none": 7034
+     },
+     "hash": "21410955238399805459053930:2321220",
+     "md5": "b21cc57bdf2e78904d26cbfa8de2f987",
+     "other_fields": {
+      "other1": [
+       "IPCC Reservoir Category (either \u2018FLRF\u2019 or \u2018LCFL\u2019)"
+      ],
+      "other2": [
+       "Climate Zone"
+      ],
+      "other3": [
+       "satellite data quality"
+      ],
+      "other4": [
+       "All_reservoir_uses_Hydrolakes"
+      ],
+      "other5": [
+       "Commissioning_year"
+      ],
+      "other6": [
+       "Trophic_status"
+      ],
+      "other7": [
+       "ice_covered"
+      ],
+      "other8": [
+       "decommissioning_year"
+      ]
+     },
+     "rows": 2321220,
+     "rows_without_geometry": 0,
+     "size": 19058296,
+     "sources": 7034,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "wetland-fires": {
+     "bbox": [
+      -178.3752,
+      -80.3609,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "1220e402b0065056fc9e09c466c0e4bb77d2d2b2ecc84a482dfb48bbaab22306dc33",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "ce28dc012fa1c96fd91a38b1291a62af",
+     "gas_rows": {
+      "ch4": 3764376,
+      "co2": 3764376,
+      "co2e_100yr": 3764376,
+      "co2e_20yr": 3764376,
+      "n2o": 3764376
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48005,
+      "ghs-fua": 9031
+     },
+     "hash": "173561981041097869892943796:18821880",
+     "md5": "ce28dc012fa1c96fd91a38b1291a62af",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18821880,
+     "rows_without_geometry": 2980230,
+     "size": 11911580,
+     "sources": 57036,
+     "sources_without_country": 9191,
+     "sources_without_name": 48005,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "12206bb75cfa16683260ae0ac950e5cc4bf1e20406be0c30afbdce8514970e15dae0",
+    "etag": "007e3c0e7be0f30e5e3495acbe99b6bf",
+    "layer": "sources",
+    "md5": "007e3c0e7be0f30e5e3495acbe99b6bf",
+    "size": 64612221
+   }
+  },
+  "fossil-fuel-operations": {
+   "built": "2026-12-25T02:34:08Z",
+   "packages": {
+    "ch4": {
+     "etag": "6928219c285bf7d9f5091e071d6d2d04-2",
+     "last_modified": "Thu, 24 Sep 2026 10:44:51 GMT",
+     "sha256": "12202ec08384cbd6eeca355dce6b48850421acf5a5c8b64ccc220df6ee9012080946",
+     "size": 13651361
+    },
+    "co2": {
+     "etag": "6ed8830f3100a359745f687aa2acb1d6-2",
+     "last_modified": "Thu, 24 Sep 2026 10:45:06 GMT",
+     "sha256": "1220a81d3d34a34b8a71afbaf9c5ec881bd06a00b7de44dc8a943687560935915843",
+     "size": 13806382
+    },
+    "co2e_100yr": {
+     "etag": "60720098490e6cdf84c1e80bb9981087-2",
+     "last_modified": "Thu, 24 Sep 2026 10:45:13 GMT",
+     "sha256": "12200594d155aba14bf55dd81bd992b6238890705078b5bbedd99db6b3886b8c1f71",
+     "size": 14015463
+    },
+    "co2e_20yr": {
+     "etag": "0f88efbec102dfc0bfcd39f8d1e4fc04-2",
+     "last_modified": "Thu, 24 Sep 2026 10:45:23 GMT",
+     "sha256": "1220365c2616ff4aa3dde37b357caefae7f11f0f1f0c1553ea9461b80f7a26978bd4",
+     "size": 13996606
+    },
+    "n2o": {
+     "etag": "6c21b31de538bf38ba1b8d6f35d646b7-2",
+     "last_modified": "Thu, 24 Sep 2026 10:45:33 GMT",
+     "sha256": "1220480008185957630d8aa267819258325092069dd8a68be1a56041fe1abe2e8e86",
+     "size": 12870050
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      5000.0,
+      10000.0,
+      20000.0,
+      100000.0,
+      500000.0
+     ],
+     "co2": [
+      50000.0,
+      200000.0,
+      1000000.0,
+      2000000.0,
+      10000000.0
+     ],
+     "co2e_100yr": [
+      200000.0,
+      500000.0,
+      2000000.0,
+      5000000.0,
+      20000000.0
+     ],
+     "co2e_20yr": [
+      500000.0,
+      1000000.0,
+      2000000.0,
+      10000000.0,
+      50000000.0
+     ],
+     "n2o": [
+      0.2,
+      1.0,
+      5.0,
+      20.0
+     ]
+    },
+    "checksum": "122074e9dfdff3f43aad278d15baf9508668c7a4582de66faced66f6690dcff56752",
+    "confidence_counts": {
+     "high": 5,
+     "low": 1905,
+     "medium": 243,
+     "very low": 5064
+    },
+    "etag": "5804774acf7ac903e681c7793bd48f8b",
+    "hash": "65839520941181766715996:7217",
+    "locations": 6047,
+    "md5": "5804774acf7ac903e681c7793bd48f8b",
+    "rows": 7217,
+    "size": 536124,
+    "subsector_counts": {
+     "coal-mining": 4803,
+     "oil-and-gas-production": 843,
+     "oil-and-gas-refining": 728,
+     "oil-and-gas-transport": 843
+    }
+   },
+   "subsectors": {
+    "coal-mining": {
+     "bbox": [
+      -149.26,
+      -53.0007,
+      178.7661,
+      78.1568
+     ],
+     "checksum": "1220eee8cae68481eb06a69bad6ec0b778fbafcf93f0daf3a4c8feab447d8d397cb3",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "cded4e1e115a89c6d6819e54a8f7ecc8",
+     "gas_rows": {
+      "ch4": 316998,
+      "co2": 316998,
+      "co2e_100yr": 316998,
+      "co2e_20yr": 316998,
+      "n2o": 316998
+     },
+     "geometry_ref_kinds": {
+      "none": 4803
+     },
+     "hash": "14615655186828348601851740:1584990",
+     "md5": "cded4e1e115a89c6d6819e54a8f7ecc8",
+     "other_fields": {
+      "other1": [
+       "Coal Type"
+      ],
+      "other10": [
+       "Emissions from fuel combustion"
+      ],
+      "other2": [
+       "Coal Grade"
+      ],
+      "other3": [
+       "Total Reserves (Proven and Probable)"
+      ],
+      "other4": [
+       "Total Resource (Inferred, Indicated, Measured)"
+      ],
+      "other5": [
+       "Primary Consumer, Destination"
+      ],
+      "other6": [
+       "Coal Plant, Steel Plant, Terminal"
+      ],
+      "other7": [
+       "Mine Depth "
+      ],
+      "other8": [
+       "Mine Size "
+      ],
+      "other9": [
+       "GEM Wiki Page (ENG)"
+      ]
+     },
+     "rows": 1584990,
+     "rows_without_geometry": 0,
+     "size": 6068969,
+     "sources": 4803,
+     "sources_without_country": 3,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "oil-and-gas-production": {
+     "bbox": [
+      -151.3216,
+      -52.7431,
+      176.7559,
+      72.1083
+     ],
+     "checksum": "1220915f5a549e51c5d0d7028e89bf087a5e2dd38cd174940a9d2b2ad78aee6f07c0",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "910aef9486607763eaa4c922316d9399",
+     "gas_rows": {
+      "ch4": 55638,
+      "co2": 55638,
+      "co2e_100yr": 55638,
+      "co2e_20yr": 55638,
+      "n2o": 55638
+     },
+     "geometry_ref_kinds": {
+      "none": 843
+     },
+     "hash": "2566715969193599458167411:278190",
+     "md5": "910aef9486607763eaa4c922316d9399",
+     "other_fields": {
+      "other1": [
+       "basin name"
+      ],
+      "other2": [
+       "emissions from combustion"
+      ],
+      "other3": [
+       "emissions from fugitive"
+      ],
+      "other4": [
+       "emissions from flaring"
+      ],
+      "other5": [
+       "emissions from venting"
+      ],
+      "other6": [
+       "emissions from land use"
+      ]
+     },
+     "rows": 278190,
+     "rows_without_geometry": 0,
+     "size": 1117077,
+     "sources": 843,
+     "sources_without_country": 169,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "oil-and-gas-refining": {
+     "bbox": [
+      -158.0914,
+      -52.6239,
+      174.494,
+      70.3249
+     ],
+     "checksum": "12201eace4742a3a377bb775060d27335f74763fc77f3b08a65907c3e7921e943405",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "0777a22042a095c30682aecc4cb77120",
+     "gas_rows": {
+      "ch4": 48048,
+      "co2": 48048,
+      "co2e_100yr": 48048,
+      "co2e_20yr": 48048,
+      "n2o": 48048
+     },
+     "geometry_ref_kinds": {
+      "none": 728
+     },
+     "hash": "2214411174398826141286651:240240",
+     "md5": "0777a22042a095c30682aecc4cb77120",
+     "other_fields": {
+      "other3": [
+       "% combustion"
+      ],
+      "other4": [
+       "% fugitive and processing"
+      ],
+      "other5": [
+       "% flaring"
+      ]
+     },
+     "rows": 240240,
+     "rows_without_geometry": 0,
+     "size": 1517054,
+     "sources": 728,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "oil-and-gas-transport": {
+     "bbox": [
+      -151.3216,
+      -52.7431,
+      176.7559,
+      72.1083
+     ],
+     "checksum": "12201342b82ac311dfa28d2b9db116f5067cd6c5258c5c554bb55ca7c01198d66bc0",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "4dfeb648a9d180a14355d29e380a345f",
+     "gas_rows": {
+      "ch4": 55638,
+      "co2": 55638,
+      "co2e_100yr": 55638,
+      "co2e_20yr": 55638,
+      "n2o": 55638
+     },
+     "geometry_ref_kinds": {
+      "none": 843
+     },
+     "hash": "2563230973673653471553068:278190",
+     "md5": "4dfeb648a9d180a14355d29e380a345f",
+     "other_fields": {
+      "other1": [
+       "basin polygon"
+      ],
+      "other2": [
+       "emissions from combustion"
+      ],
+      "other3": [
+       "emissions from fugitive"
+      ],
+      "other4": [
+       "emissions from flaring"
+      ],
+      "other5": [
+       "emissions from venting"
+      ],
+      "other6": [
+       "emissions from land use"
+      ]
+     },
+     "rows": 278190,
+     "rows_without_geometry": 0,
+     "size": 824195,
+     "sources": 843,
+     "sources_without_country": 169,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "122071d378591a7807424586705191f9ee2c275681b2197a9b427d0b1b15f806dc33",
+    "etag": "c8e97cb0af393b4941e255acbe8be1fe",
+    "layer": "sources",
+    "md5": "c8e97cb0af393b4941e255acbe8be1fe",
+    "size": 6820314
+   }
+  },
+  "manufacturing": {
+   "built": "2026-12-25T02:34:05Z",
+   "packages": {
+    "ch4": {
+     "etag": "a198ad336001328d0fd40ddb16b27b18-6",
+     "last_modified": "Thu, 24 Sep 2026 10:44:51 GMT",
+     "sha256": "12205531101a166eeb68950010db3f60d9ca0b83d9cb5e47bd8138eebb637448a1aa",
+     "size": 43052682
+    },
+    "co2": {
+     "etag": "8cc5934d08311c8218c764638af37aad-6",
+     "last_modified": "Thu, 24 Sep 2026 10:45:06 GMT",
+     "sha256": "1220f2bf29097c73c906594a2b2df6f37b70a8908718d11e7c8acfaaa285c01d416c",
+     "size": 45558309
+    },
+    "co2e_100yr": {
+     "etag": "9d78344947c969269416fb2e0bca8cd2-6",
+     "last_modified": "Thu, 24 Sep 2026 10:45:14 GMT",
+     "sha256": "122051dd3003112986d7167689147794871425798ed3ae8926297c964f72234e3186",
+     "size": 45852775
+    },
+    "co2e_20yr": {
+     "etag": "5aa207f34b183566eee0a9cf70a51fe6-6",
+     "last_modified": "Thu, 24 Sep 2026 10:45:24 GMT",
+     "sha256": "1220e55b33df19db01850bb67f6c65f20e36e9c9d92f60be9d006ccc0bb90382d2e8",
+     "size": 45870222
+    },
+    "n2o": {
+     "etag": "d8ef8ca5435436d2d9e17fedee33c52b-6",
+     "last_modified": "Thu, 24 Sep 2026 10:45:34 GMT",
+     "sha256": "1220794bc2d1e7dd479bac6ec729c59a82b76c650826e469d32f1bc64b5be4c8f917",
+     "size": 42943561
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      0.1,
+      1.0,
+      2.0,
+      10.0,
+      1000.0
+     ],
+     "co2": [
+      2000.0,
+      20000.0,
+      200000.0,
+      1000000.0,
+      5000000.0
+     ],
+     "co2e_100yr": [
+      2000.0,
+      20000.0,
+      200000.0,
+      1000000.0,
+      5000000.0
+     ],
+     "co2e_20yr": [
+      2000.0,
+      20000.0,
+      200000.0,
+      1000000.0,
+      5000000.0
+     ],
+     "n2o": [
+      0.02,
+      0.2,
+      2.0,
+      10.0
+     ]
+    },
+    "checksum": "1220c944c88422ddc7329b9629ed134dfafe924d9998d736fe5186e8e35bd5a4aa7b",
+    "confidence_counts": {
+     "low": 1535,
+     "medium": 2176,
+     "very low": 30020
+    },
+    "etag": "e6ce53d55cb87f08c3ba858e3e1927f2",
+    "hash": "311401056236509916790660:33731",
+    "locations": 31320,
+    "md5": "e6ce53d55cb87f08c3ba858e3e1927f2",
+    "rows": 33731,
+    "size": 2213891,
+    "subsector_counts": {
+     "aluminum": 318,
+     "cement": 2207,
+     "chemicals": 448,
+     "food-beverage-tobacco": 15047,
+     "glass": 482,
+     "iron-and-steel": 1017,
+     "lime": 1636,
+     "other-chemicals": 439,
+     "other-manufacturing": 398,
+     "other-metals": 418,
+     "petrochemical-steam-cracking": 241,
+     "pulp-and-paper": 344,
+     "textiles-leather-apparel": 10736
+    }
+   },
+   "subsectors": {
+    "aluminum": {
+     "bbox": [
+      -128.7037,
+      -46.589,
+      168.3837,
+      67.194
+     ],
+     "checksum": "1220af092d3ef524eab2b845081ba86dedf98fd75e12e7d1b8031c252e67c050065e",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "7e5b5dec579bfd69b7e8804045188491",
+     "gas_rows": {
+      "ch4": 20988,
+      "co2": 20988,
+      "co2e_100yr": 20988,
+      "co2e_20yr": 20988,
+      "n2o": 20988
+     },
+     "geometry_ref_kinds": {
+      "none": 318
+     },
+     "hash": "967492479673986660215520:104940",
+     "md5": "7e5b5dec579bfd69b7e8804045188491",
+     "other_fields": {
+      "other1": [
+       "total emissions factor. Aluminium: anode Consumption emissions + anode Production Emissions + Electrolysis Electricity Emissions. Alumina: Refining direct emissions + electricity use emissions"
+      ],
+      "other10": [
+       "field_not_included"
+      ],
+      "other2": [
+       "total emissions"
+      ],
+      "other3": [
+       "electricity_use_factor"
+      ],
+      "other4": [
+       "electricity_use"
+      ],
+      "other5": [
+       "grid_emissions_intensity"
+      ],
+      "other6": [
+       "Percentage of emissions from smelting"
+      ],
+      "other7": [
+       "Percent of emissions from fuel combustion"
+      ],
+      "other8": [
+       "field_not_included"
+      ],
+      "other9": [
+       "field_not_included"
+      ]
+     },
+     "rows": 104940,
+     "rows_without_geometry": 0,
+     "size": 832256,
+     "sources": 318,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "cement": {
+     "bbox": [
+      -123.0239,
+      -46.7898,
+      178.3894,
+      69.3212
+     ],
+     "checksum": "12201a1ef9416512df5ac198b87fdd70c5189dc816aaffd120abf38897755d6e23eb",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "2c5d8f42b5ef8cf34eae3a338984d00e",
+     "gas_rows": {
+      "ch4": 145662,
+      "co2": 145662,
+      "co2e_100yr": 145662,
+      "co2e_20yr": 145662,
+      "n2o": 145662
+     },
+     "geometry_ref_kinds": {
+      "none": 2207
+     },
+     "hash": "6716925124939156416029061:728310",
+     "md5": "2c5d8f42b5ef8cf34eae3a338984d00e",
+     "other_fields": {
+      "other1": [
+       "Direct and Indirect emissions factor: calcination, fuel use and electricity use"
+      ],
+      "other10": [
+       "model_methodology"
+      ],
+      "other2": [
+       "Calcination emissions factor"
+      ],
+      "other3": [
+       "Fuel emissions factor"
+      ],
+      "other4": [
+       "electricity_use_factor"
+      ],
+      "other5": [
+       "electricity_use"
+      ],
+      "other6": [
+       "grid_emissions_intensity"
+      ],
+      "other7": [
+       "cement_type"
+      ],
+      "other8": [
+       "ers_technology"
+      ],
+      "other9": [
+       "clinker_to_cement_ratio"
+      ]
+     },
+     "rows": 728310,
+     "rows_without_geometry": 0,
+     "size": 7000829,
+     "sources": 2207,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "chemicals": {
+     "bbox": [
+      -123.0926,
+      -52.9403,
+      174.2908,
+      63.4122
+     ],
+     "checksum": "122031ee1ca94b7aecce3b704452fc4400402067f3c4a4bde7b92234b6efc9af4e83",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "f037a925bc99d437b0128cd9779db2c7",
+     "gas_rows": {
+      "ch4": 29568,
+      "co2": 29568,
+      "co2e_100yr": 29568,
+      "co2e_20yr": 29568,
+      "n2o": 29568
+     },
+     "geometry_ref_kinds": {
+      "none": 448
+     },
+     "hash": "1367376399186228472444801:147840",
+     "md5": "f037a925bc99d437b0128cd9779db2c7",
+     "other_fields": {},
+     "rows": 147840,
+     "rows_without_geometry": 0,
+     "size": 285896,
+     "sources": 448,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "food-beverage-tobacco": {
+     "bbox": [
+      -166.5516,
+      -37.8144,
+      151.2149,
+      64.9582
+     ],
+     "checksum": "122085a6a6075f53e9b8f0fdfc754c9b46c96b530a7803f776da1a60276ed27c7dd0",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "22982e93c7dfec29a222759239c1769f",
+     "gas_rows": {
+      "ch4": 993102,
+      "co2": 993102,
+      "co2e_100yr": 993102,
+      "co2e_20yr": 993102,
+      "n2o": 993102
+     },
+     "geometry_ref_kinds": {
+      "none": 15047
+     },
+     "hash": "45802041651482240750462776:4965510",
+     "md5": "22982e93c7dfec29a222759239c1769f",
+     "other_fields": {},
+     "rows": 4965510,
+     "rows_without_geometry": 0,
+     "size": 3776341,
+     "sources": 15047,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "glass": {
+     "bbox": [
+      -123.2571,
+      27.9801,
+      27.5642,
+      63.4759
+     ],
+     "checksum": "1220facee9075f7a600a7e887f17c0fb1b700c6ae79d2cb44245a0f35546fba76e6c",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "cc51b704343b1e7d69246f2a2bfafea0",
+     "gas_rows": {
+      "ch4": 31812,
+      "co2": 31812,
+      "co2e_100yr": 31812,
+      "co2e_20yr": 31812,
+      "n2o": 31812
+     },
+     "geometry_ref_kinds": {
+      "none": 482
+     },
+     "hash": "1465215352016483684212192:159060",
+     "md5": "cc51b704343b1e7d69246f2a2bfafea0",
+     "other_fields": {},
+     "rows": 159060,
+     "rows_without_geometry": 0,
+     "size": 396721,
+     "sources": 482,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "iron-and-steel": {
+     "bbox": [
+      -123.1617,
+      -37.8315,
+      174.7274,
+      66.3111
+     ],
+     "checksum": "12206e25610367d6c0047fd76300ca8c0754fbf197585732e965ae4ce954cd180347",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "1a4b27e939cf3fd3140c6e8638e7a799",
+     "gas_rows": {
+      "ch4": 67122,
+      "co2": 67122,
+      "co2e_100yr": 67122,
+      "co2e_20yr": 67122,
+      "n2o": 67122
+     },
+     "geometry_ref_kinds": {
+      "none": 1017
+     },
+     "hash": "3096611031335430368346924:335610",
+     "md5": "1a4b27e939cf3fd3140c6e8638e7a799",
+     "other_fields": {
+      "other1": [
+       "Direct and Indirect emissions factor: includes electricity use"
+      ],
+      "other10": [
+       "field_not_included"
+      ],
+      "other2": [
+       "direct and indirect emissions"
+      ],
+      "other3": [
+       "electricity_use_factor"
+      ],
+      "other4": [
+       "electricity_use"
+      ],
+      "other5": [
+       "grid_emissions_intensity"
+      ],
+      "other6": [
+       "model_methodology"
+      ],
+      "other7": [
+       "percentage_of_scrap_metal_utilized"
+      ],
+      "other8": [
+       "Percentage of IPPU emissions"
+      ],
+      "other9": [
+       "field_not_included"
+      ]
+     },
+     "rows": 335610,
+     "rows_without_geometry": 0,
+     "size": 3936920,
+     "sources": 1017,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "lime": {
+     "bbox": [
+      -122.7825,
+      -27.4599,
+      153.0439,
+      66.307
+     ],
+     "checksum": "12205c87bd6ff00a6522c0f15eb8d14109663722a517589fdbe867628f772b79ab0f",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "9dd0699aa623f3561c8806abbe2b2e55",
+     "gas_rows": {
+      "ch4": 107976,
+      "co2": 107976,
+      "co2e_100yr": 107976,
+      "co2e_20yr": 107976,
+      "n2o": 107976
+     },
+     "geometry_ref_kinds": {
+      "none": 1636
+     },
+     "hash": "4979826338540207016321309:539880",
+     "md5": "9dd0699aa623f3561c8806abbe2b2e55",
+     "other_fields": {},
+     "rows": 539880,
+     "rows_without_geometry": 0,
+     "size": 1242457,
+     "sources": 1636,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "other-chemicals": {
+     "bbox": [
+      -158.112,
+      17.9631,
+      35.3695,
+      61.0839
+     ],
+     "checksum": "1220ca6fb9aa98a2a9a54d98d5055e7a7b11bba31200c9a20af8b4a03a84f9e1c1ce",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "75b19d9aee9d1764e49b8157be1eb436",
+     "gas_rows": {
+      "ch4": 28974,
+      "co2": 28974,
+      "co2e_100yr": 28974,
+      "co2e_20yr": 28974,
+      "n2o": 28974
+     },
+     "geometry_ref_kinds": {
+      "none": 439
+     },
+     "hash": "1336499899693995882086413:144870",
+     "md5": "75b19d9aee9d1764e49b8157be1eb436",
+     "other_fields": {
+      "other1": [
+       "Original sector from reporting entity"
+      ],
+      "other2": [
+       "Data source"
+      ],
+      "other3": [
+       "Original asset ID from data source"
+      ]
+     },
+     "rows": 144870,
+     "rows_without_geometry": 0,
+     "size": 520086,
+     "sources": 439,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "other-manufacturing": {
+     "bbox": [
+      -123.7778,
+      27.5697,
+      35.539,
+      53.5717
+     ],
+     "checksum": "12209d2a0441daa5b01dfbaf8add98e21ccfcd3326367544c74607274d28db7a8a17",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "a2361791f0a895269f0ec53032c5d484",
+     "gas_rows": {
+      "ch4": 26268,
+      "co2": 26268,
+      "co2e_100yr": 26268,
+      "co2e_20yr": 26268,
+      "n2o": 26268
+     },
+     "geometry_ref_kinds": {
+      "none": 398
+     },
+     "hash": "1213520389709947196262593:131340",
+     "md5": "a2361791f0a895269f0ec53032c5d484",
+     "other_fields": {
+      "other1": [
+       "Original sector from reporting entity"
+      ],
+      "other2": [
+       "Data source"
+      ],
+      "other3": [
+       "Original asset ID from data source"
+      ]
+     },
+     "rows": 131340,
+     "rows_without_geometry": 0,
+     "size": 542969,
+     "sources": 398,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "other-metals": {
+     "bbox": [
+      -122.9721,
+      27.8018,
+      24.3903,
+      69.2226
+     ],
+     "checksum": "12205fd8383b66f764179a3da7692af1a4912bb7040123f26da0edb31184aade5741",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "cc60e024245e276a783a98f89152ecbc",
+     "gas_rows": {
+      "ch4": 27588,
+      "co2": 27588,
+      "co2e_100yr": 27588,
+      "co2e_20yr": 27588,
+      "n2o": 27588
+     },
+     "geometry_ref_kinds": {
+      "none": 418
+     },
+     "hash": "1272845614693657128575384:137940",
+     "md5": "cc60e024245e276a783a98f89152ecbc",
+     "other_fields": {
+      "other1": [
+       "Original sector from reporting entity"
+      ],
+      "other2": [
+       "Data source"
+      ],
+      "other3": [
+       "Original asset ID from data source"
+      ]
+     },
+     "rows": 137940,
+     "rows_without_geometry": 0,
+     "size": 504672,
+     "sources": 418,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "petrochemical-steam-cracking": {
+     "bbox": [
+      -113.5488,
+      -38.7659,
+      151.2192,
+      60.2997
+     ],
+     "checksum": "1220c598f002c094ebfb2692147aceb8c1d4522489660c11816ffb2ed5b07d542483",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "dd1b464a5cf8647d62fdeea941567bfd",
+     "gas_rows": {
+      "ch4": 15906,
+      "co2": 15906,
+      "co2e_100yr": 15906,
+      "co2e_20yr": 15906,
+      "n2o": 15906
+     },
+     "geometry_ref_kinds": {
+      "none": 241
+     },
+     "hash": "731095927866096493192941:79530",
+     "md5": "dd1b464a5cf8647d62fdeea941567bfd",
+     "other_fields": {
+      "other1": [
+       "co-located petrochemical facility id"
+      ],
+      "other3": [
+       "% combustion"
+      ],
+      "other4": [
+       "% fugitive and processing"
+      ],
+      "other5": [
+       "% flaring"
+      ]
+     },
+     "rows": 79530,
+     "rows_without_geometry": 0,
+     "size": 319698,
+     "sources": 241,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "pulp-and-paper": {
+     "bbox": [
+      -124.8109,
+      -39.5653,
+      176.7172,
+      63.9852
+     ],
+     "checksum": "1220d579da0e1088e6630640b0bcfbf31f63603dfaa43c5d74e41c7ec63849fb5af4",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "0c3cd27ed1a34de217da4dcd923129e7",
+     "gas_rows": {
+      "ch4": 22704,
+      "co2": 22704,
+      "co2e_100yr": 22704,
+      "co2e_20yr": 22704,
+      "n2o": 22704
+     },
+     "geometry_ref_kinds": {
+      "none": 344
+     },
+     "hash": "1050830684966059017656694:113520",
+     "md5": "0c3cd27ed1a34de217da4dcd923129e7",
+     "other_fields": {
+      "other1": [
+       "model_methodology"
+      ]
+     },
+     "rows": 113520,
+     "rows_without_geometry": 0,
+     "size": 172780,
+     "sources": 344,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "textiles-leather-apparel": {
+     "bbox": [
+      -122.9151,
+      -43.9037,
+      174.9026,
+      67.083
+     ],
+     "checksum": "1220dff36d8836844ae55c1ec625159ad0c1f64adeeba0e23423e077489a6ec33b16",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "7852d1dbfd8a56f23811a87b01fdb5d8",
+     "gas_rows": {
+      "ch4": 708576,
+      "co2": 708576,
+      "co2e_100yr": 708576,
+      "co2e_20yr": 708576,
+      "n2o": 708576
+     },
+     "geometry_ref_kinds": {
+      "none": 10736
+     },
+     "hash": "32689730701441598419807006:3542880",
+     "md5": "7852d1dbfd8a56f23811a87b01fdb5d8",
+     "other_fields": {},
+     "rows": 3542880,
+     "rows_without_geometry": 0,
+     "size": 2155919,
+     "sources": 10736,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "1220bf7b0eb621becf096a4ec33158e5e13ca6ad79fccae21a419bbe8056388e4284",
+    "etag": "2e7544476c1c1577947cb8af26c2bc7f",
+    "layer": "sources",
+    "md5": "2e7544476c1c1577947cb8af26c2bc7f",
+    "size": 19147974
+   }
+  },
+  "mineral-extraction": {
+   "built": "2026-12-25T01:32:07Z",
+   "packages": {
+    "ch4": {
+     "etag": "25e787f8567a51571e558cc20a277226",
+     "last_modified": "Thu, 24 Sep 2026 10:44:48 GMT",
+     "sha256": "12200fa8cabc7b48be366f2403c45e7081111ca780004ef45d5f3c6cb06f7cfa6b82",
+     "size": 2340404
+    },
+    "co2": {
+     "etag": "4e6e073f32ba1585dc24b34dcae8a7cf",
+     "last_modified": "Thu, 24 Sep 2026 10:45:06 GMT",
+     "sha256": "122093d52a79bdfa68715c81c2a133fe51310c249f6c6f18b73cdb1adfc4728b9940",
+     "size": 2839289
+    },
+    "co2e_100yr": {
+     "etag": "d27e8a48e68b141fa4ad5440564e03c7",
+     "last_modified": "Thu, 24 Sep 2026 10:45:15 GMT",
+     "sha256": "12201b6e5468bfe8ea8603c42174f0e98655895b17970d26c5f1cb238995bc5451c5",
+     "size": 2913908
+    },
+    "co2e_20yr": {
+     "etag": "ea8dad4a69a34e4aa8134baaf51a0940",
+     "last_modified": "Thu, 24 Sep 2026 10:45:25 GMT",
+     "sha256": "1220c45756d988967ff41560b3555b64d79022b4999f3168462dced7363a1f60cc76",
+     "size": 2901090
+    },
+    "n2o": {
+     "etag": "798dab027eba404a121bb0d115871b4b",
+     "last_modified": "Thu, 24 Sep 2026 10:45:34 GMT",
+     "sha256": "12200ed041e8112e762f02b9d6cf99c0ffd4318bb9ab925a69cb6bb5dd57089d3751",
+     "size": 2339737
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [],
+     "co2": [
+      50000.0,
+      100000.0,
+      200000.0,
+      500000.0,
+      1000000.0
+     ],
+     "co2e_100yr": [
+      50000.0,
+      100000.0,
+      200000.0,
+      500000.0,
+      1000000.0
+     ],
+     "co2e_20yr": [
+      50000.0,
+      100000.0,
+      200000.0,
+      500000.0,
+      1000000.0
+     ],
+     "n2o": []
+    },
+    "checksum": "1220147ecc915de312b1e6c0a88d7e374291b15ea43b7c2426556ac26da6a61cfd08",
+    "confidence_counts": {
+     "very low": 1939
+    },
+    "etag": "9355c37357e4d8217372ca236e8a0c6b",
+    "hash": "17697818647242859187505:1939",
+    "locations": 1926,
+    "md5": "9355c37357e4d8217372ca236e8a0c6b",
+    "rows": 1939,
+    "size": 132216,
+    "subsector_counts": {
+     "bauxite-mining": 274,
+     "copper-mining": 914,
+     "iron-mining": 751
+    }
+   },
+   "subsectors": {
+    "bauxite-mining": {
+     "bbox": [
+      -77.5428,
+      -41.8954,
+      160.069,
+      64.3109
+     ],
+     "checksum": "12209f9894d2f4b9ef8f64a3b768a8614fcaa80f24f8daa78ef5725a9c608ed85a3d",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "17bae4afeccf2865e1de8843ed981ed9",
+     "gas_rows": {
+      "ch4": 18084,
+      "co2": 18084,
+      "co2e_100yr": 18084,
+      "co2e_20yr": 18084,
+      "n2o": 18084
+     },
+     "geometry_ref_kinds": {
+      "none": 274
+     },
+     "hash": "834242822485861301413818:90420",
+     "md5": "17bae4afeccf2865e1de8843ed981ed9",
+     "other_fields": {
+      "other1": [
+       "Mine type (open pit, underground or both)"
+      ],
+      "other2": [
+       "Mine status"
+      ],
+      "other3": [
+       "Other minerals mined at this asset"
+      ]
+     },
+     "rows": 90420,
+     "rows_without_geometry": 0,
+     "size": 147456,
+     "sources": 274,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "copper-mining": {
+     "bbox": [
+      -137.2565,
+      -42.0604,
+      149.5711,
+      69.5718
+     ],
+     "checksum": "1220d2a98d389b5c42cbffc77871f6159d29cff32d8e30c84af22a41ea8d0de048c8",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "08eeb7ea0bd3ae424ce7e752dc6dd8e8",
+     "gas_rows": {
+      "ch4": 60324,
+      "co2": 60324,
+      "co2e_100yr": 60324,
+      "co2e_20yr": 60324,
+      "n2o": 60324
+     },
+     "geometry_ref_kinds": {
+      "none": 914
+     },
+     "hash": "2781992380463885033054964:301620",
+     "md5": "08eeb7ea0bd3ae424ce7e752dc6dd8e8",
+     "other_fields": {
+      "other1": [
+       "Mine type (open pit, underground or both)"
+      ],
+      "other2": [
+       "Mine status"
+      ],
+      "other3": [
+       "Other minerals mined at this asset"
+      ]
+     },
+     "rows": 301620,
+     "rows_without_geometry": 0,
+     "size": 527932,
+     "sources": 914,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "iron-mining": {
+     "bbox": [
+      -113.3954,
+      -41.7404,
+      145.7803,
+      71.337
+     ],
+     "checksum": "12203a7f3667ffb5852ce374d8580c1cd6e34cf28c0166cbc6c94f968957fb27ed5e",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "ff03a789fbcc95da9ec06d99157670d6",
+     "gas_rows": {
+      "ch4": 49566,
+      "co2": 49566,
+      "co2e_100yr": 49566,
+      "co2e_20yr": 49566,
+      "n2o": 49566
+     },
+     "geometry_ref_kinds": {
+      "none": 751
+     },
+     "hash": "2285478961437902297995309:247830",
+     "md5": "ff03a789fbcc95da9ec06d99157670d6",
+     "other_fields": {
+      "other1": [
+       "Mine type (open pit, underground or both)"
+      ],
+      "other2": [
+       "Mine status"
+      ],
+      "other3": [
+       "Other minerals mined at this asset"
+      ]
+     },
+     "rows": 247830,
+     "rows_without_geometry": 0,
+     "size": 354304,
+     "sources": 751,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "1220a7940345ffa34cd0d4294f908eeb758fd890252fc9d616acc5b6234335b236fd",
+    "etag": "a80b7cfc3afc4e7505299a01413bece7",
+    "layer": "sources",
+    "md5": "a80b7cfc3afc4e7505299a01413bece7",
+    "size": 1473588
+   }
+  },
+  "power": {
+   "built": "2026-12-25T02:02:54Z",
+   "packages": {
+    "ch4": {
+     "etag": "dc76a4e265a4ec56916bf510ca566da5-3",
+     "last_modified": "Thu, 24 Sep 2026 10:44:51 GMT",
+     "sha256": "122088c6a3bbe43cebed14a8940c5cdd176e38d3fd5cba7a26c6e96b48c06f454534",
+     "size": 20240337
+    },
+    "co2": {
+     "etag": "71fab4dfae1b7a9d554030ce51474a94-4",
+     "last_modified": "Thu, 24 Sep 2026 10:45:06 GMT",
+     "sha256": "12205354c744b1b13cd161c6993e230f560315827d0f3ba68fcda5a58baf11240158",
+     "size": 26584186
+    },
+    "co2e_100yr": {
+     "etag": "097f408549810cb886d828071ddb9a2c-4",
+     "last_modified": "Thu, 24 Sep 2026 10:45:15 GMT",
+     "sha256": "1220b943ede1924633740775abfaeb24617a48039ff5f68eb34020cb07e9ac01305d",
+     "size": 26525723
+    },
+    "co2e_20yr": {
+     "etag": "c202ffb8a097282fc577b7522c6111ec-4",
+     "last_modified": "Thu, 24 Sep 2026 10:45:25 GMT",
+     "sha256": "12201e228045df5d47d2e762bf28c99292f9f20b7e34b7a11ce06509ada805aae655",
+     "size": 26531602
+    },
+    "n2o": {
+     "etag": "d558755d5bd83c2dbbfa8cf6cff83ce4-3",
+     "last_modified": "Thu, 24 Sep 2026 10:45:35 GMT",
+     "sha256": "1220045f64b70085f6b784f9bcd041ba3470f6c43a6867d5d84a56109b52cfedb485",
+     "size": 20240460
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [],
+     "co2": [
+      200000.0,
+      1000000.0,
+      2000000.0,
+      5000000.0,
+      10000000.0
+     ],
+     "co2e_100yr": [
+      200000.0,
+      1000000.0,
+      2000000.0,
+      5000000.0,
+      10000000.0
+     ],
+     "co2e_20yr": [
+      200000.0,
+      1000000.0,
+      2000000.0,
+      5000000.0,
+      10000000.0
+     ],
+     "n2o": []
+    },
+    "checksum": "12209b1448bb4d9310d16fb9e26150d94f1a19994324c05a539d1b7a128246d24f5e",
+    "confidence_counts": {
+     "high": 1962,
+     "low": 641,
+     "medium": 8770,
+     "very low": 170
+    },
+    "etag": "4cc0822e1401bea715618ae1f5c2894a",
+    "hash": "107313094798517961745778:11543",
+    "locations": 11534,
+    "md5": "4cc0822e1401bea715618ae1f5c2894a",
+    "rows": 11543,
+    "size": 592460,
+    "subsector_counts": {
+     "electricity-generation": 11543
+    }
+   },
+   "subsectors": {
+    "electricity-generation": {
+     "bbox": [
+      -179.1338,
+      -52.8966,
+      179.3887,
+      71.292
+     ],
+     "checksum": "12207540515822d304d501e0f4542076066888a3e12829fe36374548b3772a565c86",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "2cfe7c9d964000baa57398332b7e2218",
+     "gas_rows": {
+      "ch4": 761838,
+      "co2": 761838,
+      "co2e_100yr": 761838,
+      "co2e_20yr": 761838,
+      "n2o": 761838
+     },
+     "geometry_ref_kinds": {
+      "none": 11543
+     },
+     "hash": "35105218234704496230065973:3809190",
+     "md5": "2cfe7c9d964000baa57398332b7e2218",
+     "other_fields": {
+      "other1": [
+       "Uncertainty methodology"
+      ],
+      "other2": [
+       "Biomass capacity"
+      ],
+      "other3": [
+       "Biomass generation"
+      ],
+      "other4": [
+       "Biomass emissions"
+      ],
+      "other5": [
+       "capacity_factor"
+      ],
+      "other7": [
+       "grid_marginal_operating_emissions_intensity"
+      ]
+     },
+     "rows": 3809190,
+     "rows_without_geometry": 0,
+     "size": 20493452,
+     "sources": 11543,
+     "sources_without_country": 3,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "12204c13b8143bb22ee52721632ba2531fdfe4bd80b28564c0a62f1220e77d47d0b9",
+    "etag": "68774674c41a4a6d2122192a69a9f9c2",
+    "layer": "sources",
+    "md5": "68774674c41a4a6d2122192a69a9f9c2",
+    "size": 9020615
+   }
+  },
+  "transportation": {
+   "built": "2026-12-25T01:36:18Z",
+   "packages": {
+    "ch4": {
+     "etag": "f709f481564675ddc24f4089f5ea6617-54",
+     "last_modified": "Thu, 24 Sep 2026 10:44:52 GMT",
+     "sha256": "122031e8dc2946e2a487144edd76b1c943733f42b70253386446c8291515a33d5657",
+     "size": 446186276
+    },
+    "co2": {
+     "etag": "b4192e948ec88122fb00c35e86f5e0de-57",
+     "last_modified": "Thu, 24 Sep 2026 10:45:07 GMT",
+     "sha256": "122076855a9ead993ec7a84eacabc2db961a00d747f95ecae0943b3d3fdb9c18b441",
+     "size": 476510441
+    },
+    "co2e_100yr": {
+     "etag": "e66352188626fffc3a2eaeaf056d8e83-58",
+     "last_modified": "Thu, 24 Sep 2026 10:45:15 GMT",
+     "sha256": "1220bbf2a63b4163571bed36ebbd5babddde405c863084fa6e0752dd717ccd1b1e74",
+     "size": 478837166
+    },
+    "co2e_20yr": {
+     "etag": "a273540c8885537fe7d675a20ab04842-58",
+     "last_modified": "Thu, 24 Sep 2026 10:45:26 GMT",
+     "sha256": "122041d38d717b6af50a5c85798e982479413fcbdb236e23538628059aca3b45b3b7",
+     "size": 478714088
+    },
+    "n2o": {
+     "etag": "1f751ac43dcb49227c5a99ecc680c068-54",
+     "last_modified": "Thu, 24 Sep 2026 10:45:35 GMT",
+     "sha256": "122062c0d506842f1c8b4304b4b7e5f0c096e1e63ed9d62ad374f0fcaafe80ddd4a9",
+     "size": 446683270
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      0.5,
+      2.0,
+      5.0,
+      20.0,
+      100.0
+     ],
+     "co2": [
+      20000.0,
+      50000.0,
+      200000.0,
+      500000.0,
+      2000000.0
+     ],
+     "co2e_100yr": [
+      20000.0,
+      50000.0,
+      200000.0,
+      500000.0,
+      2000000.0
+     ],
+     "co2e_20yr": [
+      20000.0,
+      50000.0,
+      200000.0,
+      500000.0,
+      2000000.0
+     ],
+     "n2o": [
+      0.5,
+      1.0,
+      5.0,
+      10.0,
+      50.0
+     ]
+    },
+    "checksum": "122000b1ff9925ea54dc035d97a49204405753962cab289faee4b6e56c43ff82110c",
+    "confidence_counts": {
+     "low": 48002,
+     "medium": 7134,
+     "very low": 26956
+    },
+    "etag": "33f4b594556b778bd3538f5204798675",
+    "hash": "757728532340550803978838:82092",
+    "locations": 63012,
+    "md5": "33f4b594556b778bd3538f5204798675",
+    "rows": 82092,
+    "size": 6949523,
+    "subsector_counts": {
+     "domestic-aviation": 4921,
+     "domestic-shipping": 9160,
+     "international-aviation": 2237,
+     "international-shipping": 8741,
+     "road-transportation": 57033
+    }
+   },
+   "subsectors": {
+    "domestic-aviation": {
+     "bbox": [
+      -179.877,
+      -54.9311,
+      179.422,
+      77.4887
+     ],
+     "checksum": "1220a05918e4b48d05a1089484d3bb08465be968d8d67904ba22b4ce29352c5d0a66",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "77d2ccd86f7b971d5a93b74d78d50a3e",
+     "gas_rows": {
+      "ch4": 324786,
+      "co2": 324786,
+      "co2e_100yr": 324786,
+      "co2e_20yr": 324786,
+      "n2o": 324786
+     },
+     "geometry_ref_kinds": {
+      "none": 4921
+     },
+     "hash": "14970852999196249920506345:1623930",
+     "md5": "77d2ccd86f7b971d5a93b74d78d50a3e",
+     "other_fields": {
+      "other1": [
+       "lto_CO2_tonnes"
+      ],
+      "other2": [
+       "lto_NOx_tonnes"
+      ]
+     },
+     "rows": 1623930,
+     "rows_without_geometry": 0,
+     "size": 19698823,
+     "sources": 4921,
+     "sources_without_country": 30,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "domestic-shipping": {
+     "bbox": [
+      -179.1153,
+      -77.85,
+      179.994,
+      79.6829
+     ],
+     "checksum": "12200a9d564b9cd0806e6f91da684a00800d70bdfa5eec0f8d70bcbd4333294e1961",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "374d31a027c887f66f69b58315d16c17",
+     "gas_rows": {
+      "ch4": 604560,
+      "co2": 604560,
+      "co2e_100yr": 604560,
+      "co2e_20yr": 604560,
+      "n2o": 604560
+     },
+     "geometry_ref_kinds": {
+      "none": 9160
+     },
+     "hash": "27873669628884140719914829:3022800",
+     "md5": "374d31a027c887f66f69b58315d16c17",
+     "other_fields": {
+      "other1": [
+       "economic_zone"
+      ],
+      "other2": [
+       "CO2_emissions_factor"
+      ]
+     },
+     "rows": 3022800,
+     "rows_without_geometry": 0,
+     "size": 54090741,
+     "sources": 9160,
+     "sources_without_country": 158,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "international-aviation": {
+     "bbox": [
+      -179.6671,
+      -54.8433,
+      179.197,
+      78.2462
+     ],
+     "checksum": "12203588ab0d2f334bc4e8003ca22a660782c240c6652dbb65a468650035887690dd",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "ab49634f19b65642ba840e08ea6a4e1f",
+     "gas_rows": {
+      "ch4": 147642,
+      "co2": 147642,
+      "co2e_100yr": 147642,
+      "co2e_20yr": 147642,
+      "n2o": 147642
+     },
+     "geometry_ref_kinds": {
+      "none": 2237
+     },
+     "hash": "6810597295979374869694214:738210",
+     "md5": "ab49634f19b65642ba840e08ea6a4e1f",
+     "other_fields": {
+      "other1": [
+       "lto_CO2_tonnes"
+      ],
+      "other2": [
+       "lto_NOx_tonnes"
+      ]
+     },
+     "rows": 738210,
+     "rows_without_geometry": 0,
+     "size": 7286634,
+     "sources": 2237,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "international-shipping": {
+     "bbox": [
+      -179.1153,
+      -77.85,
+      179.994,
+      78.9223
+     ],
+     "checksum": "122066e6ed34d24e81c9dfa56fcd678367b74ed41631e0811772b52cd4c11220f405",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "839a8bee8d6848b871db0f527b984f9d",
+     "gas_rows": {
+      "ch4": 576906,
+      "co2": 576906,
+      "co2e_100yr": 576906,
+      "co2e_20yr": 576906,
+      "n2o": 576906
+     },
+     "geometry_ref_kinds": {
+      "none": 8741
+     },
+     "hash": "26595401145592367412797467:2884530",
+     "md5": "839a8bee8d6848b871db0f527b984f9d",
+     "other_fields": {
+      "other1": [
+       "economic_zone"
+      ],
+      "other10": [
+       "ship dead weight"
+      ],
+      "other2": [
+       "CO2_emissions_factor"
+      ]
+     },
+     "rows": 2884530,
+     "rows_without_geometry": 0,
+     "size": 39374813,
+     "sources": 8741,
+     "sources_without_country": 143,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "road-transportation": {
+     "bbox": [
+      -178.3752,
+      -55.4902,
+      179.4732,
+      80.7069
+     ],
+     "checksum": "12209c9d66424f11d98917b32fc0abb1fdcff31ab7d61a6eaf8f4441050b50116a47",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "c2f914f0e90cc1fb833e7ae086d99c9b-9",
+     "gas_rows": {
+      "ch4": 3764178,
+      "co2": 3764178,
+      "co2e_100yr": 3764178,
+      "co2e_20yr": 3764178,
+      "n2o": 3764178
+     },
+     "geometry_ref_kinds": {
+      "gadm": 48002,
+      "ghs-fua": 9031
+     },
+     "hash": "173590774382776199345959605:18820890",
+     "md5": "e07a125fdeb3ae4f8854047082b3195b",
+     "other_fields": {
+      "other1": [
+       "Id: level 1 GADM"
+      ],
+      "other2": [
+       "Id: level 2 GADM"
+      ],
+      "other3": [
+       "Aggregation_type"
+      ],
+      "other4": [
+       "PM2.5 from Brakewear"
+      ],
+      "other5": [
+       "PM2.5 from Tirewear"
+      ],
+      "other6": [
+       "PM2.5 from Other"
+      ],
+      "other7": [
+       "total non-GHG HC"
+      ],
+      "other8": [
+       "FUA_Area"
+      ],
+      "other9": [
+       "FUA_population_2015"
+      ]
+     },
+     "rows": 18820890,
+     "rows_without_geometry": 2980230,
+     "size": 538077684,
+     "sources": 57033,
+     "sources_without_country": 9191,
+     "sources_without_name": 48002,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "1220ced2178d8a2c8377ed24ecb3663fac23cabeda948611d59518793130e929e3cf",
+    "etag": "9c3a9bf7af693d5a5fd9a34d57c609f4",
+    "layer": "sources",
+    "md5": "9c3a9bf7af693d5a5fd9a34d57c609f4",
+    "size": 55432399
+   }
+  },
+  "waste": {
+   "built": "2026-12-25T01:37:08Z",
+   "packages": {
+    "ch4": {
+     "etag": "aaa6f87e5a51eb4da631e7cb3d7ed945-36",
+     "last_modified": "Thu, 24 Sep 2026 10:44:53 GMT",
+     "sha256": "12206ab5280a0f0533f42b0e4795abbbd0960e9c41687f681d8180a227005baf0d32",
+     "size": 296729571
+    },
+    "co2": {
+     "etag": "4a07012172c086c01ba149b455cb63b4-28",
+     "last_modified": "Thu, 24 Sep 2026 10:45:07 GMT",
+     "sha256": "1220b87594a9b7b497d169f46d31aab8737c6c5f3240f96c997d42484a12c7d208de",
+     "size": 227324870
+    },
+    "co2e_100yr": {
+     "etag": "992e0a9415cc0606ece537552663cb1c-37",
+     "last_modified": "Thu, 24 Sep 2026 10:45:19 GMT",
+     "sha256": "12200a4a31d3efc37e14d807e24dee4ad9ec9dc1504cc5fd3e7da884b3d7c6c0d93b",
+     "size": 302625597
+    },
+    "co2e_20yr": {
+     "etag": "c8f16159518bd17805484b13976094ca-37",
+     "last_modified": "Thu, 24 Sep 2026 10:45:28 GMT",
+     "sha256": "1220f85596998b593f0d1c74de9fc44f56e5a9af3400320739a632e32601b785a723",
+     "size": 302496717
+    },
+    "n2o": {
+     "etag": "04f794367093cdea33640f6833b6a498-34",
+     "last_modified": "Thu, 24 Sep 2026 10:45:40 GMT",
+     "sha256": "122061a3701c4894059ebd0b7b0d59c758e1ef6125afdad9441f1d70d95bdb6dbb2e",
+     "size": 284597192
+    }
+   },
+   "sources": {
+    "breaks": {
+     "ch4": [
+      2.0,
+      20.0,
+      100.0,
+      1000.0,
+      5000.0
+     ],
+     "co2": [],
+     "co2e_100yr": [
+      500.0,
+      2000.0,
+      10000.0,
+      20000.0,
+      100000.0
+     ],
+     "co2e_20yr": [
+      500.0,
+      2000.0,
+      20000.0,
+      100000.0,
+      500000.0
+     ],
+     "n2o": [
+      1.0,
+      2.0,
+      10.0,
+      50.0,
+      200.0
+     ]
+    },
+    "checksum": "12201b46b7abd591b7e38753b37a9cface9662e154640eb7e5365b36faa1b95cf4a6",
+    "confidence_counts": {
+     "high": 4116,
+     "low": 71371,
+     "medium": 4999,
+     "very low": 3
+    },
+    "etag": "dd5eb5baa32308c5dbd95687f962450a",
+    "hash": "742051913608688724516628:80489",
+    "locations": 73284,
+    "md5": "dd5eb5baa32308c5dbd95687f962450a",
+    "rows": 80489,
+    "size": 5986222,
+    "subsector_counts": {
+     "domestic-wastewater-treatment-and-discharge": 65509,
+     "industrial-wastewater-treatment-and-discharge": 1324,
+     "solid-waste-disposal": 13656
+    }
+   },
+   "subsectors": {
+    "domestic-wastewater-treatment-and-discharge": {
+     "bbox": [
+      -175.302,
+      -54.788,
+      178.482,
+      71.64
+     ],
+     "checksum": "1220eea86e496dc3a9434c63ea3f90ea8b82cf5fa2e935fcfb292ffab313b7faa0dc",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "2246179905b2931863704741e41d062a-6",
+     "gas_rows": {
+      "ch4": 4323594,
+      "co2": 4323594,
+      "co2e_100yr": 4323594,
+      "co2e_20yr": 4323594,
+      "n2o": 4323594
+     },
+     "geometry_ref_kinds": {
+      "gadm": 9564,
+      "none": 55945
+     },
+     "hash": "199402286168527088899104797:21617970",
+     "md5": "9ed7d1de104ab1ceb2f54422f2468ec6",
+     "other_fields": {
+      "other1": [
+       "dilution_factor"
+      ],
+      "other2": [
+       "population_served"
+      ],
+      "other3": [
+       "population_equivalent"
+      ],
+      "other4": [
+       "Plant identification method"
+      ]
+     },
+     "rows": 21617970,
+     "rows_without_geometry": 0,
+     "size": 359006212,
+     "sources": 65509,
+     "sources_without_country": 55,
+     "sources_without_name": 9564,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "industrial-wastewater-treatment-and-discharge": {
+     "bbox": [
+      -124.8109,
+      -39.5653,
+      176.8906,
+      66.3111
+     ],
+     "checksum": "12208f62807fbb84e7f9880d2f6748d8d085329635137619a6e95f0a04c7c2b36b5f",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "d192174a0e9b389bdbcffd87163caaca",
+     "gas_rows": {
+      "ch4": 87384,
+      "co2": 87384,
+      "co2e_100yr": 87384,
+      "co2e_20yr": 87384,
+      "n2o": 87384
+     },
+     "geometry_ref_kinds": {
+      "none": 1324
+     },
+     "hash": "4030222632746699117600422:436920",
+     "md5": "d192174a0e9b389bdbcffd87163caaca",
+     "other_fields": {
+      "other1": [
+       "Plant identification method"
+      ]
+     },
+     "rows": 436920,
+     "rows_without_geometry": 0,
+     "size": 2188549,
+     "sources": 1324,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    },
+    "solid-waste-disposal": {
+     "bbox": [
+      -175.1876,
+      -54.7921,
+      178.2899,
+      78.0901
+     ],
+     "checksum": "1220a285771e52247d4bbfcbcbb682dadd2d793d3b1501f4123681c14c6969669d14",
+     "end": "2026-06-30T00:00:00Z",
+     "etag": "3cae8137e5a2885403d931c7b0818b83",
+     "gas_rows": {
+      "ch4": 901296,
+      "co2": 901296,
+      "co2e_100yr": 901296,
+      "co2e_20yr": 901296,
+      "n2o": 901296
+     },
+     "geometry_ref_kinds": {
+      "none": 13656
+     },
+     "hash": "41572549820488115145316623:4506480",
+     "md5": "3cae8137e5a2885403d931c7b0818b83",
+     "other_fields": {
+      "other1": [
+       "Metadata source"
+      ],
+      "other10": [
+       "Original reported waste in place"
+      ],
+      "other2": [
+       "Landfill area source"
+      ],
+      "other3": [
+       "Native waste id"
+      ],
+      "other4": [
+       "Emissions estimation method"
+      ],
+      "other5": [
+       "Last reported year"
+      ],
+      "other6": [
+       "Operating status"
+      ],
+      "other7": [
+       "Present landfill gas collection system"
+      ],
+      "other8": [
+       "Landfill cover type"
+      ],
+      "other9": [
+       "Original reported annual incoming waste"
+      ]
+     },
+     "rows": 4506480,
+     "rows_without_geometry": 0,
+     "size": 53544520,
+     "sources": 13656,
+     "sources_without_country": 0,
+     "sources_without_name": 0,
+     "start": "2021-01-01T00:00:00Z",
+     "temporal_granularity": [
+      "month"
+     ]
+    }
+   },
+   "summary_year": 2025,
+   "tiles": {
+    "checksum": "1220703c2c198470e04f3c09bbd36a9ab57596d79173bde884191ddbdcaf94f7ecff",
+    "etag": "114551b37904cdf39adc2fe3e009bfd4",
+    "layer": "sources",
+    "md5": "114551b37904cdf39adc2fe3e009bfd4",
+    "size": 51506956
+   }
+  }
+ },
+ "documents": {
+  "about-the-data": {
+   "etag": "e14e969952f268788be2fa00c30cd105",
+   "sha256": "1220e69878f267709a182cb690a49217ee5c2269973395a90182d9f4b207657f126d",
+   "size": 164862,
+   "url": "https://downloads.climatetrace.org/v5.10.0/about_the_data/about_the_data.pdf"
+  },
+  "data-schema": {
+   "etag": "3208f510f9563623dff10656c6546c14",
+   "sha256": "1220eaee3411c2b06866afc3b2a9eead3c957967dbb91efb7f86f97f9bdc2b809e96",
+   "size": 193961,
+   "url": "https://downloads.climatetrace.org/v5.10.0/about_the_data/detailed_data_schema.csv"
+  }
+ },
+ "version": "v5.10.0"
+}

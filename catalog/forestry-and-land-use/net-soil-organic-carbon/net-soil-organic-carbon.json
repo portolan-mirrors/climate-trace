@@ -1,0 +1,371 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+  ],
+  "id": "net-soil-organic-carbon",
+  "collection": "forestry-and-land-use",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -178.3752,
+          -80.3609
+        ],
+        [
+          179.4732,
+          -80.3609
+        ],
+        [
+          179.4732,
+          80.7069
+        ],
+        [
+          -178.3752,
+          80.7069
+        ],
+        [
+          -178.3752,
+          -80.3609
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -178.3752,
+    -80.3609,
+    179.4732,
+    80.7069
+  ],
+  "properties": {
+    "title": "Net soil organic carbon (forestry and land use sector)",
+    "description": "Every net-soil-organic-carbon source of Climate TRACE v5.10.0, one row per source, time step and gas (co2e_100yr, co2e_20yr, co2, ch4, n2o), joined to its confidence levels. Filter on gas before you sum emissions_quantity.",
+    "datetime": null,
+    "start_datetime": "2021-01-01T00:00:00Z",
+    "end_datetime": "2026-06-30T00:00:00Z",
+    "updated": "2026-12-25T02:32:33Z",
+    "version": "v5.10.0",
+    "climatetrace:subsector": "net-soil-organic-carbon",
+    "climatetrace:source_count": 57036,
+    "climatetrace:temporal_granularity": [
+      "month"
+    ],
+    "climatetrace:other_fields": {
+      "other1": [
+        "Id: level 1 GADM"
+      ],
+      "other2": [
+        "Id: level 2 GADM"
+      ],
+      "other3": [
+        "Aggregation_type"
+      ],
+      "other8": [
+        "FUA_Area"
+      ],
+      "other9": [
+        "FUA_population_2015"
+      ]
+    },
+    "table:row_count": 18821880,
+    "license": "CC-BY-4.0",
+    "table:primary_geometry": "geometry",
+    "table:columns": [
+      {
+        "name": "source_id",
+        "type": "int64",
+        "description": "The internal Climate TRACE identifier for each individual source of emissions. Every distinct emissions source is defined by a unique combination of facility name, country, source type, and subsector."
+      },
+      {
+        "name": "source_type",
+        "type": "string",
+        "description": "Description of the emission source classification."
+      },
+      {
+        "name": "source_name",
+        "type": "string",
+        "description": "Name of the entity or source that produced the emissions. Where exact names were not available, Climate TRACE has created descriptive names based on source location. NULL in this mirror where geometry_ref starts with gadm_: those names are GADM region names, which GADM's licence does not let us redistribute."
+      },
+      {
+        "name": "subsector",
+        "type": "string",
+        "description": "The more granular sector name for the emissions being measured (i.e. rice-cultivation, copper-mining, etc.)"
+      },
+      {
+        "name": "start_time",
+        "type": "timestamp",
+        "description": "The time using Coordinated Universal Time (UTC) of emissions, either as an instance of start time of observation."
+      },
+      {
+        "name": "end_time",
+        "type": "timestamp",
+        "description": "The time using Coordinated Universal Time (UTC) of emissions, either as an instance of end time of observation."
+      },
+      {
+        "name": "geometry_ref",
+        "type": "string",
+        "description": "Corresponds to the reference id in the global geopackage at climatetrace.org/data. This id allows matching an aggregated emission source with its boundary geometry. gadm_* ids name GADM 4.1 areas, ghs-fua_* ids name GHSL functional urban areas (see the city-boundaries collection)."
+      },
+      {
+        "name": "gas",
+        "type": "string",
+        "description": "The gas this row reports: co2e_100yr or co2e_20yr (CO2, CH4 and N2O combined as CO2-equivalents with IPCC AR6 global warming potentials over 100 or 20 years), co2, ch4 or n2o. Each source has one row per time step per gas. Filter on it before you sum emissions_quantity."
+      },
+      {
+        "name": "emissions_quantity",
+        "type": "double",
+        "description": "Quantity of gas emitted in metric tonnes. If reported quantity is zero, it means that gas is not emitted. If reported quantity is empty/null/N-A, data is not yet available. For co2e_* rows the unit is tonnes of CO2-equivalent."
+      },
+      {
+        "name": "temporal_granularity",
+        "type": "string",
+        "description": "Resolution of the data available (month or year)."
+      },
+      {
+        "name": "activity",
+        "type": "double",
+        "description": "Activity of the entity producing the emissions, not including units. Activity data are not available for some subsectors due to licensing restrictions."
+      },
+      {
+        "name": "activity_units",
+        "type": "string",
+        "description": "Units of reported \"activity\"."
+      },
+      {
+        "name": "emissions_factor",
+        "type": "double",
+        "description": "Emissions factor of reported activity. Emissions factors vary by sector, subsector, and source type. Differs by gas."
+      },
+      {
+        "name": "emissions_factor_units",
+        "type": "string",
+        "description": "Units of reported \"emissions factor\" field, for example \"t of CO2e_100yr per MWh\"."
+      },
+      {
+        "name": "capacity",
+        "type": "double",
+        "description": "Capacity of the entity producing emissions, not including units. Because 'capacity' has different definitions in different sectors, see capacity_units."
+      },
+      {
+        "name": "capacity_units",
+        "type": "string",
+        "description": "Units of reported \"capacity\" field."
+      },
+      {
+        "name": "capacity_factor",
+        "type": "double",
+        "description": "Corresponds to the ratio of the actual source output (activity) to the source capacity. When data not available, this is not relevant for the subsector."
+      },
+      {
+        "name": "other1",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other1_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other1_def",
+        "type": "string",
+        "description": "Definition of reported data of the other1 field."
+      },
+      {
+        "name": "other2",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other2_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other2_def",
+        "type": "string",
+        "description": "Definition of reported data of the other2 field."
+      },
+      {
+        "name": "other3",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other3_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other3_def",
+        "type": "string",
+        "description": "Definition of reported data of the other3 field."
+      },
+      {
+        "name": "other4",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other4_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other4_def",
+        "type": "string",
+        "description": "Definition of reported data of the other4 field."
+      },
+      {
+        "name": "other5",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other5_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other5_def",
+        "type": "string",
+        "description": "Definition of reported data of the other5 field."
+      },
+      {
+        "name": "other6",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other6_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other6_def",
+        "type": "string",
+        "description": "Definition of reported data of the other6 field."
+      },
+      {
+        "name": "other7",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other7_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other7_def",
+        "type": "string",
+        "description": "Definition of reported data of the other7 field."
+      },
+      {
+        "name": "other8",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other8_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other8_def",
+        "type": "string",
+        "description": "Definition of reported data of the other8 field."
+      },
+      {
+        "name": "other9",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other9_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other9_def",
+        "type": "string",
+        "description": "Definition of reported data of the other9 field."
+      },
+      {
+        "name": "other10",
+        "type": "string",
+        "description": "Additional data field available for the subsector; other10_def names it. Text, because its meaning and type change by subsector. Empty or null: no additional data for the subsector."
+      },
+      {
+        "name": "other10_def",
+        "type": "string",
+        "description": "Definition of reported data of the other10 field."
+      },
+      {
+        "name": "created_date",
+        "type": "timestamp",
+        "description": "Date emissions source was added to the Climate TRACE database."
+      },
+      {
+        "name": "modified_date",
+        "type": "timestamp",
+        "description": "Last date on which any updates were made to the dataset for the specific source."
+      },
+      {
+        "name": "confidence_source_type",
+        "type": "string",
+        "description": "Confidence in the source_type classification. Qualitative confidence level: \"very high\", \"high\", \"medium\", \"low\" or \"very low\". From <subsector>_emissions_sources_confidence.csv, joined on source_id, start_time and gas."
+      },
+      {
+        "name": "confidence_capacity",
+        "type": "string",
+        "description": "Confidence in capacity. Qualitative confidence level: \"very high\", \"high\", \"medium\", \"low\" or \"very low\". From <subsector>_emissions_sources_confidence.csv, joined on source_id, start_time and gas."
+      },
+      {
+        "name": "confidence_capacity_factor",
+        "type": "string",
+        "description": "Confidence in capacity_factor. Qualitative confidence level: \"very high\", \"high\", \"medium\", \"low\" or \"very low\". From <subsector>_emissions_sources_confidence.csv, joined on source_id, start_time and gas."
+      },
+      {
+        "name": "confidence_activity",
+        "type": "string",
+        "description": "Confidence in activity. Qualitative confidence level: \"very high\", \"high\", \"medium\", \"low\" or \"very low\". From <subsector>_emissions_sources_confidence.csv, joined on source_id, start_time and gas."
+      },
+      {
+        "name": "confidence_emissions_factor",
+        "type": "string",
+        "description": "Confidence in this gas's emissions_factor. Qualitative confidence level: \"very high\", \"high\", \"medium\", \"low\" or \"very low\". From <subsector>_emissions_sources_confidence.csv, joined on source_id, start_time and gas."
+      },
+      {
+        "name": "confidence_emissions_quantity",
+        "type": "string",
+        "description": "Confidence in this gas's emissions_quantity. Qualitative confidence level: \"very high\", \"high\", \"medium\", \"low\" or \"very low\". From <subsector>_emissions_sources_confidence.csv, joined on source_id, start_time and gas."
+      },
+      {
+        "name": "ne_adm0_a3",
+        "type": "string",
+        "description": "Added by this mirror: the Natural Earth 1:10m admin-0 code (ADM0_A3, mostly ISO 3166-1 alpha-3) of the country polygon that holds the source point, or of the nearest one within 0.25 degrees. NULL further out at sea. Replaces Climate TRACE's iso3_country, which is GADM data. Natural Earth draws some borders differently from GADM, so a few sources near borders fall in another country."
+      },
+      {
+        "name": "ne_country",
+        "type": "string",
+        "description": "Added by this mirror: the Natural Earth NAME of that country."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Added by this mirror: Point at (lon, lat) from the CSV, WKB, OGC:CRS84. Climate TRACE: approximate location; for an aggregated source (county, urban area, ...) the centroid of the area."
+      },
+      {
+        "name": "bbox",
+        "type": "struct",
+        "description": "Added by this mirror: bounding box of the geometry (xmin, ymin, xmax, ymax), the GeoParquet covering column. Filter on it to skip row groups."
+      }
+    ]
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Climate TRACE emissions inventory: greenhouse-gas emissions by source"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Forestry and land use: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "Forestry and land use: Climate TRACE emissions by source"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 (CC BY 4.0)"
+    },
+    {
+      "rel": "license",
+      "href": "https://climatetrace.org/terms",
+      "type": "text/html",
+      "title": "Climate TRACE terms of use, with the third-party data excluded from CC BY 4.0"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./net-soil-organic-carbon.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Net soil organic carbon emissions by source, month and gas (GeoParquet)",
+      "description": "GeoParquet 2.0, zstd. One row per source, time step and gas, ordered along a Hilbert curve by source and month. Each row group holds one stretch of the curve, one block per gas.",
+      "file:size": 19072269,
+      "file:checksum": "122087cb5453939b7814f556461b029896a16d68eea5fa8ccc1b5baeb9863559e8d6",
+      "table:row_count": 18821880
+    }
+  }
+}
